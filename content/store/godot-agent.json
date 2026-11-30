@@ -11,7 +11,7 @@
 		"shot-3": "9c8c6caa3216ba345d992917ad2b516f0e285bb1",
 		"shot-4": "bc5e8c74127a2dbf0e061805d2f4b83c7b78c2f8",
 		"shot-5": "fcb53a57b2503ace069cca1955f6b3e445f90f8d",
-		"shot-6": "a3af817c5f476dc697ce06e01259d7e2bdf2e848"
+		"shot-6": "5a205c03546a9a0c1a20735aa22d2ec80e0a36c2"
 	},
 	"images": {
 		"cover": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/overview.png",
@@ -40,7 +40,7 @@
 	},
 	"source": "github",
 	"stars": 1,
-	"synced_at": "2026-11-30T16:21:29.886Z",
+	"synced_at": "2026-11-30T16:38:36.893Z",
 	"title": "godot-agent",
 	"topics": [
 		"acp",
