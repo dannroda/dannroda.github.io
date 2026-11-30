@@ -94,9 +94,10 @@ const id = `h-${b.id}`;
 
 <script>
 	// Without this script the carousel still scrolls by touch or trackpad; the buttons only appear with it.
-	const track = document.querySelector<HTMLElement>('.hero-track');
-	const nav = document.querySelector<HTMLElement>('.hero-nav');
-	if (track && nav) {
+	document.querySelectorAll<HTMLElement>('.hero-featured').forEach((root) => {
+		const track = root.querySelector<HTMLElement>('.hero-track');
+		const nav = root.querySelector<HTMLElement>('.hero-nav');
+		if (!track || !nav) return;
 		nav.hidden = false;
 		nav.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach((button) => {
 			button.addEventListener('click', () => {
@@ -105,5 +106,5 @@ const id = `h-${b.id}`;
 				track.scrollLeft = ((current + Number(button.dataset.slide) + count) % count) * track.clientWidth;
 			});
 		});
-	}
+	});
 </script>

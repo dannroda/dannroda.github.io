@@ -10,7 +10,8 @@ import { tx } from '../../blocks/util';
 export const getStaticPaths = () => (import.meta.env.DEV ? langs.map((lang) => ({ params: { lang } })) : []);
 const lang = Astro.params.lang as Lang;
 let draft: { slug?: string; page?: any } = {};
-try { draft = JSON.parse(readFileSync('.astro/admin-draft.json', 'utf8')); } catch {}
+// Next to the project, wherever the dev server was started from (admin/server.mjs writes it the same way).
+try { draft = JSON.parse(readFileSync(new URL('../../../.astro/admin-draft.json', import.meta.url), 'utf8')); } catch {}
 const page = draft.page ?? { blocks: [] };
 ---
 

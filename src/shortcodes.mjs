@@ -75,5 +75,13 @@ export function shortcodePlugin(base = '') {
 	};
 }
 
+// Admin uploads are referenced as "/media/x.png"; under a project-site base they need the prefix.
+export const prefixBase = (base = '') => ({
+	name: 'prefix-base',
+	image(node, ctx) {
+		if (node.url.startsWith('/')) ctx.setProperty(node, 'url', base + node.url);
+	}
+});
+
 // The same settings for the site and the preview.
 export const markdownFeatures = { directive: true };

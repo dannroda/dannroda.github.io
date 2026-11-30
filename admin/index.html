@@ -750,8 +750,9 @@ function imageField(obj, key) {
 		setT(obj, key, url);
 		if (!url) { structChange(); return render(); }
 		const probe = new Image();
+		const currentLang = lang; // the language may change while the picture loads
 		probe.onload = () => {
-			obj[`${key}Size`] = { ...(obj[`${key}Size`] ?? {}), [lang]: [probe.naturalWidth, probe.naturalHeight] };
+			obj[`${key}Size`] = { ...(obj[`${key}Size`] ?? {}), [currentLang]: [probe.naturalWidth, probe.naturalHeight] };
 			structChange();
 			render();
 		};
@@ -922,7 +923,7 @@ function mediaView() {
 				h('button', { onclick: async () => { await navigator.clipboard.writeText(`![](${m.url})`); toast('Copiado'); } }, 'Copiar Markdown'),
 				// Replace keeps the name, so every page and post using it shows the new picture.
 				h('button', { onclick: () => {
-					const input = h('input', { type: 'file', accept: m.name.match(/\.\w+$/)[0], onchange: async (e) => {
+					const input = h('input', { type: 'file', accept: m.name.match(/\.\w+$/)?.[0] ?? 'image/*', onchange: async (e) => {
 						const f = e.target.files[0];
 						if (!f) return;
 						try {

@@ -46,7 +46,7 @@ const facts = [
 	[s.status, d.archived ? s.archived : null],
 	...itchFacts.map(([label, key]) => [label, key === 'Made with' ? list(d.info?.[key]) : tr(d.info?.[key])])
 ].filter(([, v]) => v) as [string, string][];
-const synced = new Date(d.synced_at).toLocaleDateString(s.dateLocale, { dateStyle: 'long' });
+const synced = fmtDate(new Date(d.synced_at), lang);
 const entries = d.jam?.entries;
 // The project's own landing field wins over an admin page that names this project.
 const cmsLanding = (await pages()).find((p) => p.data.project === game.id);
@@ -79,7 +79,7 @@ const wiki = (await getCollection('wiki', (w) => w.data.wiki === game.id || w.da
 	</section>
 
 	<div class="detail">
-		<main>
+		<div class="detail-main">
 			{
 				authorship.length > 0 && (
 					<section class="section" aria-labelledby="h-authorship" data-rise>
@@ -146,7 +146,7 @@ const wiki = (await getCollection('wiki', (w) => w.data.wiki === game.id || w.da
 				)
 			}
 			<p class="small">{s.synced} {synced}</p>
-		</main>
+		</div>
 
 		{
 			facts.length > 0 && (
