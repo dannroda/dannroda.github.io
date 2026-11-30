@@ -78,8 +78,8 @@
         "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/chat.png"
       },
       "imageAlt": {
-        "es": "El editor de Godot con una escena de asteroides y el dock Agent: Claude Code planificó tres pasos, corrió cinco herramientas, mostró el diff de spawner.gd y conectó un contador de oleadas al HUD.",
-        "en": "The Godot editor with an asteroids scene and the Agent dock: Claude Code planned three steps, ran five tools, showed the diff of spawner.gd and wired a wave counter into the HUD."
+        "es": "El editor de Godot con una escena 2D de asteroides y el dock Agent a la derecha, después de un turno en el que el agente leyó la escena, editó un script y conectó una señal.",
+        "en": "The Godot editor with a 2D asteroids scene and the Agent dock on the right, after a turn where the agent read the scene, edited a script and connected a signal."
       },
       "caption": {
         "es": "Modo Construir en Godot 4.7.2: el plan, cada herramienta, el diff y la respuesta quedan en el dock, al lado de la escena que cambiaron.",
@@ -123,16 +123,16 @@
         "en": "<b>Plan</b>, <b>Build</b> and <b>Auto</b> are buttons at the left of the composer; the rest are under <b>More ▾</b>. Every action belongs to a group, and each group has a decision per mode. Ask shows a card with the diff; Deny tells the agent why. The matrix lives in <code>project_config.tres</code>, so your team shares it. On top of any of them, a <b>project mode</b> (<code>res://agent_modes/*.json</code>) with its own name, instructions and model limits which files the agent may write, in One-shot too, and never allows more than its base mode. When the task calls for another mode, the agent proposes it on a card with its reason, and you decide."
       },
       "image": {
-        "es": "",
-        "en": ""
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/modes.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/modes.png"
       },
       "imageAlt": {
-        "es": "",
-        "en": ""
+        "es": "Los botones de modo del composer, Plan, Construir y Auto, con «Más ▾» abierto: Preguntar, Revisar y One-shot, y bajo Modos del proyecto Diseño de niveles (Construir), Shaders (Construir) y Solo tests (Auto), con Diseño de niveles elegido.",
+        "en": "The composer’s mode buttons Plan, Build and Auto, with “More ▾” open: Ask, Review and One-shot, then under Project modes Level design (Build), Shaders (Build) and Tests only (Auto), with Level design picked."
       },
       "caption": {
-        "es": "",
-        "en": ""
+        "es": "Los modos del proyecto aparecen en «Más ▾» debajo de los fijos, con su modo base entre paréntesis.",
+        "en": "Project modes show under “More ▾” below the fixed ones, with their base mode in parentheses."
       },
       "groupLabel": {
         "es": "Grupo",
@@ -262,11 +262,11 @@
       },
       "imageSize": {
         "es": [
-          480,
+          780,
           1108
         ],
         "en": [
-          485,
+          780,
           1108
         ]
       }
@@ -657,8 +657,8 @@
         "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/playtest.png"
       },
       "imageAlt": {
-        "es": "El dock Agent después de un playtest. Un veredicto que falló: los asteroides dejan de acelerar después de la oleada 3, con la evidencia, un game_set que puede haber cambiado el juego sin jugar, el detector con HUD.Wave en 12/10 y los pasos para reproducirlo. Arriba, el hallazgo con Mostrar en la escena, Verificar un arreglo y No es un bug.",
-        "en": "The Agent dock after a playtest. A failed verdict: asteroids stop getting faster after wave 3, with the evidence, a game_set that may have changed the game without playing, the detector’s HUD.Wave at 12/10 and the steps to reproduce it. Above, the finding with Show in the scene, Verify a fix and Not a bug."
+        "es": "Una tarjeta de playtest que falló («Los asteroides dejan de acelerar después de la oleada 3») con la evidencia y la grabación, debajo del panel de Revisar con el hallazgo.",
+        "en": "A failed playtest card (“Asteroids stop getting faster after wave 3”) with the evidence and the recording, under the Review panel with the finding."
       },
       "caption": {
         "es": "Un veredicto que falló en el dock: la evidencia, lo que pudo cambiar sin jugar, lo que vieron los detectores y cómo reproducirlo.",
@@ -990,8 +990,8 @@
         "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/oneshot.png"
       },
       "imageAlt": {
-        "es": "La pantalla One-shot con el objetivo de un shooter de asteroides, tarea 2 de 3: barras de cuota, tiempo, tokens y playtests, el plan, la actividad, el frame del último playtest, dos checks pasados y uno pendiente, y los checkpoints cp1 a cp3.",
-        "en": "The One-shot screen running an asteroid shooter goal, task 2 of 3: quota, time, tokens and playtest bars, the plan, the activity log, the last playtest frame, two passed checks and one pending, and checkpoints cp1 to cp3 with Restore here."
+        "es": "La pantalla One-shot: el objetivo, los presupuestos de cuota, tiempo, tokens y playtests, el plan con la tarea en curso, la actividad, el último playtest y los checkpoints de git.",
+        "en": "The One-shot screen: the goal, the quota, time, token and playtest budgets, the plan with the current task, the activity log, the last playtest and the git checkpoints."
       },
       "caption": {
         "es": "Se pausa al 90 % de la cuota de tu plan, al terminar una tarea, y solo cuenta los límites del modelo que usás: si tu plan tiene una semana aparte para Fable, el panel la muestra como “Semana · Fable”. Si llegás al límite, cambiás de cuenta sin perder la sesión.",
@@ -1031,8 +1031,8 @@
             "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/review.png"
           },
           "imageAlt": {
-            "es": "El Script Editor con hud.gd y un hallazgo de rendimiento en la línea 8, get_node en cada frame, su arreglo y los botones para aplicarlo, preguntar o descartarlo; el dock lista la revisión.",
-            "en": "The Script Editor showing hud.gd with a performance finding on line 8, get_node on every frame, its fix and the buttons Apply fix, Ask and Dismiss; the dock lists the review."
+            "es": "Un hallazgo de revisión en el Script Editor, get_node en cada frame, con el arreglo sugerido y los botones Aplicar arreglo, Preguntar y Descartar.",
+            "en": "A review finding in the Script Editor, get_node on every frame, with the suggested fix and the Apply fix, Ask and Dismiss buttons."
           },
           "code": {
             "es": "",
@@ -1134,8 +1134,8 @@
         "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/plan-verified.png"
       },
       "imageAlt": {
-        "es": "El mismo plan aprobado: cada criterio con ✓ después de su playtest, y abajo el turno de construir.",
-        "en": "The same plan approved: each criterion marked ✓ after its playtest, followed by the build turn."
+        "es": "Un plan aprobado con cada criterio de aceptación marcado con ✓ después de su playtest, y abajo el turno de construir.",
+        "en": "An approved plan whose acceptance criteria are each marked ✓ after a playtest, followed by the build turn."
       },
       "caption": {
         "es": "Un plan aprobado: cada criterio quedó con ✓ después de jugarlo.",
@@ -1940,8 +1940,8 @@
       "notes": [
         {
           "text": {
-            "es": "Godot 4.7 o más nuevo. Para Claude Code, Node.js con <code>npx</code>. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2, 4.8-beta3 y Godot .NET 4.7.2, en Linux: Claude Code de punta a punta y Google Antigravity con un recorrido real. Codex, Windows y macOS todavía sin verificar. Interfaz en inglés y español. MIT y gratis: el agente usa tu propia cuenta con su proveedor.",
-            "en": "Godot 4.7 or newer. For Claude Code, Node.js with <code>npx</code>. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2, 4.8-beta3 and Godot .NET 4.7.2, on Linux: Claude Code end to end and Google Antigravity with a real session walkthrough. Codex, Windows and macOS not verified yet. Interface in English and Spanish. MIT, free: the agent uses your own account with its provider."
+            "es": "Godot 4.7 o más nuevo. Para Claude Code, Node.js con <code>npx</code>. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2, 4.8-rc1 y Godot .NET 4.7.2, en Linux: Claude Code de punta a punta y Google Antigravity con un recorrido real. Codex, Windows y macOS todavía sin verificar. Interfaz en inglés y español. MIT y gratis: el agente usa tu propia cuenta con su proveedor.",
+            "en": "Godot 4.7 or newer. For Claude Code, Node.js with <code>npx</code>. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2, 4.8-rc1 and Godot .NET 4.7.2, on Linux: Claude Code end to end and Google Antigravity with a real session walkthrough. Codex, Windows and macOS not verified yet. Interface in English and Spanish. MIT, free: the agent uses your own account with its provider."
           }
         },
         {

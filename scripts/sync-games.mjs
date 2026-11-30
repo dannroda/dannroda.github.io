@@ -298,26 +298,35 @@ async function save(game) {
 	});
 	const file = `content/store/${slug}.json`;
 	const prev = await readFile(file, 'utf8').then(JSON.parse, () => null);
-	const { synced_at, local_images, ...prevData } = prev ?? {};
-	if (json(prevData) === json(game)) return console.log(`= ${slug}`);
-
+	const { synced_at, local_images: _, ...prevData } = prev ?? {};
 	const dir = `public/games/${slug}`;
 	await mkdir(dir, { recursive: true });
-	const local = async (url, name) => {
-		const ext = new URL(url).pathname.match(/\.(jpe?g|png|gif|webp)$/i)?.[0] ?? '.jpg';
-		await writeFile(`${dir}/${name}${ext}`, await get(url, 'buffer'));
-		return `/games/${slug}/${name}${ext}`;
-	};
+	const fileOf = (url, name) => `${name}${new URL(url).pathname.match(/\.(jpe?g|png|gif|webp)$/i)?.[0] ?? '.jpg'}`;
 	const imgs = game.images;
-	const out = {
-		...game,
-		local_images: {
-			cover: imgs.cover ? await local(imgs.cover, 'cover') : null,
-			trailer: imgs.trailer ? await local(imgs.trailer, 'trailer') : null,
-			screenshots: await Promise.all(imgs.screenshots.map((u, i) => local(u, `shot-${i + 1}`)))
-		},
-		synced_at: new Date().toISOString()
+	const named = [[imgs.cover, 'cover'], [imgs.trailer, 'trailer'], ...imgs.screenshots.map((u, i) => [u, `shot-${i + 1}`])].filter(([u]) => u);
+	if (json(prevData) === json(game)) {
+		// Same data, but a README picture may be replaced under the same address: written only when its bytes differ.
+		// GitHub's generated previews differ on every request (and are rate-limited), so they are left alone. Best effort:
+		// a picture that fails to download keeps the one on disk.
+		let changed = 0;
+		for (const [url, name] of named) {
+			if (url.startsWith('https://opengraph.githubassets.com/')) continue;
+			const path = `${dir}/${fileOf(url, name)}`;
+			const bytes = await get(url, 'buffer').catch(() => null);
+			if (bytes && !(await readFile(path).catch(() => null))?.equals(bytes)) (await writeFile(path, bytes), changed++);
+		}
+		return console.log(`${changed ? '~' : '='} ${slug}`);
+	}
+	const local = async (url, name) => {
+		await writeFile(`${dir}/${fileOf(url, name)}`, await get(url, 'buffer'));
+		return `/games/${slug}/${fileOf(url, name)}`;
 	};
+	const pics = {
+		cover: imgs.cover ? await local(imgs.cover, 'cover') : null,
+		trailer: imgs.trailer ? await local(imgs.trailer, 'trailer') : null,
+		screenshots: await Promise.all(imgs.screenshots.map((u, i) => local(u, `shot-${i + 1}`)))
+	};
+	const out = { ...game, local_images: pics, synced_at: new Date().toISOString() };
 	await mkdir('content/store', { recursive: true });
 	await writeFile(file, json(out) + '\n');
 	console.log(`+ ${slug}`);
