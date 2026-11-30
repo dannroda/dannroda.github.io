@@ -531,8 +531,8 @@
             "en": "The decisions the agent made and the questions it asked you, in one place to review, revert or answer."
           },
           "image": {
-            "es": "/media/scope-compass-decisions.es.png",
-            "en": "/media/scope-compass-decisions.en.png"
+            "es": "/media/scope-compass-decisions.es.webp",
+            "en": "/media/scope-compass-decisions.en.webp"
           },
           "imageAlt": {
             "es": "La bandeja de decisiones con una decisión a revertir, una pregunta abierta y una decisión sin revisar.",
@@ -734,8 +734,8 @@
             "en": "Home brings every project on the machine together: what's overdue or due today, the week ahead, and agent questions waiting for an answer."
           },
           "image": {
-            "es": "/media/scope-compass-home.es.png",
-            "en": "/media/scope-compass-home.en.png"
+            "es": "/media/scope-compass-home.es.webp",
+            "en": "/media/scope-compass-home.en.webp"
           },
           "imageAlt": {
             "es": "El Inicio de Scope Compass: lo de hoy de todos los proyectos, la semana que viene y una tarjeta por proyecto.",
@@ -801,8 +801,8 @@
             "en": "The <b>Board</b> dock shows the milestone’s tasks and, on top, the ones for the script or scene you have open. Click a file on a task to open it in the editor, and GDD sections read with your theme’s GDScript highlighting. Without the hub, the dock still reads the board."
           },
           "image": {
-            "es": "/media/scope-compass-dock.es.png",
-            "en": "/media/scope-compass-dock.en.png"
+            "es": "/media/scope-compass-dock.es.webp",
+            "en": "/media/scope-compass-dock.en.webp"
           },
           "imageAlt": {
             "es": "El editor de Godot con una escena 2D y el dock Tablero a la derecha, con las tareas del hito por estado.",

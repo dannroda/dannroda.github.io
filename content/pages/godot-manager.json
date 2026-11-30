@@ -451,8 +451,8 @@
       "id": "b6",
       "type": "image",
       "image": {
-        "es": "/media/godot-manager-installed.es.png",
-        "en": "/media/godot-manager-installed.en.png"
+        "es": "/media/godot-manager-installed.es.webp",
+        "en": "/media/godot-manager-installed.en.webp"
       },
       "imageSize": {
         "es": [

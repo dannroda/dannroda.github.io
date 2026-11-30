@@ -8,7 +8,7 @@
     "en": "Your coding agent, inside the Godot editor: Claude Code or any ACP agent, with the editor’s own tools, undo and permissions you choose."
   },
   "project": "",
-  "image": "/games/godot-agent/cover.png",
+  "image": "/games/godot-agent/cover.webp",
   "draft": false,
   "blocks": [
     {
