@@ -8,7 +8,7 @@
     "en": "A game project organizer that keeps its data in git: a board per milestone, design docs, playtests, an MCP server for AI agents and a Godot dock. Local, no accounts, no cloud."
   },
   "project": "",
-  "image": "/media/scope-compass-board.en.png",
+  "image": "/media/scope-compass-board.en.webp",
   "draft": true,
   "blocks": [
     {
@@ -76,8 +76,8 @@
       ],
       "side": "image",
       "image": {
-        "es": "/media/scope-compass-board.es.png",
-        "en": "/media/scope-compass-board.en.png"
+        "es": "/media/scope-compass-board.es.webp",
+        "en": "/media/scope-compass-board.en.webp"
       },
       "imageMobile": {
         "es": "",
@@ -501,8 +501,8 @@
             "en": "A playtest session: tasks are tested in order and each result, with its note, is saved in the task."
           },
           "image": {
-            "es": "/media/scope-compass-playtest.es.png",
-            "en": "/media/scope-compass-playtest.en.png"
+            "es": "/media/scope-compass-playtest.es.webp",
+            "en": "/media/scope-compass-playtest.en.webp"
           },
           "imageAlt": {
             "es": "Una sesión de playtest con cuatro tareas marcadas Anda o Falla, con notas, y la tarea que falta probar abierta al costado.",
@@ -764,8 +764,8 @@
             "en": "On the phone, with scompass serve --lan: the same board, to jot things down or tick steps from the couch."
           },
           "image": {
-            "es": "/media/scope-compass-phone.es.png",
-            "en": "/media/scope-compass-phone.en.png"
+            "es": "/media/scope-compass-phone.es.webp",
+            "en": "/media/scope-compass-phone.en.webp"
           },
           "imageAlt": {
             "es": "Dos teléfonos: a la izquierda el tablero en columna, a la derecha una tarea con su hito, prioridad y pasos.",

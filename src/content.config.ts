@@ -1,7 +1,13 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { globSync } from 'node:fs';
 import { blockTypes } from './blocks/schema.mjs';
+
+// No posts or wikis yet is normal here; the glob loader would warn about it on every build. With no files, an empty
+// loader; once there are, the real one (restart `npm run dev` after the first post so it picks it up).
+const maybeGlob = (pattern: string, base: string) =>
+	globSync(pattern, { cwd: base }).length ? glob({ pattern, base }) : { name: 'empty', load: async () => {} };
 
 const i18n = z.object({ en: z.string().nullable(), es: z.string().nullable() });
 const images = z.object({ cover: z.string().nullable(), trailer: z.string().nullable().optional(), screenshots: z.array(z.string()) });
@@ -85,7 +91,7 @@ const games = defineCollection({
 
 // content/blog/<lang>/<slug>.md: one file per language, as the admin writes them.
 const blog = defineCollection({
-	loader: glob({ pattern: '*/*.md', base: './content/blog' }),
+	loader: maybeGlob('*/*.md', './content/blog'),
 	schema: z.object({
 		title: z.string(),
 		date: z.coerce.date(),
@@ -114,7 +120,7 @@ const pages = defineCollection({
 
 // Written by scripts/sync-games.mjs from a repo's docs folder; never edit by hand.
 const wiki = defineCollection({
-	loader: glob({ pattern: '**/*.md', base: './content/wiki' }),
+	loader: maybeGlob('**/*.md', './content/wiki'),
 	schema: z.object({ title: z.string(), wiki: z.string(), repo: z.string(), source: z.string().url() })
 });
 

@@ -4,6 +4,11 @@
 	"description": "Version manager for Godot on Linux and Windows",
 	"homepage": "https://dann.com.ar/en/godot-manager/",
 	"id": 1458321841,
+	"image_sums": {
+		"cover": "1ae3800e5a9779a3b8ca3580db9980555d60c5c8",
+		"shot-1": "f836b2b5ef220f48b5ad6daa48b088d03ad84fc0",
+		"shot-2": "e8012bb2872f93297e3f5b65112c55c84aea4919"
+	},
 	"images": {
 		"cover": "https://raw.githubusercontent.com/dannroda/godot-manager/main/docs/screenshots/projects.png",
 		"screenshots": [
@@ -14,16 +19,16 @@
 	"language": "GDScript",
 	"license": "MIT",
 	"local_images": {
-		"cover": "/games/godot-manager/cover.png",
+		"cover": "/games/godot-manager/cover.webp",
 		"screenshots": [
-			"/games/godot-manager/shot-1.png",
-			"/games/godot-manager/shot-2.png"
+			"/games/godot-manager/shot-1.webp",
+			"/games/godot-manager/shot-2.webp"
 		],
 		"trailer": null
 	},
 	"source": "github",
 	"stars": 0,
-	"synced_at": "2026-11-30T16:01:21.678Z",
+	"synced_at": "2026-11-30T16:21:36.729Z",
 	"title": "godot-manager",
 	"topics": [],
 	"url": "https://github.com/dannroda/godot-manager"

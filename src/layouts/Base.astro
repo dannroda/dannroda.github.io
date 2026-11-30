@@ -87,6 +87,11 @@ const canonical = new URL(url(`/${lang}/${path}`), Astro.site);
 				el.style.setProperty('--d', `${i * 80}ms`);
 				io.observe(el);
 			});
+			// The drifting pattern behind heroes, the band and the footer only moves while it can be seen.
+			const drift = new IntersectionObserver((entries) => {
+				for (const e of entries) e.target.classList.toggle('paused', !e.isIntersecting);
+			});
+			document.querySelectorAll('.hero-bg').forEach((el) => drift.observe(el));
 			// Phone menu: any click outside the button closes it, links included. Without this script the links just show.
 			const menu = document.querySelector('.menu-button');
 			const setMenu = (open) => { menu?.setAttribute('aria-expanded', String(open)); menu?.parentElement.classList.toggle('open', open); };

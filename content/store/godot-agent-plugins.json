@@ -4,6 +4,9 @@
 	"description": "Skills for coding agents working on Godot 4 games: GDScript, shaders, C++ GDExtensions, Blender assets, game videos and testing.",
 	"homepage": null,
 	"id": 1431692384,
+	"image_sums": {
+		"cover": "67a6266cf0bf66b892133ef1c6e3e9365e39dd97"
+	},
 	"images": {
 		"cover": "https://opengraph.githubassets.com/1/dannroda/godot-agent-plugins",
 		"screenshots": []
@@ -11,13 +14,13 @@
 	"language": "Python",
 	"license": "MIT",
 	"local_images": {
-		"cover": "/games/godot-agent-plugins/cover.jpg",
+		"cover": "/games/godot-agent-plugins/cover.webp",
 		"screenshots": [],
 		"trailer": null
 	},
 	"source": "github",
 	"stars": 1,
-	"synced_at": "2026-11-04T16:40:54.834Z",
+	"synced_at": "2026-11-30T16:21:30.778Z",
 	"title": "godot-agent-plugins",
 	"topics": [],
 	"url": "https://github.com/dannroda/godot-agent-plugins"

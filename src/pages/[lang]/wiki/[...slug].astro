@@ -2,9 +2,10 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { t, url, langs, type Lang } from '../../../i18n';
+import { hasWikis } from '../../../posts';
 
 export async function getStaticPaths() {
-	const docs = await getCollection('wiki');
+	const docs = hasWikis ? await getCollection('wiki') : [];
 	// A docs folder without a README gets a plain index of its pages.
 	const roots = [...new Set(docs.map((d) => d.data.wiki))].filter((w) => !docs.some((d) => d.id === w));
 	const all = [...docs, ...roots.map((w) => ({ id: w, data: docs.find((d) => d.data.wiki === w)!.data, index: true }))];

@@ -1,8 +1,10 @@
 // Pulls store data (Steam, itch.io, GitHub, Godot Asset Library) into content/store/<slug>.json and images into public/games/<slug>/.
 // Only store-owned fields live here; your own fields (AI label, authorship, texts) go in separate files the sync never touches.
 // Usage: node scripts/sync-games.mjs
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, posix } from 'node:path';
+import sharp from 'sharp';
 import { steamId, itchUrl, githubRepo, assetId } from '../src/sources.mjs';
 
 const UA = { 'user-agent': 'dann.com.ar game sync' };
@@ -57,7 +59,7 @@ async function steamData(appid) {
 		if (!r?.success) throw new Error(`steam ${appid} (${l}): no data`);
 		return r.data;
 	};
-	const [en, es] = [await listing('english'), await listing('spanish')];
+	const [en, es] = await Promise.all([listing('english'), listing('spanish')]);
 	const reviews = (await get(`https://store.steampowered.com/appreviews/${appid}?json=1&language=all&num_per_page=0`)).query_summary;
 	// Steam falls back to English when there is no Spanish listing: store null so the site can say so.
 	const t = (k) => ({ en: en[k], es: es[k] === en[k] ? null : es[k] });
@@ -135,7 +137,7 @@ async function ludumDare(path) {
 }
 
 async function itch(url, repo) {
-	const [data, page] = [await get(`${url}/data.json`), await get(url, 'text')];
+	const [data, page] = await Promise.all([get(`${url}/data.json`), get(url, 'text')]);
 	const jamUrl = page.match(/href="(https:\/\/itch\.io\/jam\/[^"/]+)\/rate\/\d+"/)?.[1] ?? null;
 	const ldPath = page.match(/ldjam\.com\/events\/ludum-dare\/(\d+\/(?:[a-z0-9-]+|\$\d+))/)?.[1];
 	const cover = ogImage(page) || data.cover_image || null;
@@ -269,6 +271,12 @@ async function saveWiki(w, docs) {
 // itch.io also shuffles JSON key order per response; sorted keys keep comparisons and git diffs stable.
 const sorted = (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v);
 const json = (v) => JSON.stringify(v, sorted, '\t');
+const sum = (bytes) => createHash('sha1').update(bytes).digest('hex');
+
+// Store pictures are often 1–2 MB PNGs: kept as WebP, at most 1920 px wide. GIFs stay as they are, since they may move.
+export const localExt = (url) => (/\.gif$/i.test(new URL(url).pathname) ? '.gif' : '.webp');
+export const optimize = (bytes, url) =>
+	localExt(url) === '.gif' ? bytes : sharp(bytes).resize({ width: 1920, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
 
 const slugOf = (g) => (g.source === 'itch' || g.source === 'github' ? basename(g.url).toLowerCase() : g.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
 
@@ -295,38 +303,46 @@ async function save(game) {
 	});
 	const file = `content/store/${slug}.json`;
 	const prev = await readFile(file, 'utf8').then(JSON.parse, () => null);
-	const { synced_at, local_images: _, ...prevData } = prev ?? {};
+	const { synced_at, local_images: _, image_sums: prevSums = {}, ...prevData } = prev ?? {};
+	const same = json(prevData) === json(game);
 	const dir = `public/games/${slug}`;
 	await mkdir(dir, { recursive: true });
-	const fileOf = (url, name) => `${name}${new URL(url).pathname.match(/\.(jpe?g|png|gif|webp)$/i)?.[0] ?? '.jpg'}`;
-	const imgs = game.images;
-	const named = [[imgs.cover, 'cover'], [imgs.trailer, 'trailer'], ...imgs.screenshots.map((u, i) => [u, `shot-${i + 1}`])].filter(([u]) => u);
-	if (json(prevData) === json(game)) {
-		// Same data, but a README picture may be replaced under the same address: written only when its bytes differ.
-		// GitHub's generated previews differ on every request (and are rate-limited), so they are left alone. Best effort:
-		// a picture that fails to download keeps the one on disk.
-		let changed = 0;
-		for (const [url, name] of named) {
-			if (url.startsWith('https://opengraph.githubassets.com/')) continue;
-			const path = `${dir}/${fileOf(url, name)}`;
-			const bytes = await get(url, 'buffer').catch(() => null);
-			if (bytes && !(await readFile(path).catch(() => null))?.equals(bytes)) (await writeFile(path, bytes), changed++);
-		}
-		return console.log(`${changed ? '~' : '='} ${slug}`);
-	}
+
+	// Each picture is fetched every run, since a README picture can be replaced under the same address, and written
+	// only when its source changed (its hash, kept in image_sums). GitHub's generated previews differ on every request
+	// and are rate-limited: fetched only when the data changed or the file is missing. With the data unchanged it is
+	// best effort, so a picture that fails to download keeps the one on disk.
+	const sums = {};
+	let changed = 0;
 	const local = async (url, name) => {
-		await writeFile(`${dir}/${fileOf(url, name)}`, await get(url, 'buffer'));
-		return `/games/${slug}/${fileOf(url, name)}`;
+		const name_ = `${name}${localExt(url)}`;
+		const path = `${dir}/${name_}`;
+		const onDisk = await stat(path).then(() => true, () => false);
+		const keep = () => ((sums[name] = prevSums[name]), `/games/${slug}/${name_}`);
+		if (same && onDisk && url.startsWith('https://opengraph.githubassets.com/')) return keep();
+		const bytes = same && onDisk ? await get(url, 'buffer').catch(() => null) : await get(url, 'buffer');
+		if (!bytes) return keep();
+		sums[name] = sum(bytes);
+		if (!onDisk || sums[name] !== prevSums[name]) {
+			await writeFile(path, await optimize(bytes, url));
+			changed++;
+		}
+		return `/games/${slug}/${name_}`;
 	};
+	const imgs = game.images;
 	const pics = {
 		cover: imgs.cover ? await local(imgs.cover, 'cover') : null,
 		trailer: imgs.trailer ? await local(imgs.trailer, 'trailer') : null,
 		screenshots: await Promise.all(imgs.screenshots.map((u, i) => local(u, `shot-${i + 1}`)))
 	};
-	const out = { ...game, local_images: pics, synced_at: new Date().toISOString() };
+	// Pictures this game no longer has (fewer screenshots, or a PNG now stored as WebP).
+	const kept = new Set([pics.cover, pics.trailer, ...pics.screenshots].filter(Boolean).map((p) => basename(p)));
+	for (const f of await readdir(dir)) if (!kept.has(f)) await rm(`${dir}/${f}`, { force: true });
+	if (same && !changed && json(prev.local_images) === json(pics) && json(prevSums) === json(sums)) return console.log(`= ${slug}`);
+	const out = { ...game, local_images: pics, image_sums: sums, synced_at: new Date().toISOString() };
 	await mkdir('content/store', { recursive: true });
 	await writeFile(file, json(out) + '\n');
-	console.log(`+ ${slug}`);
+	console.log(`${same ? '~' : '+'} ${slug}`);
 }
 
 // Removing an entry from content/sources.json removes its store data and images.

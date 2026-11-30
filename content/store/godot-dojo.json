@@ -4,6 +4,9 @@
 	"description": null,
 	"homepage": null,
 	"id": 984924842,
+	"image_sums": {
+		"cover": "4914dade99978a7d16787babb48fe4838d2e7fb3"
+	},
 	"images": {
 		"cover": "https://opengraph.githubassets.com/1/lonewolftechnology/godot-dojo",
 		"screenshots": []
@@ -11,13 +14,13 @@
 	"language": "C++",
 	"license": "MIT",
 	"local_images": {
-		"cover": "/games/godot-dojo/cover.jpg",
+		"cover": "/games/godot-dojo/cover.webp",
 		"screenshots": [],
 		"trailer": null
 	},
 	"source": "github",
 	"stars": 6,
-	"synced_at": "2026-10-21T23:08:29.572Z",
+	"synced_at": "2026-11-30T16:21:35.170Z",
 	"title": "godot-dojo",
 	"topics": [],
 	"url": "https://github.com/lonewolftechnology/godot-dojo"

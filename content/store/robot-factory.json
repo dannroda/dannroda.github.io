@@ -14,6 +14,9 @@
 		}
 	],
 	"id": 2047839,
+	"image_sums": {
+		"cover": "16d082d5f6d65f73f42671bb29f613ca5fbf2a6d"
+	},
 	"images": {
 		"cover": "https://img.itch.zone/aW1nLzEyMDQ0NjMxLnBuZw==/original/t%2FjlD7.png",
 		"screenshots": []
@@ -87,12 +90,12 @@
 		"url": "https://ldjam.com/events/ludum-dare/53/robot-factory"
 	},
 	"local_images": {
-		"cover": "/games/robot-factory/cover.png",
+		"cover": "/games/robot-factory/cover.webp",
 		"screenshots": [],
 		"trailer": null
 	},
 	"source": "itch",
-	"synced_at": "2026-10-22T01:04:17.309Z",
+	"synced_at": "2026-11-30T16:21:25.714Z",
 	"tags": [
 		"ludum-dare-53"
 	],

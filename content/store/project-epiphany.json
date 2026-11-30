@@ -4,6 +4,9 @@
 	"description": null,
 	"homepage": null,
 	"id": 1393953523,
+	"image_sums": {
+		"cover": "c53355cd625039584f0091ecd10f129132ac3ef1"
+	},
 	"images": {
 		"cover": "https://opengraph.githubassets.com/1/dannroda/project-epiphany",
 		"screenshots": []
@@ -11,13 +14,13 @@
 	"language": "GDScript",
 	"license": null,
 	"local_images": {
-		"cover": "/games/project-epiphany/cover.jpg",
+		"cover": "/games/project-epiphany/cover.webp",
 		"screenshots": [],
 		"trailer": null
 	},
 	"source": "github",
 	"stars": 0,
-	"synced_at": "2026-10-22T21:32:43.647Z",
+	"synced_at": "2026-11-30T16:21:34.206Z",
 	"title": "project-epiphany",
 	"topics": [],
 	"url": "https://github.com/dannroda/project-epiphany"

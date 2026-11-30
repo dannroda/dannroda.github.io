@@ -3,7 +3,12 @@ import { url, type Lang } from './i18n';
 
 export type Game = CollectionEntry<'store'> & { own?: CollectionEntry<'games'>['data'] };
 
-export async function games() {
+// Read once per build: the home page alone asks for it in five blocks, per language. In `npm run dev` (and the admin's
+// preview) it is read every time, so a saved change shows on the next reload.
+let cached: ReturnType<typeof readGames> | null = null;
+export const games = () => (import.meta.env.DEV ? readGames() : (cached ??= readGames()));
+
+async function readGames() {
 	const own = new Map((await getCollection('games')).map((g) => [g.id, g.data]));
 	// shortcut: itch/steam ids grow over time, so id order ≈ release order; use real dates once the admin stores them.
 	const all: Game[] = (await getCollection('store'))

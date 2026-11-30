@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import AiTag from '../../../components/AiTag.astro';
-import { pages } from '../../../posts';
+import { pages, hasWikis } from '../../../posts';
 import { games, list, storeName, isCard, repoOf, blurb, type Game } from '../../../games';
 import { t, url, langs, term, fmtDate, type Lang } from '../../../i18n';
 
@@ -52,7 +52,7 @@ const cmsLanding = (await pages()).find((p) => p.data.project === game.id);
 const ownLanding = own?.landing?.replace(/^\/+|\/+$/g, '');
 const landing = ownLanding?.startsWith('https://') ? ownLanding : ownLanding ? url(`/${lang}/${ownLanding}/`) : cmsLanding ? url(`/${lang}/${cmsLanding.id}/`) : null;
 const repo = repoOf(game);
-const wiki = (await getCollection('wiki', (w) => w.data.wiki === game.id || w.data.repo.toLowerCase() === repo))[0]?.data.wiki;
+const wiki = hasWikis && (await getCollection('wiki', (w) => w.data.wiki === game.id || w.data.repo.toLowerCase() === repo))[0]?.data.wiki;
 ---
 
 <Base lang={lang} title={d.title} description={short ?? undefined} image={d.local_images.cover ?? undefined} path={`games/${game.id}/`}>

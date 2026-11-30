@@ -90,10 +90,12 @@ p { margin: 0; }
 /* Godot's node icons drifting diagonally behind the first screen and the contact block, across the full window width
    (turned 45°, sliding one tile, so the loop is seamless). */
 .hero, .contact { position: relative; isolation: isolate; }
-.hero-bg { position: absolute; z-index: -1; inset: calc(var(--gap) / -2) calc(50% - 50vw); overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 120px, #000 calc(100% - 120px), transparent); }
+.hero-bg { container-type: size; position: absolute; z-index: -1; inset: calc(var(--gap) / -2) calc(50% - 50vw); overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 120px, #000 calc(100% - 120px), transparent); }
 .hero .hero-bg { top: -120px; }
 /* A square wider than the box's diagonal at any window size, so the turned pattern always reaches every corner. */
-.hero-bg::before { content: ''; position: absolute; left: 50%; top: 50%; width: 200vmax; height: 200vmax; background: var(--pattern) 0 0 / 288px; opacity: 0.07; transform: translate(-50%, -50%) rotate(-45deg); animation: pattern-drift 40s linear infinite; }
+/* Turned 45°, a square covers its box when its side is the box's width plus height over √2; plus one tile of drift. */
+.hero-bg::before { content: ''; position: absolute; left: 50%; top: 50%; width: calc((100cqw + 100cqh) * 0.71 + 288px); height: calc((100cqw + 100cqh) * 0.71 + 288px); background: var(--pattern) 0 0 / 288px; opacity: 0.07; transform: translate(-50%, -50%) rotate(-45deg); animation: pattern-drift 40s linear infinite; }
+.hero-bg.paused::before { animation-play-state: paused; }
 @keyframes pattern-drift { to { transform: translate(-50%, -50%) rotate(-45deg) translateX(288px); } }
 img.gh { object-fit: contain !important; background: #fff !important; }
 /* Steam capsules carry the logo edge to edge: keep their own proportion so it isn't cropped. */

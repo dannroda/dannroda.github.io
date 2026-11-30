@@ -8,7 +8,7 @@
     "en": "A Godot version manager for Linux and Windows: it installs official builds, .NET, export templates and debug symbols, and each project opens with its own version through a .godot-version file."
   },
   "project": "",
-  "image": "/media/godot-manager-projects.en.png",
+  "image": "/media/godot-manager-projects.en.webp",
   "draft": false,
   "blocks": [
     {
@@ -87,8 +87,8 @@
       ],
       "side": "image",
       "image": {
-        "es": "/media/godot-manager-projects.es.png",
-        "en": "/media/godot-manager-projects.en.png"
+        "es": "/media/godot-manager-projects.es.webp",
+        "en": "/media/godot-manager-projects.en.webp"
       },
       "imageMobile": {
         "es": "",
@@ -493,8 +493,8 @@
             "en": "A sidebar with <b>Projects</b>, <b>Versions</b>, <b>Download</b> and <b>Settings</b>, showing how many versions have a newer release, the default, and the progress of installs, with <b>Cancel</b>. Each section has its actions at the top and a panel on the right for whatever you select: for a project, the version it opens with and its plugins (add them from the Asset Store or GitHub, update or pin them); in Download, standard or .NET editor, symbols and per-platform templates, and it installs right away."
           },
           "image": {
-            "es": "/media/godot-manager-install-dialog.es.png",
-            "en": "/media/godot-manager-install-dialog.en.png"
+            "es": "/media/godot-manager-install-dialog.es.webp",
+            "en": "/media/godot-manager-install-dialog.en.webp"
           },
           "imageAlt": {
             "es": "La sección Descargar con las releases stable oficiales, cada una con su fecha y tamaño, y las instaladas marcadas. 4.7.1-stable está seleccionada: el panel muestra el editor Standard o Mono (.NET), los export templates de linux, web y windows tildados, el comando que va a correr, una descarga de 1.26 GiB y el botón Instalar.",

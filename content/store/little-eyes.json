@@ -30,6 +30,9 @@
 		}
 	],
 	"id": 3022377,
+	"image_sums": {
+		"cover": "96a0e8cf014baf2e512b1405e03c232835c280fd"
+	},
 	"images": {
 		"cover": "https://img.itch.zone/aW1nLzE4MDc4NzgyLmpwZw==/original/Pg1H1J.jpg",
 		"screenshots": []
@@ -112,12 +115,12 @@
 		"url": "https://ldjam.com/events/ludum-dare/56/little-eyes"
 	},
 	"local_images": {
-		"cover": "/games/little-eyes/cover.jpg",
+		"cover": "/games/little-eyes/cover.webp",
 		"screenshots": [],
 		"trailer": null
 	},
 	"source": "itch",
-	"synced_at": "2026-10-22T01:04:19.390Z",
+	"synced_at": "2026-11-30T16:21:26.889Z",
 	"tags": [
 		"action",
 		"godot",
