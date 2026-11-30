@@ -4,3 +4,5 @@ export const steamId = (v) => Number(String(v).match(/(?:app\/)?(\d+)/)?.[1]);
 export const itchUrl = (v) => String(v).trim().replace(/\/$/, '');
 export const githubRepo = (v) => String(v).trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
 export const assetId = (v) => Number(String(v).match(/(?:asset\/)?(\d+)/)?.[1]);
+// A synced game's file name (the sync takes it from the store link or title): no path tricks.
+export const gameSlugOk = (s) => /^[a-z0-9][a-z0-9._-]*$/.test(String(s)) && !String(s).includes('..');

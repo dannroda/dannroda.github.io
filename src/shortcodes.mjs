@@ -3,14 +3,17 @@
 // The admin's toolbar lists `shortcodes`; each one's `insert` is what it puts in the text.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { gameSlugOk } from './sources.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const read = (f) => {
 	try { return JSON.parse(readFileSync(root + f, 'utf8')); } catch { return null; }
 };
-// A game by its file name in content/store/, or a clear error naming the shortcode.
+// A game by its file name in content/store/, or a clear error naming the shortcode. The name comes from the text of a
+// post, so it is checked before it becomes a path.
 const game = (name, slug) => {
+	if (!gameSlugOk(slug)) throw new Error(`::${name}: "${slug ?? ''}" is not a game name (lowercase letters, digits, . _ -)`);
 	const store = read(`content/store/${slug}.json`);
 	if (!store) throw new Error(`::${name}: no game "${slug}" in content/store/`);
 	return { store, own: read(`content/games/${slug}.json`) ?? {} };

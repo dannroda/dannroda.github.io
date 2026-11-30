@@ -10,6 +10,7 @@ import { markdownToHtml } from 'satteri';
 import { shortcodePlugin, shortcodes, markdownFeatures } from '../src/shortcodes.mjs';
 import { blocks as blockLibrary, blockTypes } from '../src/blocks/schema.mjs';
 import { reserved } from '../src/reserved.mjs';
+import { gameSlugOk } from '../src/sources.mjs';
 
 const PORT = Number(process.env.ADMIN_PORT ?? 4322);
 const SITE = Number(process.env.SITE_PORT ?? 4321);
@@ -20,6 +21,25 @@ const slugRe = /^[a-z0-9][a-z0-9-]*$/;
 // Every write and command needs it, so another site open in the browser can't drive this server.
 const token = randomBytes(16).toString('hex');
 const run = promisify(execFile);
+// Uploads come base64 in JSON: a 15 MB picture is about 20 MB of body. Anything bigger is refused before it's read.
+const MAX_BODY = 20 * 1024 * 1024;
+
+// One git or build operation at a time: two requests (a double click, two tabs) committing or restoring at once
+// would leave the working tree halfway. Each waits for the one before, whether it worked or not.
+let gitQueue = Promise.resolve();
+const serial = (fn) => (...args) => {
+	const next = gitQueue.then(() => fn(...args), () => fn(...args));
+	gitQueue = next.catch(() => {});
+	return next;
+};
+
+// A game's files, by the name the sync gave it; anything that would leave content/store/ is refused.
+function gameFiles(slug) {
+	if (!gameSlugOk(slug)) throw new Error('Juego desconocido');
+	const files = [`content/store/${slug}.json`, `content/games/${slug}.json`, `public/games/${slug}`].map((f) => at(f));
+	if (!files.every((f) => f.startsWith(root + sep))) throw new Error('Juego desconocido');
+	return files;
+}
 
 // --- Markdown front matter: written as JSON scalars (valid YAML); read back with the few forms these files use.
 export function parseMd(text) {
@@ -244,15 +264,15 @@ async function saveTexts(file, body) {
 
 const routes = {
 	'GET state': () => state(),
+	'GET media': () => media(),
 	'PUT game': async (slug, body) => {
-		if (!slugRe.test(slug.replace(/\./g, '-'))) throw new Error('Juego desconocido');
-		await readFile(at(`content/store/${slug}.json`)); // only games the sync knows
-		await writeJson(`content/games/${slug}.json`, body);
+		const [store, own] = gameFiles(slug);
+		await readFile(store); // only games the sync knows
+		await writeFile(own, JSON.stringify(body, null, 2) + '\n');
 	},
 	// Off the site now, not at the next store sync: the same files the sync's cleanup removes.
 	'DELETE game': async (slug) => {
-		if (!slugRe.test(slug.replace(/\./g, '-'))) throw new Error('Juego desconocido');
-		for (const f of [`content/store/${slug}.json`, `content/games/${slug}.json`, `public/games/${slug}`]) await rm(at(f), { recursive: true, force: true });
+		for (const f of gameFiles(slug)) await rm(f, { recursive: true, force: true });
 	},
 	'PUT sources': (_, body) => writeJson('content/sources.json', body),
 	'PUT profile': (_, body) => writeJson('content/profile.json', body),
@@ -337,12 +357,12 @@ const routes = {
 	},
 	'GET history': () => history(),
 	'POST diff': (_, { sha, path }) => diff(sha, path).then((text) => ({ text })),
-	'POST restore': async (_, { sha, path }) => {
+	'POST restore': serial(async (_, { sha, path }) => {
 		for (const p of [].concat(path)) await restore(sha, p);
-	},
-	'POST check': () => check(),
-	'POST sync': () => sh(process.execPath, ['scripts/sync-games.mjs']),
-	'POST publish': (_, body) => publish(String(body?.message ?? '').trim())
+	}),
+	'POST check': serial(() => check()),
+	'POST sync': serial(() => sh(process.execPath, ['scripts/sync-games.mjs'])),
+	'POST publish': serial((_, body) => publish(String(body?.message ?? '').trim()))
 };
 
 async function removeDoc(kind, slug, lang) {
@@ -365,6 +385,12 @@ const server = createServer(async (req, res) => {
 		if (url.pathname === '/') return send(200, (await readFile(at('admin/index.html'), 'utf8')).replace('__TOKEN__', token), types['.html']);
 		// The site's own modules the panel shares (block library, store links), so neither side keeps a copy.
 		if (Object.hasOwn(shared, url.pathname)) return send(200, await readFile(at(shared[url.pathname])), types['.js']);
+		// The panel's own stylesheet and modules (admin/app.css, admin/js/).
+		if (url.pathname === '/app.css' || url.pathname.startsWith('/js/')) {
+			const f = resolve(at('admin'), decodeURIComponent(url.pathname.slice(1)));
+			if (!f.startsWith(at('admin') + sep) || !/\.(css|js)$/.test(f)) return send(404, { error: 'not found' });
+			return send(200, await readFile(f), types[extname(f)]);
+		}
 		// Pictures for the panel (covers, uploads), straight from public/.
 		if (url.pathname.startsWith('/public/')) {
 			const f = resolve(root, decodeURIComponent(url.pathname.slice(1)));
@@ -375,8 +401,14 @@ const server = createServer(async (req, res) => {
 		const route = api === 'api' && routes[`${req.method} ${name}`];
 		if (!route) return send(404, { error: 'not found' });
 		if (req.headers['x-admin-token'] !== token) return send(403, { error: 'token' });
+		if (Number(req.headers['content-length'] ?? 0) > MAX_BODY) return send(413, { error: 'Demasiado grande (máximo 20 MB)' });
 		let raw = '';
-		for await (const chunk of req) raw += chunk;
+		let size = 0;
+		for await (const chunk of req) {
+			size += chunk.length;
+			if (size > MAX_BODY) return send(413, { error: 'Demasiado grande (máximo 20 MB)' });
+			raw += chunk;
+		}
 		const result = await route(decodeURIComponent(rest.join('/')), raw ? JSON.parse(raw) : null, url.searchParams);
 		send(200, result ?? { ok: true });
 	} catch (e) {
