@@ -1,26 +1,19 @@
 ---
 import AiTag from '../components/AiTag.astro';
-import { games, list, storeName, isCard, blurb, type Game } from '../games';
+import { games, isCard, blurb, gameHref, gameSub, gameAi } from '../games';
 import { t, url, type Lang } from '../i18n';
 import { tx, type Item } from './util';
 
 const { b, lang } = Astro.props as { b: Item; lang: Lang };
 const s = t[lang];
+// The counts and the filter cover every work on the site, jams and Lab included.
 const { all, work: paid, other } = await games();
-const href = (g: Game) => url(`/${lang}/games/${g.id}/`);
-const year = (g: Game) => (g.data.release_date ?? g.data.created)?.match(/\d{4}/)?.[0];
-// What a work was made with, as the store reports it: itch's "Made with" or the repo's language.
-const made = (g: Game) => [list(g.data.info?.['Made with'])?.split(', '), g.data.language].flat().filter(Boolean) as string[];
-const sub = (g: Game) => [storeName[g.data.source], ...made(g), year(g)].filter(Boolean).join(' · ');
-const ai = (g: Game) => g.own?.ai || 'none';
 // One component for two blocks: paid work, with the counts and the AI filter, and everything else that isn't a jam or Lab.
 const main = b.type === 'works';
 const id = main ? 'work' : 'other';
 const work = main ? paid : other;
-// The counts and the filter cover every work on the site, jams and Lab included.
-const everything = all;
 const levels = ['hand', 'assisted', 'vibe'] as const;
-const count = Object.fromEntries(levels.map((k) => [k, everything.filter((g) => ai(g) === k).length]));
+const count = Object.fromEntries(levels.map((k) => [k, all.filter((g) => gameAi(g) === k).length]));
 const filters = [['all', s.filterAll], ['hand', s.filterHand], ['assisted', s.filterAssisted], ['vibe', s.filterVibe]] as const;
 ---
 
@@ -29,8 +22,8 @@ const filters = [['all', s.filterAll], ['hand', s.filterHand], ['assisted', s.fi
 		<div>
 			<h2 id={`h-${id}`} data-rise>{tx(b.heading, lang)}</h2>
 			{main && <p class="count" data-rise>
-				<span data-for="all"><strong>{everything.length} {s.works}:</strong> {count.hand} {s.counts.hand}, {count.assisted} {s.counts.assisted} {s.and} {count.vibe} {s.counts.vibe}.</span>
-				{levels.map((k) => <span data-for={k}><strong>{count[k]} {s.of} {everything.length}:</strong> {s.legend[k][1]}</span>)}
+				<span data-for="all"><strong>{all.length} {s.works}:</strong> {count.hand} {s.counts.hand}, {count.assisted} {s.counts.assisted} {s.and} {count.vibe} {s.counts.vibe}.</span>
+				{levels.map((k) => <span data-for={k}><strong>{count[k]} {s.of} {all.length}:</strong> {s.legend[k][1]}</span>)}
 			</p>}
 		</div>
 		{main && <div class="filter" role="group" aria-label={s.filterGroup} hidden>
@@ -40,14 +33,14 @@ const filters = [['all', s.filterAll], ['hand', s.filterHand], ['assisted', s.fi
 	<div class="work-rows">
 		{
 			work.map((g) => (
-				<article class="work-row" data-ai={ai(g)} data-rise>
-					<a class="work-img" href={href(g)} tabindex="-1" aria-hidden="true">
+				<article class="work-row" data-ai={gameAi(g)} data-rise>
+					<a class="work-img" href={gameHref(g, lang)} tabindex="-1" aria-hidden="true">
 						{g.data.local_images.cover && <img class:list={{ gh: isCard(g), steam: g.data.source === 'steam' }} src={url(g.data.local_images.cover)} alt="" loading="lazy" width="960" height="540" />}
 					</a>
 					<div class="work-text">
-						<h3><a href={href(g)}>{g.data.title}</a></h3>
+						<h3><a href={gameHref(g, lang)}>{g.data.title}</a></h3>
 						{blurb(g, lang) && <p>{blurb(g, lang)}</p>}
-						<p class="meta"><span class="muted">{sub(g)}</span><AiTag lang={lang} level={g.own?.ai} /></p>
+						<p class="meta"><span class="muted">{gameSub(g)}</span><AiTag lang={lang} level={g.own?.ai} /></p>
 					</div>
 				</article>
 			))

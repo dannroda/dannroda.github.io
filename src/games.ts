@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { url, type Lang } from './i18n';
 
 export type Game = CollectionEntry<'store'> & { own?: CollectionEntry<'games'>['data'] };
 
@@ -35,4 +36,12 @@ export const storeName = { steam: 'Steam', itch: 'itch.io', github: 'GitHub', as
 export const list = (v: unknown) => (Array.isArray(v) ? v.join(', ') : typeof v === 'string' ? v : null);
 
 // The one line a list shows for a work: my own summary, then the store's text.
-export const blurb = (g: Game, lang: 'es' | 'en') => g.own?.summary?.[lang] || g.data.short?.[lang] || g.data.short?.en || g.data.description || null;
+export const blurb = (g: Game, lang: Lang) => g.own?.summary?.[lang] || g.data.short?.[lang] || g.data.short?.en || g.data.description || null;
+
+// How every list shows a work: its page, its year, the store and what it was made with, and its AI label.
+export const gameHref = (g: Game, lang: Lang) => url(`/${lang}/games/${g.id}/`);
+export const gameYear = (g: Game) => (g.data.release_date ?? g.data.created)?.match(/\d{4}/)?.[0];
+// What a work was made with, as the store reports it: itch's "Made with" or the repo's language.
+const madeWith = (g: Game) => [list(g.data.info?.['Made with'])?.split(', '), g.data.language].flat().filter(Boolean) as string[];
+export const gameSub = (g: Game) => [storeName[g.data.source], ...madeWith(g), gameYear(g)].filter(Boolean).join(' · ');
+export const gameAi = (g: Game) => g.own?.ai || 'none';

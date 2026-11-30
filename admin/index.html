@@ -169,7 +169,10 @@
 </head>
 <body>
 <div class="app" id="app"></div>
-<script>
+<script type="module">
+import { i18nTypes as I18N, emptyValue } from '/lib/schema.mjs';
+import { steamId, itchUrl, githubRepo, assetId } from '/lib/sources.mjs';
+
 const TOKEN = '__TOKEN__';
 const LANGS = { es: 'Español', en: 'English' };
 const AI = [['', 'Sin definir'], ['hand', 'Hecho a mano'], ['assisted', 'Asistido por IA'], ['vibe', 'Vibe-coded']];
@@ -178,11 +181,7 @@ const AREAS = [['design', 'Diseño'], ['code', 'Código'], ['art', 'Arte'], ['au
 const WHO = [['me', 'Yo'], ['ai', 'IA + revisión'], ['team', 'Equipo'], ['third', 'Terceros']];
 const STORES = { steam: 'Steam', itch: 'itch.io', github: 'GitHub', assetlib: 'Asset Library' };
 
-// The same reading of links as scripts/sync-games.mjs, to tie each source entry to its synced game.
-const steamId = (v) => Number(String(v).match(/(?:app\/)?(\d+)/)?.[1]);
-const itchUrl = (v) => String(v).trim().replace(/\/$/, '');
-const githubRepo = (v) => String(v).trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
-const assetId = (v) => Number(String(v).match(/(?:asset\/)?(\d+)/)?.[1]);
+// Ties each source entry to its synced game, reading links as scripts/sync-games.mjs does (src/sources.mjs).
 const matches = {
 	steam: (e, g) => steamId(e) === g.id,
 	itch: (e, g) => itchUrl(e.url ?? e) === g.url,
@@ -301,7 +300,7 @@ let pane;
 function render() {
 	const app = $('#app');
 	const views = [['games', 'Juegos y proyectos', '▦'], ['blog', 'Blog', '✎'], ['pages', 'Páginas', '▤'], ['media', 'Medios', '▣'], ['site', 'Sitio', '⚙'], ['history', 'Historial', '↺'], ['publish', 'Publicar', '⇪']];
-	const [list, editor, url] = ({ games: gamesView, blog: () => docsView('blog'), pages: pagesView, media: mediaView, site: siteView, history: historyView, publish: publishView })[view]();
+	const [list, editor, url] = ({ games: gamesView, blog: blogView, pages: pagesView, media: mediaView, site: siteView, history: historyView, publish: publishView })[view]();
 	// Only screens with a page of the site to show get the pane (and its button).
 	const show = preview && !!url;
 	// Collapsed, the menu is a strip of icons; each keeps its name as a tooltip and for screen readers.
@@ -468,15 +467,15 @@ function gamesView() {
 	return [list, editor, `/${lang}/games/${g.slug}/`];
 }
 
-// ---------- Blog and pages: one file per language, the shared fields kept equal in both.
-function newDoc(kind, title = '', data = {}) {
+// ---------- Blog: one file per language, the shared fields kept equal in both. (Pages are blocks, further down.)
+function newPost() {
 	if (!leave()) return;
-	title = prompt(kind === 'blog' ? 'Título del post' : 'Título de la página', title);
+	const title = prompt('Título del post');
 	if (!title) return;
 	const slug = slugify(title);
-	if (S[kind].some((d) => d.slug === slug) || (kind === 'pages' && S.reserved.includes(slug))) return toast(`Ya existe /${slug}/`, true);
-	view = kind; sel = slug; lang = 'es'; dirty = true;
-	draft = { slug, isNew: true, es: { data: { title, ...(kind === 'blog' ? { date: today(), description: '', tags: [], draft: true } : { description: '', project: '', draft: true }), ...data }, body: '' } };
+	if (S.blog.some((d) => d.slug === slug)) return toast(`Ya existe /blog/${slug}/`, true);
+	view = 'blog'; sel = slug; lang = 'es'; dirty = true;
+	draft = { slug, isNew: true, es: { data: { title, date: today(), description: '', tags: [], draft: true }, body: '' } };
 	render();
 }
 const scheduled = (m) => !m.draft && String(m.date ?? '') > today();
@@ -489,10 +488,10 @@ function sendPreview() {
 	previewTimer = setTimeout(async () => {
 		const frame = $('iframe');
 		const d = draft?.[lang];
-		if (!frame || !d || !['blog', 'pages'].includes(view)) return;
-		const { html, error } = await api('POST', 'render', { md: d.body ?? '', kind: view, lang });
+		if (!frame || !d || view !== 'blog') return;
+		const { html, error } = await api('POST', 'render', { md: d.body ?? '', kind: 'blog', lang });
 		const m = d.data;
-		const meta = view === 'blog' ? [m.date && fmtDay(m.date), m.draft && 'Borrador', scheduled(m) && 'Programado'].filter(Boolean).join(' · ') : (S.games.find((g) => g.slug === m.project)?.store.title ?? '');
+		const meta = [m.date && fmtDay(m.date), m.draft && 'Borrador', scheduled(m) && 'Programado'].filter(Boolean).join(' · ');
 		frame.contentWindow?.postMessage({ title: m.title, meta, description: m.description, html: error ? `<p style="color:#f27a6b"><strong>Error:</strong> ${error.replace(/</g, '&lt;')}</p>${html ?? ''}` : html }, S.site);
 	}, 200);
 }
@@ -509,12 +508,16 @@ async function prepare(file) {
 	const blob = await new Promise((r) => canvas.toBlob(r, 'image/webp', 0.85));
 	return new File([blob], file.name.replace(/\.\w+$/, '') + '.webp', { type: 'image/webp' });
 }
-async function upload(file) {
-	const f = await prepare(file);
-	const bytes = new Uint8Array(await f.arrayBuffer());
+// In chunks: one spread of a whole picture's bytes overflows the call stack.
+async function fileToBase64(file) {
+	const bytes = new Uint8Array(await file.arrayBuffer());
 	let bin = '';
 	for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-	return (await api('POST', 'media', { name: f.name, data: btoa(bin) })).url;
+	return btoa(bin);
+}
+async function upload(file) {
+	const f = await prepare(file);
+	return (await api('POST', 'media', { name: f.name, data: await fileToBase64(f) })).url;
 }
 const kb = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.round(n / 1e3)} KB`);
 
@@ -606,14 +609,14 @@ function mdEditor(d) {
 	return h('div.md', {}, tools, ta);
 }
 
-function docsView(kind) {
-	const docs = [...S[kind]].sort((a, b) => kind === 'blog' ? String((b.es ?? b.en).data.date).localeCompare(String((a.es ?? a.en).data.date)) : a.slug.localeCompare(b.slug));
-	const list = h('div.list', {}, h('div.list-head', {}, h('button.primary', { onclick: () => newDoc(kind) }, kind === 'blog' ? '+ Nuevo post' : '+ Nueva página')),
-		docs.map((d) => { const m = (d.es ?? d.en).data; return h('button.item', { 'aria-current': String(sel === d.slug), onclick: () => go(kind, d.slug) },
-			h('span', { style: 'min-width:0' }, h('div.t', {}, m.title), h('div.s', {}, kind === 'blog' ? String(m.date ?? '') : `/${d.slug}/`, m.draft && h('span.tag.off', {}, 'borrador'), scheduled(m) && h('span.tag.on', {}, 'programado'), Object.keys(LANGS).map((l) => d[l] && h('span.tag', {}, l))))); }),
+function blogView() {
+	const docs = [...S.blog].sort((a, b) => String((b.es ?? b.en).data.date).localeCompare(String((a.es ?? a.en).data.date)));
+	const list = h('div.list', {}, h('div.list-head', {}, h('button.primary', { onclick: newPost }, '+ Nuevo post')),
+		docs.map((d) => { const m = (d.es ?? d.en).data; return h('button.item', { 'aria-current': String(sel === d.slug), onclick: () => go('blog', d.slug) },
+			h('span', { style: 'min-width:0' }, h('div.t', {}, m.title), h('div.s', {}, String(m.date ?? ''), m.draft && h('span.tag.off', {}, 'borrador'), scheduled(m) && h('span.tag.on', {}, 'programado'), Object.keys(LANGS).map((l) => d[l] && h('span.tag', {}, l))))); }),
 		!docs.length && h('div.empty', {}, 'Nada todavía.'));
-	const doc = S[kind].find((d) => d.slug === sel);
-	if (!doc && !draft?.isNew) return [list, h('div.empty', {}, kind === 'blog' ? 'Elegí un post o creá uno.' : 'Las páginas se publican en /es/<nombre>/ y /en/<nombre>/: landings y todo lo que no es un post.')];
+	const doc = S.blog.find((d) => d.slug === sel);
+	if (!doc && !draft?.isNew) return [list, h('div.empty', {}, 'Elegí un post o creá uno.')];
 	draft ??= clone(doc);
 	const other = lang === 'es' ? 'en' : 'es';
 	if (!draft[lang]) return [list, h('div.editor', {},
@@ -623,39 +626,38 @@ function docsView(kind) {
 	const d = draft[lang];
 	const shared = (k, v) => { for (const l of Object.keys(LANGS)) if (draft[l]) draft[l].data[k] = v; touch(); sendPreview(); };
 	const save = async () => {
-		await api('PUT', `${kind}/${draft.slug}`, { es: draft.es, en: draft.en });
+		await api('PUT', `blog/${draft.slug}`, { es: draft.es, en: draft.en });
 		dirty = false; draft = null;
 		await reload();
 		toast('Guardado');
 	};
 	const renameIt = async () => {
 		if (!leave()) return;
-		const to = prompt(`Nuevo nombre (la dirección pasa a ser /${kind === 'blog' ? 'blog/' : ''}<nombre>/). Los links que ya compartiste a la anterior dejan de andar.`, draft.slug);
+		const to = prompt(`Nuevo nombre (la dirección pasa a ser /blog/<nombre>/). Los links que ya compartiste a la anterior dejan de andar.`, draft.slug);
 		if (!to || to === draft.slug) return;
 		try {
-			await api('POST', `rename/${kind}/${draft.slug}`, { to: slugify(to) });
+			await api('POST', `rename/blog/${draft.slug}`, { to: slugify(to) });
 			dirty = false; draft = null; sel = slugify(to);
 			await reload();
 			toast('Renombrado');
 		} catch (e) { toast(e.message, true); }
 	};
 	const live = (input) => { input.addEventListener('input', sendPreview); return input; };
-	const path = kind === 'blog' ? `/${lang}/blog/${draft.slug}/` : `/${lang}/${draft.slug}/`;
+	const path = `/${lang}/blog/${draft.slug}/`;
 	const editor = h('div.editor', {},
 		h('div.bar', {}, h('h1.grow', {}, d.data.title || '(sin título)'), h('button.primary', { id: 'save', onclick: () => save().catch((e) => toast(e.message, true)) }, 'Guardar')),
 		h('div.bar.hint', {}, h('span', {}, path), h('span.tag', {}, LANGS[lang]), draft.isNew ? h('span', {}, '· nuevo, todavía sin guardar') : h('button.link', { onclick: renameIt }, 'Cambiar nombre')),
 		field('Título', live(text(d.data, 'title', { oninput: (e) => { set(d.data, 'title', e.target.value); $('h1').textContent = e.target.value; } }))),
 		field('Bajada', live(area(d.data, 'description', { rows: 2 })), 'Debajo del título y en buscadores y redes.'),
 		h('div.two', {},
-			kind === 'blog' && field('Fecha', h('input', { type: 'date', value: String(d.data.date ?? '').slice(0, 10), onchange: (e) => { shared('date', e.target.value); render(); } }),
+			field('Fecha', h('input', { type: 'date', value: String(d.data.date ?? '').slice(0, 10), onchange: (e) => { shared('date', e.target.value); render(); } }),
 				scheduled(d.data) ? `Programado: sale el ${fmtDay(d.data.date)}, con el deploy diario de las 6:00 (hora argentina). Publicalo antes.` : 'Con una fecha futura, el post queda programado.'),
-			kind === 'blog' && field('Tags', h('input', { value: (d.data.tags ?? []).join(', '), onchange: (e) => shared('tags', e.target.value.split(',').map((s) => s.trim()).filter(Boolean)) }), 'Separados por comas.'),
-			kind === 'pages' && field('Proyecto', select([['', 'Ninguno'], ...[...S.games].sort((a, b) => a.store.title.localeCompare(b.store.title)).map((g) => [g.slug, g.store.title])], d.data.project, (v) => shared('project', v)), 'Su ficha linkea a esta página.')),
+			field('Tags', h('input', { value: (d.data.tags ?? []).join(', '), onchange: (e) => shared('tags', e.target.value.split(',').map((s) => s.trim()).filter(Boolean)) }), 'Separados por comas.')),
 		h('label.check', {}, h('input', { type: 'checkbox', checked: !!d.data.draft, onchange: (e) => { shared('draft', e.target.checked); render(); } }), 'Borrador', h('span.hint', {}, '(solo se ve en la vista previa, no se publica)')),
 		mdEditor(d),
 		!draft.isNew && h('div.bar', {},
-			draft.es && draft.en && h('button.danger', { onclick: async () => { if (!confirm(`¿Borrar la versión en ${LANGS[lang]}?`)) return; await api('DELETE', `${kind}/${draft.slug}?lang=${lang}`); dirty = false; draft = null; await reload(); } }, `Borrar versión en ${LANGS[lang]}`),
-			h('button.danger', { onclick: async () => { if (!confirm(`¿Borrar «${d.data.title}» en todos los idiomas?`)) return; await api('DELETE', `${kind}/${draft.slug}`); dirty = false; go(kind); await reload(); } }, 'Borrar todo'))
+			draft.es && draft.en && h('button.danger', { onclick: async () => { if (!confirm(`¿Borrar la versión en ${LANGS[lang]}?`)) return; await api('DELETE', `blog/${draft.slug}?lang=${lang}`); dirty = false; draft = null; await reload(); } }, `Borrar versión en ${LANGS[lang]}`),
+			h('button.danger', { onclick: async () => { if (!confirm(`¿Borrar «${d.data.title}» en todos los idiomas?`)) return; await api('DELETE', `blog/${draft.slug}`); dirty = false; go('blog'); await reload(); } }, 'Borrar todo'))
 	);
 	return [list, editor, `/${lang}/admin-preview/`];
 }
@@ -664,9 +666,7 @@ function docsView(kind) {
 // come from src/blocks/schema.mjs. The preview shows the page as edited, before saving: every change is written to a
 // scratch file that /<lang>/admin-draft/ renders. Text changes show at once; other changes reload the preview.
 let openBlock = null;
-const I18N = ['text', 'textarea', 'html', 'markdown', 'image', 'url', 'tags'];
 const blockDef = (type) => S.blocks.find((b) => b.type === type);
-const emptyValue = (f) => (f.type === 'list' ? [] : f.type === 'tags' ? { es: [], en: [] } : f.type === 'bool' ? false : f.type === 'select' ? f.options[0][0] : I18N.includes(f.type) ? { es: '', en: '' } : '');
 const emptyOf = (fields) => Object.fromEntries(fields.map((f) => [f.key, emptyValue(f)]));
 const newBlockId = () => { const ids = new Set(draft.blocks.map((b) => b.id)); let n = 1; while (ids.has(`b${n}`)) n++; return `b${n}`; };
 // A translated value in the language being edited (older plain strings count for both).
@@ -717,7 +717,7 @@ function blockField(f, obj, key) {
 		const v = String(tv(obj[f.key]));
 		const attrs = { value: v, 'data-key': key, placeholder: String(otherOf(obj[f.key])), onfocus: focus,
 			oninput: (e) => { setT(obj, f.key, e.target.value); f.type === 'url' ? (touch(), scheduleDraft(false)) : textChange(key, e.target.value); } };
-		input = f.type === 'text' || f.type === 'url' ? h('input', { ...attrs, type: f.type === 'url' ? 'text' : 'text' }) : h('textarea', { ...attrs, rows: Math.min(8, Math.max(2, Math.ceil(v.length / 70))) });
+		input = f.type === 'text' || f.type === 'url' ? h('input', { ...attrs, type: 'text' }) : h('textarea', { ...attrs, rows: Math.min(8, Math.max(2, Math.ceil(v.length / 70))) });
 	} else if (f.type === 'markdown') {
 		// The post editor, pointed at this field.
 		const proxy = { get body() { return tv(obj[f.key]); }, set body(v) { setT(obj, f.key, v); structChange(700); } };
@@ -927,10 +927,7 @@ function mediaView() {
 						const f = e.target.files[0];
 						if (!f) return;
 						try {
-							const bytes = new Uint8Array(await f.arrayBuffer());
-							let bin = '';
-							for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-							await api('POST', 'media', { name: f.name, data: btoa(bin), replace: m.name });
+							await api('POST', 'media', { name: f.name, data: await fileToBase64(f), replace: m.name });
 							await reload();
 							toast(m.usedIn.length ? `Reemplazada en ${m.usedIn.length} lugar(es)` : 'Reemplazada');
 						} catch (err) { toast(err.message, true); }
@@ -1074,12 +1071,12 @@ const ST = { M: 'Cambiado', A: 'Nuevo', D: 'Borrado', R: 'Renombrado', '?': 'Nue
 // "content/games/fracas.json" -> "Fracas (tu ficha)": what a file is, in the panel's words.
 function fileName(p) {
 	const game = (slug) => S.games.find((g) => g.slug === slug)?.store.title ?? slug;
-	const doc = (kind, slug) => (S[kind].find((d) => d.slug === slug)?.es ?? S[kind].find((d) => d.slug === slug)?.en)?.data.title;
+	const post = (slug) => { const d = S.blog.find((x) => x.slug === slug); return (d?.es ?? d?.en)?.data.title; };
 	let m;
 	if ((m = p.match(/^content\/games\/(.+)\.json$/))) return `${game(m[1])} · tu ficha`;
 	if ((m = p.match(/^content\/store\/(.+)\.json$/))) return `${game(m[1])} · datos de la tienda`;
 	if ((m = p.match(/^public\/games\/([^/]+)\/(.+)$/))) return `${game(m[1])} · imagen ${m[2]}`;
-	if ((m = p.match(/^content\/(blog|pages)\/(es|en)\/(.+)\.md$/))) return `${m[1] === 'blog' ? 'Post' : 'Página'} «${(m[1] === 'blog' && doc(m[1], m[3])) || m[3]}» (${m[2]})`;
+	if ((m = p.match(/^content\/blog\/(es|en)\/(.+)\.md$/))) return `Post «${post(m[2]) || m[2]}» (${m[1]})`;
 	if ((m = p.match(/^content\/pages\/(.+)\.json$/))) return m[1] === 'home' ? 'Página de inicio' : `Página «${(S.pages[m[1]] && pageTitle(S.pages[m[1]])) || m[1]}»`;
 	if ((m = p.match(/^public\/media\/(.+)$/))) return `Medios · ${m[1]}`;
 	return { 'content/texts.json': 'Textos del sitio', 'content/sources.json': 'Lista de juegos y proyectos', 'content/profile.json': 'Links de contacto' }[p] ?? p;
@@ -1153,10 +1150,10 @@ function warnings() {
 		walk(p.blocks);
 		if (half) w.push([`${name}: ${half} texto(s) en un solo idioma`, open]);
 	}
-	for (const kind of ['blog']) for (const d of S[kind]) {
+	for (const d of S.blog) {
 		const m = (d.es ?? d.en).data;
-		const name = `${kind === 'blog' ? 'Post' : 'Página'} «${m.title}»`;
-		const open = () => go(kind, d.slug);
+		const name = `Post «${m.title}»`;
+		const open = () => go('blog', d.slug);
 		if (!d.es || !d.en) w.push([`${name}: solo en ${d.es ? 'español' : 'inglés'}`, open]);
 		if (m.draft) w.push([`${name}: es borrador, no se publica`, open]);
 		else if (scheduled(m)) w.push([`${name}: programado para el ${fmtDay(m.date)}`, open]);

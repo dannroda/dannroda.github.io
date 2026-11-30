@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 import { markdownToHtml } from 'satteri';
 import { shortcodePlugin, shortcodes, markdownFeatures } from '../src/shortcodes.mjs';
 import { blocks as blockLibrary, blockTypes } from '../src/blocks/schema.mjs';
+import { reserved } from '../src/reserved.mjs';
 
 const PORT = Number(process.env.ADMIN_PORT ?? 4322);
 const SITE = Number(process.env.SITE_PORT ?? 4321);
@@ -16,8 +17,6 @@ const root = resolve(import.meta.dirname, '..');
 const at = (...p) => resolve(root, ...p);
 const langs = ['es', 'en'];
 const slugRe = /^[a-z0-9][a-z0-9-]*$/;
-// Paths the site already serves under /<lang>/.
-const reserved = ['blog', 'games', 'wiki', 'links', 'rss.xml', 'admin-preview', 'admin-draft', 'home'];
 // Every write and command needs it, so another site open in the browser can't drive this server.
 const token = randomBytes(16).toString('hex');
 const run = promisify(execFile);
@@ -114,15 +113,15 @@ async function state() {
 	};
 }
 
-async function saveDoc(kind, slug, body) {
+// A post: content/blog/<lang>/<slug>.md, one file per language. (Pages are JSON, saved by 'PUT page'.)
+async function savePost(slug, body) {
 	if (!slugRe.test(slug)) throw new Error('El nombre solo puede tener minúsculas, números y guiones');
-	if (kind === 'pages' && reserved.includes(slug)) throw new Error(`/${slug}/ ya es una página del sitio`);
 	for (const lang of langs) {
 		const d = body[lang];
 		if (!d) continue;
 		if (!String(d.data?.title ?? '').trim()) throw new Error(`Falta el título (${lang})`);
-		await mkdir(at(`content/${kind}/${lang}`), { recursive: true });
-		await writeFile(at(`content/${kind}/${lang}/${slug}.md`), writeMd({ data: d.data, body: d.body ?? '' }));
+		await mkdir(at(`content/blog/${lang}`), { recursive: true });
+		await writeFile(at(`content/blog/${lang}/${slug}.md`), writeMd({ data: d.data, body: d.body ?? '' }));
 	}
 }
 
@@ -257,7 +256,7 @@ const routes = {
 	},
 	'PUT sources': (_, body) => writeJson('content/sources.json', body),
 	'PUT profile': (_, body) => writeJson('content/profile.json', body),
-	'PUT blog': (slug, body) => saveDoc('blog', slug, body),
+	'PUT blog': (slug, body) => savePost(slug, body),
 	'PUT page': async (slug, body) => {
 		if (!slugRe.test(slug) || (slug !== 'home' && reserved.includes(slug))) throw new Error('Ese nombre ya es una ruta del sitio');
 		if (!Array.isArray(body?.blocks) || body.blocks.some((b) => !blockTypes.includes(b?.type) || !b.id)) throw new Error('Un bloque no es de ningún tipo conocido');
@@ -351,6 +350,7 @@ async function removeDoc(kind, slug, lang) {
 	for (const l of lang ? [lang] : langs) if (langs.includes(l)) await rm(at(`content/${kind}/${l}/${slug}.md`), { force: true });
 }
 
+const shared = { '/lib/schema.mjs': 'src/blocks/schema.mjs', '/lib/sources.mjs': 'src/sources.mjs' };
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 
 const server = createServer(async (req, res) => {
@@ -363,6 +363,8 @@ const server = createServer(async (req, res) => {
 	const url = new URL(req.url, 'http://localhost');
 	try {
 		if (url.pathname === '/') return send(200, (await readFile(at('admin/index.html'), 'utf8')).replace('__TOKEN__', token), types['.html']);
+		// The site's own modules the panel shares (block library, store links), so neither side keeps a copy.
+		if (Object.hasOwn(shared, url.pathname)) return send(200, await readFile(at(shared[url.pathname])), types['.js']);
 		// Pictures for the panel (covers, uploads), straight from public/.
 		if (url.pathname.startsWith('/public/')) {
 			const f = resolve(root, decodeURIComponent(url.pathname.slice(1)));

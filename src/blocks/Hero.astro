@@ -1,8 +1,8 @@
 ---
 import AiTag from '../components/AiTag.astro';
-import { games, isCard, blurb, type Game } from '../games';
+import { games, isCard, blurb, gameHref, gameYear } from '../games';
 import { t, url, type Lang } from '../i18n';
-import { tx, img, link, pill, size, type Item } from './util';
+import { tx, link, pill, size, type Item } from './util';
 
 const { b, lang } = Astro.props as { b: Item; lang: Lang };
 const s = t[lang];
@@ -10,8 +10,6 @@ const { all } = await games();
 // The first screen shows what the admin marks as featured: nothing, one work, or a carousel of several.
 const featured = b.side === 'featured' ? all.filter((g) => g.own?.show === 'featured') : [];
 const game = b.game ? all.find((g) => g.id === b.game) : null;
-const href = (g: Game) => url(`/${lang}/games/${g.id}/`);
-const year = (g: Game) => (g.data.release_date ?? g.data.created)?.match(/\d{4}/)?.[0];
 const buttons = (b.buttons ?? []) as Item[];
 const chips = (b.chips ?? []) as Item[];
 const id = `h-${b.id}`;
@@ -34,12 +32,12 @@ const id = `h-${b.id}`;
 					)}
 				</div>
 			</div>
-			{b.side === 'image' && img(b.image, lang) && (
+			{b.side === 'image' && link(b.image, lang) && (
 				<figure class="ga-shot">
 					<picture>
 						{/* A wide screenshot is unreadable on a phone: there, the narrow one. */}
-						{img(b.imageMobile, lang) && <source media="(max-width: 860px)" srcset={img(b.imageMobile, lang)} {...size(b, 'imageMobile', lang)} />}
-						<img src={img(b.image, lang)} {...size(b, 'image', lang)} alt={tx(b.imageAlt, lang)} />
+						{link(b.imageMobile, lang) && <source media="(max-width: 860px)" srcset={link(b.imageMobile, lang)} {...size(b, 'imageMobile', lang)} />}
+						<img src={link(b.image, lang)} {...size(b, 'image', lang)} alt={tx(b.imageAlt, lang)} />
 					</picture>
 					{tx(b.caption, lang) && <figcaption>{tx(b.caption, lang)}</figcaption>}
 				</figure>
@@ -64,12 +62,12 @@ const id = `h-${b.id}`;
 					<div class="hero-track">
 						{featured.map((g) => (
 							<figure>
-								<a href={href(g)}>
+								<a href={gameHref(g, lang)}>
 									{g.data.local_images.cover && <img class:list={{ gh: isCard(g), steam: g.data.source === 'steam' }} src={url(g.data.local_images.cover)} alt={g.data.title} width="1120" height="700" />}
 								</a>
 								<figcaption>
-									<span><strong><a href={href(g)}>{g.data.title}</a>.</strong> {blurb(g, lang)}</span>
-									<span class="muted">{year(g)}</span>
+									<span><strong><a href={gameHref(g, lang)}>{g.data.title}</a>.</strong> {blurb(g, lang)}</span>
+									<span class="muted">{gameYear(g)}</span>
 								</figcaption>
 							</figure>
 						))}
@@ -82,9 +80,9 @@ const id = `h-${b.id}`;
 					)}
 				</div>
 			)}
-			{b.side === 'image' && img(b.image, lang) && (
+			{b.side === 'image' && link(b.image, lang) && (
 				<figure class="hero-featured" data-rise>
-					<img src={img(b.image, lang)} {...size(b, 'image', lang)} alt={tx(b.imageAlt, lang)} />
+					<img src={link(b.image, lang)} {...size(b, 'image', lang)} alt={tx(b.imageAlt, lang)} />
 					{tx(b.caption, lang) && <figcaption class="small">{tx(b.caption, lang)}</figcaption>}
 				</figure>
 			)}

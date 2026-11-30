@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import AiTag from '../../../components/AiTag.astro';
 import { pages } from '../../../posts';
-import { games, list, storeName, isCard, repoOf, type Game } from '../../../games';
+import { games, list, storeName, isCard, repoOf, blurb, type Game } from '../../../games';
 import { t, url, langs, term, fmtDate, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
@@ -16,9 +16,8 @@ const s = t[lang];
 const { game } = Astro.props as { game: Game };
 const d = game.data;
 const own = game.own;
-const storeText = d.short?.[lang] || d.short?.en || d.description;
 const jamLine = d.jam && [d.jam.name, d.jam.theme && `${s.theme}: “${d.jam.theme}”`].filter(Boolean).join(' · ');
-const short = own?.summary[lang] || storeText || jamLine;
+const short = blurb(game, lang) || jamLine;
 const fallback = !own?.summary[lang] && d.short && !d.short[lang];
 const role = own?.role[lang];
 const authorship = own?.authorship ?? [];

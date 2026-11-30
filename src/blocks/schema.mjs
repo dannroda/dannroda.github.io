@@ -32,6 +32,7 @@ export const blocks = [
 		type: 'hero', label: 'Portada', group: 'Secciones',
 		help: 'El primer pantallazo: título grande, bajada, botones y una imagen o los trabajos destacados.',
 		fields: [
+			anchor,
 			{ key: 'layout', label: 'Diseño', type: 'select', options: [['split', 'Texto e imagen lado a lado'], ['stacked', 'Título arriba, imagen abajo']] },
 			{ key: 'title', label: 'Título', type: 'html', hint: '<em>palabra</em> la pinta del color de acento.' },
 			{ key: 'intro', label: 'Bajada', type: 'html' },
@@ -136,7 +137,7 @@ export const blocks = [
 	{
 		type: 'panels', label: 'Paneles', group: 'Secciones',
 		help: 'Dos o más recuadros lado a lado, cada uno con su imagen o un bloque de código.',
-		fields: [{ key: 'panels', label: 'Paneles', type: 'list', fields: [
+		fields: [anchor, { key: 'panels', label: 'Paneles', type: 'list', fields: [
 			{ key: 'eyebrow', label: 'Antetítulo', type: 'text' },
 			{ key: 'heading', label: 'Título', type: 'text' },
 			{ key: 'text', label: 'Texto', type: 'html' },
@@ -161,10 +162,6 @@ export const blocks = [
 ];
 
 export const blockTypes = blocks.map((b) => b.type);
-export const blockOf = (type) => blocks.find((b) => b.type === type);
 
-// An empty block of a type, as the admin adds it.
-export function emptyBlock(type, id) {
-	const empty = (f) => (f.type === 'list' ? [] : f.type === 'tags' ? { es: [], en: [] } : f.type === 'bool' ? false : f.type === 'select' ? f.options[0][0] : i18nTypes.includes(f.type) ? { es: '', en: '' } : '');
-	return { id, type, ...Object.fromEntries(blockOf(type).fields.map((f) => [f.key, empty(f)])) };
-}
+// An empty value of a field, as the admin fills a new block or list item.
+export const emptyValue = (f) => (f.type === 'list' ? [] : f.type === 'tags' ? { es: [], en: [] } : f.type === 'bool' ? false : f.type === 'select' ? f.options[0][0] : i18nTypes.includes(f.type) ? { es: '', en: '' } : '');

@@ -17,7 +17,6 @@ export const words = (v: unknown, lang: Lang): string[] => {
 	const o = (v ?? {}) as Record<string, string[]>;
 	return o[lang]?.length ? o[lang] : o[lang === 'es' ? 'en' : 'es'] ?? [];
 };
-export const img = (v: unknown, lang: Lang) => link(v, lang);
 export const pill = (style: string | undefined) => (style === 'primary' ? 'pill primary' : style === 'ghost' ? 'pill ghost' : 'pill');
 // Fields of list items arrive untyped from JSON.
 export type Item = Record<string, any>;

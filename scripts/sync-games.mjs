@@ -3,15 +3,12 @@
 // Usage: node scripts/sync-games.mjs
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, posix } from 'node:path';
+import { steamId, itchUrl, githubRepo, assetId } from '../src/sources.mjs';
 
 const UA = { 'user-agent': 'dann.com.ar game sync' };
 const sources = JSON.parse(await readFile('content/sources.json', 'utf8'));
 
 // content/sources.json is edited in the admin, so entries may be links or bare ids.
-export const steamId = (v) => Number(String(v).match(/(?:app\/)?(\d+)/)?.[1]);
-export const itchUrl = (v) => String(v).trim().replace(/\/$/, '');
-export const githubRepo = (v) => String(v).trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
-export const assetId = (v) => Number(String(v).match(/(?:asset\/)?(\d+)/)?.[1]);
 // "owner/repo" (its docs/ folder) or a folder link "https://github.com/owner/repo/tree/<branch>/<folder>".
 // shortcut: a branch with "/" in its name reads as branch + folder; fine until such a branch is used.
 export function wikiSource(v) {

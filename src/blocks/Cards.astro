@@ -4,14 +4,14 @@ import Shot from './Shot.astro';
 import Copy from './Copy.astro';
 import Card from './Card.astro';
 import type { Lang } from '../i18n';
-import { tx, img, link, pill, type Item } from './util';
+import { tx, link, pill, type Item } from './util';
 
 const { b, lang } = Astro.props as { b: Item; lang: Lang };
 const items = (b.items ?? []) as Item[];
 const commands = (b.commands ?? []) as Item[];
 const buttons = (b.buttons ?? []) as Item[];
 const id = `h-${b.id}`;
-const side = !!img(b.image, lang);
+const side = !!link(b.image, lang);
 ---
 
 <section id={b.anchor || undefined} class="ga-section" aria-labelledby={tx(b.heading, lang) ? id : undefined}>
