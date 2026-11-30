@@ -24,7 +24,8 @@ const sideImage = [
 const button = [
 	{ key: 'label', label: 'Texto', type: 'text' },
 	{ key: 'url', label: 'Link', type: 'url' },
-	{ key: 'style', label: 'Estilo', type: 'select', options: [['primary', 'Principal'], ['plain', 'Normal'], ['ghost', 'Borde']] }
+	{ key: 'style', label: 'Estilo', type: 'select', options: [['primary', 'Principal'], ['plain', 'Normal'], ['ghost', 'Borde']] },
+	{ key: 'os', label: 'Sistema', type: 'select', options: [['', 'Todos'], ['linux', 'Linux'], ['windows', 'Windows'], ['mac', 'macOS']] }
 ];
 
 export const blocks = [

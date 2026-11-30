@@ -1,6 +1,7 @@
 ---
+import ButtonLink from './ButtonLink.astro';
 import { url, type Lang } from '../i18n';
-import { tx, link, pill, type Item } from './util';
+import { tx, type Item } from './util';
 
 const { b, lang } = Astro.props as { b: Item; lang: Lang };
 const notes = (b.notes ?? []) as Item[];
@@ -15,7 +16,7 @@ const id = `h-${b.id}`;
 		<div class="ga-install-left">
 			<h2 id={id}>{tx(b.heading, lang)}</h2>
 			{notes.map((x) => <p class="small" set:html={tx(x.text, lang)} />)}
-			{buttons.length > 0 && <div class="pills">{buttons.map((x) => <a class={pill(x.style)} href={link(x.url, lang)}>{tx(x.label, lang)}</a>)}</div>}
+			{buttons.length > 0 && <div class="pills">{buttons.map((x) => <ButtonLink x={x} lang={lang} />)}</div>}
 		</div>
 		{steps.length > 0 && <ol>{steps.map((x) => <li set:html={tx(x.text, lang)} />)}</ol>}
 	</div>

@@ -1,8 +1,9 @@
 ---
 import AiTag from '../components/AiTag.astro';
+import ButtonLink from './ButtonLink.astro';
 import { games, isCard, blurb, gameHref, gameYear } from '../games';
 import { t, url, type Lang } from '../i18n';
-import { tx, link, pill, size, type Item } from './util';
+import { tx, link, size, type Item } from './util';
 
 const { b, lang } = Astro.props as { b: Item; lang: Lang };
 const s = t[lang];
@@ -23,7 +24,7 @@ const id = `h-${b.id}`;
 				<h1 id={id} set:html={tx(b.title, lang)} />
 				<div class="ga-hero-side">
 					{tx(b.intro, lang) && <p class="ga-lead" set:html={tx(b.intro, lang)} />}
-					{buttons.length > 0 && <div class="pills">{buttons.map((x) => <a class={pill(x.style)} href={link(x.url, lang)}>{tx(x.label, lang)}</a>)}</div>}
+					{buttons.length > 0 && <div class="pills">{buttons.map((x) => <ButtonLink x={x} lang={lang} />)}</div>}
 					{(game || chips.length > 0) && (
 						<div class="ga-agents">
 							{game && <AiTag lang={lang} level={game.own?.ai} />}
@@ -49,7 +50,7 @@ const id = `h-${b.id}`;
 			<div class="hero-text">
 				<h1 id={id} data-rise set:html={tx(b.title, lang)} />
 				{tx(b.intro, lang) && <p class="hero-intro" data-rise set:html={tx(b.intro, lang)} />}
-				{buttons.length > 0 && <p class="pills" data-rise>{buttons.map((x) => <a class={pill(x.style)} href={link(x.url, lang)}>{tx(x.label, lang)}</a>)}</p>}
+				{buttons.length > 0 && <p class="pills" data-rise>{buttons.map((x) => <ButtonLink x={x} lang={lang} />)}</p>}
 				{(game || chips.length > 0) && (
 					<div class="ga-agents" data-rise>
 						{game && <AiTag lang={lang} level={game.own?.ai} />}

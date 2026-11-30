@@ -1,0 +1,31 @@
+---
+import type { Lang } from '../i18n';
+import { tx, link, pill, type Item } from './util';
+
+const { x, lang } = Astro.props as { x: Item; lang: Lang };
+---
+
+<a class={pill(x.style)} href={link(x.url, lang)} data-os={x.os || undefined}>{tx(x.label, lang)}</a>
+
+<script>
+	import { detectOs } from '../platform.mjs';
+
+	// Promote the button matching the visitor's OS to first + primary; other OS buttons stay visible as plain.
+	const os = detectOs();
+	if (os) {
+		const groups = new Set<Element>();
+		document.querySelectorAll<HTMLAnchorElement>('a[data-os]').forEach((a) => {
+			if (a.parentElement) groups.add(a.parentElement);
+		});
+		for (const group of groups) {
+			const osButtons = [...group.querySelectorAll<HTMLAnchorElement>(':scope > a[data-os]')];
+			const match = osButtons.find((a) => a.dataset.os === os);
+			if (!match) continue;
+			group.insertBefore(match, osButtons[0]);
+			for (const a of osButtons) {
+				a.classList.toggle('primary', a === match);
+				if (a === match) a.classList.remove('ghost');
+			}
+		}
+	}
+</script>
