@@ -71,7 +71,7 @@ const wiki = (await getCollection('wiki', (w) => w.data.wiki === game.id || w.da
 				{landing && <a class="pill" href={landing}>{s.projectPage}{landing.startsWith('https://') && ' ↗'}</a>}
 				{repo && <a class="pill" href={`https://github.com/${repo}`}>{s.codeOn} GitHub ↗</a>}
 				{wiki && <a class="pill" href={url(`/${lang}/wiki/${wiki}/`)}>{s.wiki}</a>}
-				{d.homepage && <a class="pill" href={d.homepage}>{s.website} ↗</a>}
+				{d.homepage && !(landing && /^https?:\/\/(www\.)?dann\.com\.ar\//.test(d.homepage)) && <a class="pill" href={d.homepage}>{s.website} ↗</a>}
 				{d.jam && <a class="pill" href={d.jam.url}>{d.jam.name} ↗</a>}
 			</div>
 		</div>

@@ -4,8 +4,8 @@
     "en": "Scope Compass"
   },
   "description": {
-    "es": "Un organizador de proyectos de videojuegos con los datos en git: tablero por hito, documentos del juego, playtests, un servidor MCP para Claude Code y un dock para Godot. Local, sin cuentas ni nube.",
-    "en": "A game project organizer that keeps its data in git: a board per milestone, design docs, playtests, an MCP server for Claude Code and a Godot dock. Local, no accounts, no cloud."
+    "es": "Un organizador de proyectos de videojuegos con los datos en git: tablero por hito, documentos del juego, playtests, un servidor MCP para agentes de IA y un dock para Godot. Local, sin cuentas ni nube.",
+    "en": "A game project organizer that keeps its data in git: a board per milestone, design docs, playtests, an MCP server for AI agents and a Godot dock. Local, no accounts, no cloud."
   },
   "project": "",
   "image": "/media/scope-compass-board.en.png",
@@ -20,8 +20,8 @@
         "en": "Your game project, organized <em>in git</em>."
       },
       "intro": {
-        "es": "Un tablero de tareas por hito que se guarda como un JSON por tarea en git, en un repo propio del tablero o dentro del proyecto. Una CLI, un hub local con UI web y un dock para el editor de Godot lo hacen cómodo de usar, y un servidor MCP deja que Claude Code lo opere. La app es opcional: los datos se leen y se editan con git y un editor de texto. Gratis y con licencia MIT.",
-        "en": "A task board per milestone, saved as one JSON file per task in git, in the board’s own repo or inside your project. A CLI, a local hub with a web UI and a Godot editor dock make it comfortable to use, and an MCP server lets Claude Code work the board. The app is optional: the data reads and edits with git and a text editor. Free and MIT licensed."
+        "es": "Un tablero de tareas por hito que se guarda como un JSON por tarea en git, en un repo propio del tablero o dentro del proyecto. Una CLI, un hub local con UI web y un dock para el editor de Godot lo hacen cómodo de usar, y un servidor MCP deja que tu agente de IA (Claude Code, Antigravity o cualquier cliente MCP) lo opere. La app es opcional: los datos se leen y se editan con git y un editor de texto. Gratis y con licencia MIT.",
+        "en": "A task board per milestone, saved as one JSON file per task in git, in the board’s own repo or inside your project. A CLI, a local hub with a web UI and a Godot editor dock make it comfortable to use, and an MCP server lets your AI agent (Claude Code, Antigravity or any MCP client) work the board. The app is optional: the data reads and edits with git and a text editor. Free and MIT licensed."
       },
       "buttons": [
         {
@@ -57,8 +57,8 @@
         },
         {
           "text": {
-            "es": "MCP para Claude Code",
-            "en": "MCP for Claude Code"
+            "es": "MCP para agentes de IA",
+            "en": "MCP for AI agents"
           }
         },
         {
@@ -210,8 +210,8 @@
             "en": "Boards that move"
           },
           "text": {
-            "es": "Un tablero existente se vincula a un proyecto que no tiene <code>compass/</code> desde Inicio › Agregar proyecto › Vincular tablero o desde el dock, y se cambia por otro con <code>scompass board link &lt;tablero&gt; --replace</code>. <code>scompass board list</code> muestra cada tablero y los proyectos que lo usan.",
-            "en": "Link an existing board to a project with no <code>compass/</code> from Home › Add project › Link board or from the dock, and swap it for another with <code>scompass board link &lt;board&gt; --replace</code>. <code>scompass board list</code> shows every board and the projects that use it."
+            "es": "Un tablero existente se vincula a un proyecto que no tiene <code>compass/</code> desde Inicio › Agregar proyecto › Vincular tablero o desde el dock, y se cambia por otro con <code>scompass board link &lt;tablero&gt; --replace</code>. <code>scompass board list</code> muestra cada tablero y los proyectos que lo usan. Un tablero sin proyecto aparece igual en el Inicio y funciona entero; la CLI y el MCP lo usan con <code>--board &lt;nombre&gt;</code>.",
+            "en": "Link an existing board to a project with no <code>compass/</code> from Home › Add project › Link board or from the dock, and swap it for another with <code>scompass board link &lt;board&gt; --replace</code>. <code>scompass board list</code> shows every board and the projects that use it. A board without a project still shows on Home and works in full; the CLI and the MCP use it with <code>--board &lt;name&gt;</code>."
           },
           "tags": {
             "es": [],
@@ -823,12 +823,12 @@
             "en": "MCP · scompass mcp"
           },
           "heading": {
-            "es": "Claude Code opera el tablero con herramientas, no con Bash.",
-            "en": "Claude Code works the board with tools, not Bash."
+            "es": "Tu agente opera el tablero con herramientas, no con Bash.",
+            "en": "Your agent works the board with tools, not Bash."
           },
           "text": {
-            "es": "Más de 30 herramientas: listar y mostrar tareas, crearlas, moverlas, tildar pasos, vincular archivos, buscar en los documentos, anotar decisiones y cargar resultados de playtest. Se registra una vez para todos los proyectos, y el plugin de Claude Code le indica al agente la guía del tablero.",
-            "en": "More than 30 tools: list and show tasks, create and move them, check off steps, link files, search the docs, log decisions and record playtest results. Register it once for every project, and the Claude Code plugin points the agent to the board guide."
+            "es": "Más de 30 herramientas: listar y mostrar tareas, crearlas, moverlas, tildar pasos, vincular archivos, buscar en los documentos, anotar decisiones y cargar resultados de playtest. Se registra una vez para todos los proyectos: <code>scompass mcp install</code> encuentra Claude Code y Antigravity, y <code>scompass mcp config</code> imprime el JSON para cualquier otro cliente MCP. El plugin de Claude Code le indica al agente la guía del tablero, y el agente commitea en git cada cambio del tablero, sin pushear si no se lo pedís.",
+            "en": "More than 30 tools: list and show tasks, create and move them, check off steps, link files, search the docs, log decisions and record playtest results. Register it once for every project: <code>scompass mcp install</code> finds Claude Code and Antigravity, and <code>scompass mcp config</code> prints the JSON for any other MCP client. The Claude Code plugin points the agent to the board guide, and the agent commits each board change to git, never pushing unless you ask."
           },
           "image": {
             "es": "",
@@ -1002,20 +1002,20 @@
       "notes": [
         {
           "text": {
-            "es": "<b>Linux</b> (va a <code>~/.local/bin</code>):<br><code>curl -fsSL https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.sh | sh</code>",
-            "en": "<b>Linux</b> (installs to <code>~/.local/bin</code>):<br><code>curl -fsSL https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.sh | sh</code>"
+            "es": "<b>Linux</b> (va a <code>~/.local/bin</code>):<br><code>curl -fsSL https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.sh | SCOMPASS_CHANNEL=beta sh</code>",
+            "en": "<b>Linux</b> (installs to <code>~/.local/bin</code>):<br><code>curl -fsSL https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.sh | SCOMPASS_CHANNEL=beta sh</code>"
           }
         },
         {
           "text": {
-            "es": "<b>Windows</b> (lo suma al PATH y al menú Inicio):<br><code>irm https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.ps1 | iex</code>",
-            "en": "<b>Windows</b> (adds it to your PATH and the Start menu):<br><code>irm https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.ps1 | iex</code>"
+            "es": "<b>Windows</b> (lo suma al PATH y al menú Inicio):<br><code>$env:SCOMPASS_CHANNEL='beta'; irm https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.ps1 | iex</code>",
+            "en": "<b>Windows</b> (adds it to your PATH and the Start menu):<br><code>$env:SCOMPASS_CHANNEL='beta'; irm https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.ps1 | iex</code>"
           }
         },
         {
           "text": {
-            "es": "Bajan la última versión y la verifican contra <code>SHA256SUMS</code>; con <code>SCOMPASS_CHANNEL=beta</code>, del canal beta. El binario trae su propio Node y también anda portable. Git para los datos; Godot 4.8 para el addon; Claude Code o Antigravity CLI solo si querés el chat, y Claude Code para el MCP. MIT y gratis.",
-            "en": "They download the latest release and check it against <code>SHA256SUMS</code>; with <code>SCOMPASS_CHANNEL=beta</code>, from the beta channel. The binary brings its own Node and also runs portable. Git for the data; Godot 4.8 for the addon; Claude Code or Antigravity CLI only if you want the chat, and Claude Code for the MCP. Free and MIT licensed."
+            "es": "Bajan la última versión y la verifican contra <code>SHA256SUMS</code>; por ahora todas las releases son beta, por eso los comandos llevan <code>SCOMPASS_CHANNEL=beta</code>. El binario trae su propio Node y también anda portable. Git para los datos; Godot 4.8 para el addon; Claude Code o Antigravity CLI solo si querés el chat, y cualquier cliente MCP para el servidor MCP. MIT y gratis.",
+            "en": "They download the latest release and check it against <code>SHA256SUMS</code>; for now every release is a beta, so the commands set <code>SCOMPASS_CHANNEL=beta</code>. The binary brings its own Node and also runs portable. Git for the data; Godot 4.8 for the addon; Claude Code or Antigravity CLI only if you want the chat, and any MCP client for the MCP server. Free and MIT licensed."
           }
         }
       ],
@@ -1046,8 +1046,8 @@
       "steps": [
         {
           "text": {
-            "es": "Instalalo con el comando de tu sistema y abrí <code>scompass</code>: levanta el Inicio, con un ícono en la bandeja. Después se actualiza solo.",
-            "en": "Install it with the command for your system and open <code>scompass</code>: it starts Home, with a tray icon. After that it updates itself."
+            "es": "Instalalo con el comando de tu sistema y abrí <code>scompass</code> (o hacé doble clic en el binario): levanta el Inicio, con un ícono en la bandeja. Después se actualiza solo.",
+            "en": "Install it with the command for your system and open <code>scompass</code> (or double-click the binary): it starts Home, with a tray icon. After that it updates itself."
           }
         },
         {
@@ -1058,8 +1058,8 @@
         },
         {
           "text": {
-            "es": "En el dock <b>Tablero</b>, creá el tablero con la plantilla Juego o vinculá uno que ya tengas. Para Claude Code, <code>scompass mcp install</code>.",
-            "en": "In the <b>Board</b> dock, create the board from the <b>Game</b> template or link one you already have. For Claude Code, <code>scompass mcp install</code>."
+            "es": "En el dock <b>Tablero</b>, creá el tablero con la plantilla Juego o vinculá uno que ya tengas. Para tu agente, <code>scompass mcp install</code> (Claude Code y Antigravity) o <code>scompass mcp config</code> para cualquier otro cliente MCP.",
+            "en": "In the <b>Board</b> dock, create the board from the <b>Game</b> template or link one you already have. For your agent, <code>scompass mcp install</code> (Claude Code and Antigravity) or <code>scompass mcp config</code> for any other MCP client."
           }
         }
       ],

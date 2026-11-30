@@ -119,20 +119,20 @@
         "en": "Six modes. You decide what each one may touch."
       },
       "intro": {
-        "es": "Cada acción pertenece a un grupo, y cada grupo tiene una decisión por modo. Preguntar muestra una tarjeta con el diff; Denegar le explica al agente por qué. La matriz vive en <code>project_config.tres</code>, así que tu equipo la comparte. Sobre cualquiera de ellos, un <b>modo del proyecto</b> (<code>res://agent_modes/*.json</code>) con su nombre, sus instrucciones y su modelo limita qué archivos puede escribir el agente, también en One-shot, y nunca permite más que su modo base. Si la tarea pide otro modo, el agente lo propone en una tarjeta con el motivo y vos decidís.",
-        "en": "Every action belongs to a group, and each group has a decision per mode. Ask shows a card with the diff; Deny tells the agent why. The matrix lives in <code>project_config.tres</code>, so your team shares it. On top of any of them, a <b>project mode</b> (<code>res://agent_modes/*.json</code>) with its own name, instructions and model limits which files the agent may write, in One-shot too, and never allows more than its base mode. When the task calls for another mode, the agent proposes it on a card with its reason, and you decide."
+        "es": "<b>Plan</b>, <b>Construir</b> y <b>Auto</b> son botones a la izquierda del composer; los demás, en <b>Más ▾</b>. Cada acción pertenece a un grupo, y cada grupo tiene una decisión por modo. Preguntar muestra una tarjeta con el diff; Denegar le explica al agente por qué. La matriz vive en <code>project_config.tres</code>, así que tu equipo la comparte. Sobre cualquiera de ellos, un <b>modo del proyecto</b> (<code>res://agent_modes/*.json</code>) con su nombre, sus instrucciones y su modelo limita qué archivos puede escribir el agente, también en One-shot, y nunca permite más que su modo base. Si la tarea pide otro modo, el agente lo propone en una tarjeta con el motivo y vos decidís.",
+        "en": "<b>Plan</b>, <b>Build</b> and <b>Auto</b> are buttons at the left of the composer; the rest are under <b>More ▾</b>. Every action belongs to a group, and each group has a decision per mode. Ask shows a card with the diff; Deny tells the agent why. The matrix lives in <code>project_config.tres</code>, so your team shares it. On top of any of them, a <b>project mode</b> (<code>res://agent_modes/*.json</code>) with its own name, instructions and model limits which files the agent may write, in One-shot too, and never allows more than its base mode. When the task calls for another mode, the agent proposes it on a card with its reason, and you decide."
       },
       "image": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/modes.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/modes.png"
+        "es": "",
+        "en": ""
       },
       "imageAlt": {
-        "es": "El selector de modo del composer abierto: Preguntar, Revisar, Construir, Auto y One-shot, y bajo Modos del proyecto Diseño de niveles (Construir), Shaders (Construir) y Solo tests (Auto), con Diseño de niveles elegido.",
-        "en": "The composer’s mode selector open: Ask, Review, Build, Auto and One-shot, then under Project modes Level design (Build), Shaders (Build) and Tests only (Auto), with Level design picked."
+        "es": "",
+        "en": ""
       },
       "caption": {
-        "es": "Los modos del proyecto aparecen en el selector debajo de los fijos, con su modo base entre paréntesis.",
-        "en": "Project modes show in the selector under the fixed ones, with their base mode in parentheses."
+        "es": "",
+        "en": ""
       },
       "groupLabel": {
         "es": "Grupo",
@@ -1299,6 +1299,126 @@
             "en": ""
           },
           "wide": false
+        },
+        {
+          "title": {
+            "es": "Desde un issue de GitHub",
+            "en": "From a GitHub issue"
+          },
+          "text": {
+            "es": "Desde el <b>+</b>, una pestaña nueva a partir de un issue abre una copia aparte del proyecto donde el agente trabaja en él. Al cerrarla, elegí hacer push, abrir el PR y que siga: el agente arregla checks que fallan, conflictos y comentarios de revisión hasta que el PR se pueda mergear. Nunca hace merge.",
+            "en": "<b>+ → New tab from a GitHub issue…</b> opens a separate copy of the project where the agent works on it. When you close the tab, choose <b>Push, open a PR and keep fixing it</b>: the agent fixes failing checks, conflicts and review comments until the PR can be merged. It never merges."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Variantes en paralelo",
+            "en": "Variants in parallel"
+          },
+          "text": {
+            "es": "Pedí «tres versiones del salto»: cada una corre en su propia pestaña y su copia del proyecto, y las regresiones guardadas del proyecto las juzgan.",
+            "en": "Ask for “three versions of the jump”: each one runs in its own tab and copy of the project, and the project’s saved regressions judge them."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Revisar un turno",
+            "en": "Review a turn"
+          },
+          "text": {
+            "es": "Recorré los cambios de un turno de a uno, conservando o rechazando cada uno, comentá cualquier línea y mandale los comentarios al agente. Mencioná <code>@changes</code> (el diff sin commitear), <code>@commit:&lt;sha&gt;</code> o <code>@terminal:&lt;id&gt;</code>.",
+            "en": "Walk through a turn’s changes one at a time with Keep or Reject, comment on any line and send the comments to the agent. Mention <code>@changes</code> (the uncommitted diff), <code>@commit:&lt;sha&gt;</code> or <code>@terminal:&lt;id&gt;</code>."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Varias sesiones a la vez",
+            "en": "Several sessions at once"
+          },
+          "text": {
+            "es": "Un punto de color en cada pestaña dice si te espera, trabaja o terminó. Los cambios de cada turno muestran lo que otra sesión escribió mientras tanto, y el costo de la sesión y de cada turno aparece cuando el agente lo informa. La cuota del plan se ve antes del primer mensaje.",
+            "en": "A colored dot on each tab says whether it’s waiting for you, working or finished. Each turn’s changes show what another session wrote meanwhile, and the cost of the session and of each turn appears when the agent reports it. The plan quota shows before the first message."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Ventana aparte (experimental)",
+            "en": "Separate window (experimental)"
+          },
+          "text": {
+            "es": "Desde el menú <b>⋯</b>, las mismas sesiones se abren fuera del editor, con una barra de sesiones (agente, cuenta, modo y estado) y los cambios y el costo por cuenta.",
+            "en": "<b>⋯ → Open in a separate window</b> shows the same sessions outside the editor, with a sidebar of sessions (agent, account, mode and state) and the changes and cost per account."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
         }
       ],
       "asideHeading": {
@@ -1362,8 +1482,8 @@
             "en": "Merge or push without your OK"
           },
           "text": {
-            "es": "One-shot trabaja en su propia rama. Vos revisás y vos hacés el merge.",
-            "en": "One-shot works on its own branch. You review and you merge."
+            "es": "One-shot trabaja en su propia rama. Vos revisás y vos hacés el merge. Desde un issue de GitHub, hace push y abre el PR solo si lo elegís al cerrar la pestaña, y tampoco hace merge.",
+            "en": "One-shot works on its own branch. You review and you merge. From a GitHub issue, it pushes and opens the PR only if you choose to when you close the tab, and it doesn’t merge either."
           },
           "tags": {
             "es": [],

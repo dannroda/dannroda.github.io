@@ -489,8 +489,8 @@
             "en": "Like the Project Manager, with versions."
           },
           "text": {
-            "es": "Tres pestañas: <b>Proyectos</b> (abrir, correr, cambiar la versión o instalar la que falta, e importar la lista del Project Manager), <b>Versiones</b> y <b>Descargar</b>. Antes de instalar, el diálogo muestra el comando exacto que va a correr.",
-            "en": "Three tabs: <b>Projects</b> (open, run, change the version or install a missing one, and import the list from Godot’s Project Manager), <b>Versions</b> and <b>Download</b>. Before installing, the dialog shows the exact command it will run."
+            "es": "Una barra lateral con <b>Proyectos</b>, <b>Versiones</b>, <b>Descargar</b> y <b>Ajustes</b>, que muestra cuántas versiones tienen una release más nueva, la default y el progreso de las instalaciones, con <b>Cancelar</b>. Cada sección tiene sus acciones arriba y un panel a la derecha para lo que tengas seleccionado: en un proyecto, la versión con la que abre y sus plugins (agregarlos del Asset Store o de GitHub, actualizarlos o fijarlos); en Descargar, editor normal o .NET, símbolos y templates por plataforma, e instala directo.",
+            "en": "A sidebar with <b>Projects</b>, <b>Versions</b>, <b>Download</b> and <b>Settings</b>, showing how many versions have a newer release, the default, and the progress of installs, with <b>Cancel</b>. Each section has its actions at the top and a panel on the right for whatever you select: for a project, the version it opens with and its plugins (add them from the Asset Store or GitHub, update or pin them); in Download, standard or .NET editor, symbols and per-platform templates, and it installs right away."
           },
           "image": {
             "es": "/media/godot-manager-install-dialog.es.png",
@@ -803,12 +803,12 @@
         },
         {
           "title": {
-            "es": "Ventanas nativas",
-            "en": "Native windows"
+            "es": "Ajustes en la barra",
+            "en": "Settings in the sidebar"
           },
           "text": {
-            "es": "Diálogos en ventanas propias y el selector de archivos del sistema. Ajustes agrupado en secciones, con <b>Restaurar</b>.",
-            "en": "Dialogs in their own windows and the system file picker. Settings grouped into sections, with <b>Restore</b>."
+            "es": "Qué godot-manager usar, ponerlo en el PATH y buscar actualizaciones, sin abrir otra ventana. Tema oscuro con el azul del logo, Inter y JetBrains Mono.",
+            "en": "Which godot-manager to use, adding it to PATH and checking for updates, without opening another window. A dark theme with the logo’s blue, Inter and JetBrains Mono."
           },
           "tags": {
             "es": [],
