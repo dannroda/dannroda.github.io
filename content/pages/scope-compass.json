@@ -797,8 +797,8 @@
             "en": "The board, next to the Inspector."
           },
           "text": {
-            "es": "El dock Tablero muestra las tareas del hito y, arriba, las del script o la escena que tenés abiertos. Un clic en un archivo de la tarea lo abre en el editor, y las secciones del GDD se leen con el resaltado de GDScript de tu tema. Sin el hub, el dock igual lee el tablero.",
-            "en": "The <b>Board</b> dock shows the milestone’s tasks and, on top, the ones for the script or scene you have open. Click a file on a task to open it in the editor, and GDD sections read with your theme’s GDScript highlighting. Without the hub, the dock still reads the board."
+            "es": "El dock Tablero muestra las tareas del hito y, arriba, las del script o la escena que tenés abiertos. Un clic en un archivo de la tarea lo abre en el editor, y las secciones del GDD se leen con el resaltado de GDScript de tu tema. Sin el hub, el dock igual lee el tablero. Es solo del editor: queda fuera del juego exportado, y cada export avisa si al preset le falta el filtro <code>addons/scope_compass/*</code>.",
+            "en": "The <b>Board</b> dock shows the milestone’s tasks and, on top, the ones for the script or scene you have open. Click a file on a task to open it in the editor, and GDD sections read with your theme’s GDScript highlighting. Without the hub, the dock still reads the board. It is editor-only and stays out of your exported game: each export warns if the preset is missing the <code>addons/scope_compass/*</code> filter."
           },
           "image": {
             "es": "/media/scope-compass-dock.es.webp",
