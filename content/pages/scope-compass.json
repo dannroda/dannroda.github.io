@@ -1002,20 +1002,20 @@
       "notes": [
         {
           "text": {
-            "es": "<b>Linux</b> (va a <code>~/.local/bin</code>):<br><code>curl -fsSL https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.sh | SCOMPASS_CHANNEL=beta sh</code>",
-            "en": "<b>Linux</b> (installs to <code>~/.local/bin</code>):<br><code>curl -fsSL https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.sh | SCOMPASS_CHANNEL=beta sh</code>"
+            "es": "<b>Linux</b> (va a <code>~/.local/bin</code>):<br><code>curl -fsSL https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.sh | sh</code>",
+            "en": "<b>Linux</b> (installs to <code>~/.local/bin</code>):<br><code>curl -fsSL https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.sh | sh</code>"
           }
         },
         {
           "text": {
-            "es": "<b>Windows</b> (lo suma al PATH y al menú Inicio):<br><code>$env:SCOMPASS_CHANNEL='beta'; irm https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.ps1 | iex</code>",
-            "en": "<b>Windows</b> (adds it to your PATH and the Start menu):<br><code>$env:SCOMPASS_CHANNEL='beta'; irm https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.ps1 | iex</code>"
+            "es": "<b>Windows</b> (lo suma al PATH y al menú Inicio):<br><code>irm https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.ps1 | iex</code>",
+            "en": "<b>Windows</b> (adds it to your PATH and the Start menu):<br><code>irm https://raw.githubusercontent.com/dannroda/scope-compass/main/tools/install.ps1 | iex</code>"
           }
         },
         {
           "text": {
-            "es": "Bajan la última versión y la verifican contra <code>SHA256SUMS</code>; por ahora todas las releases son beta, por eso los comandos llevan <code>SCOMPASS_CHANNEL=beta</code>. El binario trae su propio Node y también anda portable. Git para los datos; Godot 4.8 para el addon; Claude Code o Antigravity CLI solo si querés el chat, y cualquier cliente MCP para el servidor MCP. MIT y gratis.",
-            "en": "They download the latest release and check it against <code>SHA256SUMS</code>; for now every release is a beta, so the commands set <code>SCOMPASS_CHANNEL=beta</code>. The binary brings its own Node and also runs portable. Git for the data; Godot 4.8 for the addon; Claude Code or Antigravity CLI only if you want the chat, and any MCP client for the MCP server. Free and MIT licensed."
+            "es": "Bajan la última versión y la verifican contra <code>SHA256SUMS</code>. El binario trae su propio Node y también anda portable. Git para los datos; Godot 4.8 para el addon; Claude Code o Antigravity CLI solo si querés el chat, y cualquier cliente MCP para el servidor MCP. MIT y gratis.",
+            "en": "They download the latest release and check it against <code>SHA256SUMS</code>. The binary brings its own Node and also runs portable. Git for the data; Godot 4.8 for the addon; Claude Code or Antigravity CLI only if you want the chat, and any MCP client for the MCP server. Free and MIT licensed."
           }
         }
       ],
