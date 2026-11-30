@@ -95,8 +95,8 @@
         "en": ""
       },
       "imageAlt": {
-        "es": "La pestaña Proyectos de Godot Manager: cinco proyectos con la versión que usa cada uno (4.8-beta3, 4.5.1-stable y 4.7.2-stable fijadas, Sandbox con la default), Old Jam Game marcado en rojo con 4.3-stable no instalada y un botón Instalar…, y a la derecha Abrir, Correr, Cambiar versión… e Importar de Godot.",
-        "en": "Godot Manager’s Projects tab: five projects with the version each one uses (4.8-beta3, 4.5.1-stable and 4.7.2-stable pinned, Sandbox on the default), Old Jam Game flagged in red with 4.3-stable not installed and an Install… button, and on the right Open, Run, Change version… and Import from Godot."
+        "es": "La sección Proyectos de Godot Manager con cinco proyectos, cada uno con su versión de Godot (fijada, la default o 4.3-stable sin instalar, con Instalar…) y Abrir y Correr en su fila. Space Shooter está seleccionado: el panel de la derecha muestra su carpeta, que abre con 4.8-rc1 fijada, y sus plugins Dialogue Manager, Phantom Camera (fijado) y Godot Agent, cada uno con su interruptor, Fijar o Soltar y Desinstalar.",
+        "en": "Godot Manager’s Projects section with five projects, each showing its Godot version (pinned, the default, or 4.3-stable not installed, with Install…) and Open and Run on its row. Space Shooter is selected: the right panel shows its folder, that it opens with 4.8-rc1 pinned, and its plugins Dialogue Manager, Phantom Camera (pinned) and Godot Agent, each with its toggle, Pin or Unpin and Uninstall."
       },
       "caption": {
         "es": "Cada proyecto con la versión que pide. Si no está instalada, se instala desde ahí.",
@@ -465,8 +465,8 @@
         ]
       },
       "alt": {
-        "es": "La pestaña Versiones: 4.8-beta3, 4.8-beta2 y 4.8-beta1 con símbolos, 4.7.2-stable marcada con una estrella como default y templates de linux y windows, 4.7.2-stable-mono y 4.5.1-stable, todas en /opt/godot/versions, con botones para abrir el editor, export templates y símbolos de debug.",
-        "en": "The Versions tab: 4.8-beta3, 4.8-beta2 and 4.8-beta1 with symbols, 4.7.2-stable starred as the default with linux and windows templates, 4.7.2-stable-mono and 4.5.1-stable, all under /opt/godot/versions, with buttons to open the editor, add export templates and debug symbols."
+        "es": "La sección Versiones con las versiones instaladas agrupadas por serie (4.8, 4.7 y 4.5): la default con una estrella, las etiquetas Symbols y Mono, y avisos de releases más nuevas, 4.8-rc1 y 4.5.2-stable. 4.8-beta5 está seleccionada, con sus acciones en el panel: abrir el editor, actualizar, elegirla como default, export templates, símbolos de debug y mostrar la carpeta.",
+        "en": "The Versions section with the installed versions grouped by series (4.8, 4.7 and 4.5): the default starred, Symbols and Mono tags, and notices of newer releases, 4.8-rc1 and 4.5.2-stable. 4.8-beta5 is selected, with its actions in the panel: open the editor, update, make it the default, export templates, debug symbols and show the folder."
       },
       "caption": {
         "es": "Las versiones instaladas, con lo que tiene cada una.",
@@ -497,8 +497,8 @@
             "en": "/media/godot-manager-install-dialog.en.png"
           },
           "imageAlt": {
-            "es": "La pestaña Descargar con releases stable de 4.7.2 a 4.5, cada una con su fecha y tamaño, y el diálogo Instalar 4.7.1-stable abierto: editor Normal o Mono (.NET), export templates, y abajo el comando que se va a correr, godot-manager --json install 4.7.1-stable, con una descarga de 72.53 MiB.",
-            "en": "The Download tab with stable releases from 4.7.2 to 4.5, each with its date and size, and the Install 4.7.1-stable dialog open: Standard or Mono (.NET) editor, export templates, and below it the command it will run, godot-manager --json install 4.7.1-stable, for a 72.53 MiB download."
+            "es": "La sección Descargar con las releases stable oficiales, cada una con su fecha y tamaño, y las instaladas marcadas. 4.7.1-stable está seleccionada: el panel muestra el editor Standard o Mono (.NET), los export templates de linux, web y windows tildados, el comando que va a correr, una descarga de 1.26 GiB y el botón Instalar.",
+            "en": "The Download section with the official stable releases, each with its date and size, and the installed ones marked. 4.7.1-stable is selected: the panel shows the Standard or Mono (.NET) editor, the linux, web and windows export templates checked, the command it will run, a 1.26 GiB download and the Install button."
           },
           "code": {
             "es": "",
