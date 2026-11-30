@@ -7,7 +7,9 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"sync": "node scripts/sync-games.mjs",
-		"admin": "node admin/server.mjs"
+		"admin": "node admin/server.mjs",
+		"test": "node --test",
+		"check": "astro check"
 	},
 	"dependencies": {
 		"@astrojs/markdown-satteri": "^0.4.5",
@@ -15,5 +17,10 @@
 		"astro": "^7.4.2",
 		"satteri": "^0.10.5",
 		"sharp": "^0.35.6"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@types/node": "^26.6.11",
+		"typescript": "^6.0.3"
 	}
 }

@@ -21,6 +21,10 @@ const game = (name, slug) => {
 // YouTube takes a bare id or any of its link forms.
 export const youtubeId = (v) => String(v ?? '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})|^([\w-]{11})$/)?.slice(1).find(Boolean) ?? null;
 
+/**
+ * @typedef {{ base?: string, lang?: string | null }} Context
+ * @type {{ name: string, label: string, insert: string, render: (attrs: Record<string, any>, ctx: Context) => string }[]}
+ */
 export const shortcodes = [
 	{
 		name: 'youtube',

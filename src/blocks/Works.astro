@@ -27,7 +27,7 @@ const filters = [['all', s.filterAll], ['hand', s.filterHand], ['assisted', s.fi
 			</p>}
 		</div>
 		{main && <div class="filter" role="group" aria-label={s.filterGroup} hidden>
-			{filters.map(([k, label]) => <button type="button" data-filter={k} aria-pressed={String(k === 'all')}>{label}</button>)}
+			{filters.map(([k, label]) => <button type="button" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{label}</button>)}
 		</div>}
 	</div>
 	<div class="work-rows">

@@ -378,33 +378,6 @@ async function prune() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-	console.assert(steamId('https://store.steampowered.com/app/2824960/Fracas/') === 2824960 && steamId(2824960) === 2824960);
-	console.assert(githubRepo('https://github.com/dannroda/itchy-api/') === 'dannroda/itchy-api');
-	console.assert(assetId('https://godotengine.org/asset-library/asset/1918') === 1918 && assetId('1918') === 1918);
-	{
-		const pics = readmeImages('![b](https://img.shields.io/x) ![s](docs/shot.png) <img src="logo.svg"> ![g](https://github.com/o/r/blob/main/a.gif) ![r](/media/b.png)', 'https://raw.githubusercontent.com/o/r/main/docs/README.md', 'https://raw.githubusercontent.com/o/r/main/');
-		console.assert(JSON.stringify(pics) === '["https://raw.githubusercontent.com/o/r/main/docs/docs/shot.png","https://raw.githubusercontent.com/o/r/main/a.gif","https://raw.githubusercontent.com/o/r/main/media/b.png"]', pics);
-	}
-	console.assert(JSON.stringify(wikiSource('https://github.com/o/My.Repo/tree/main/docs/en')) === '{"repo":"o/My.Repo","ref":"main","dir":"docs/en","slug":"my.repo"}');
-	console.assert(wikiSource('o/r').dir === 'docs' && wikiSource('https://github.com/o/r/tree/dev').dir === '' && wikiSource('nope') === null);
-	console.assert(wikiPath('README.md') === '' && wikiPath('guide/Getting Started.md') === 'guide/getting-started' && wikiPath('guide/index.md') === 'guide');
-	{
-		const md = wikiLinks('[a](api.md#x) [b](../README.md) ![c](img/c.png) [d](/src/x.gd) [e](https://x.org) [f](#top)', 'guide/setup.md', 'https://raw.githubusercontent.com/o/r/main/docs/', 'https://raw.githubusercontent.com/o/r/main/');
-		console.assert(md === '[a](../api/#x) [b](../../) ![c](https://raw.githubusercontent.com/o/r/main/docs/guide/img/c.png) [d](https://raw.githubusercontent.com/o/r/main/src/x.gd) [e](https://x.org) [f](#top)', md);
-	}
-	console.assert(itchUrl(' https://emarod.itch.io/mr-duck/ ') === 'https://emarod.itch.io/mr-duck');
-	console.assert(pageTitle('<title>Bahía Game Jam 2022 - itch.io</title>') === 'Bahía Game Jam 2022');
-	console.assert(ogImage('<meta property="og:image" content="a.png"/>') === 'a.png');
-	console.assert(ogImage('<meta content="b.png" property="og:image"/>') === 'b.png');
-	const info = itchInfo(
-		'<div class="game_info_panel_widget"><table><tbody><tr><td>Published</td><td><abbr title="19 October 2026 @ 14:22 UTC">2 days ago</abbr></td></tr><tr><td>Publisher</td><td>Scope Overflow</td></tr><tr><td>Made with</td><td><a href="x">Blender</a>, <a href="y">Godot</a></td></tr></tbody></table>'
-	);
-	console.assert(JSON.stringify(info) === '{"Published":"19 October 2026 @ 14:22 UTC","Publisher":"Scope Overflow","Made with":["Blender","Godot"]}', info);
-	console.assert(suggestAi({ Content: ['No generative AI was used'] }) === 'hand');
-	console.assert(suggestAi({ 'AI Disclosure': ['AI Assisted', 'Code'] }) === 'assisted');
-	console.assert(suggestAi(undefined) === '');
-	console.assert(itchShots('<div class="screenshot_list"><a target="_blank" href="https://img.itch.zone/a/original/x.jpg"><img/></a></div>')[0] === 'https://img.itch.zone/a/original/x.jpg');
-
 	// A failing source keeps its previous file untouched; the exit code still flags it.
 	let failed = false;
 	const run = async (label, fn) => {

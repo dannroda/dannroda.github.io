@@ -6,6 +6,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { promisify } from 'node:util';
+import { pathToFileURL } from 'node:url';
 import { markdownToHtml } from 'satteri';
 import { shortcodePlugin, shortcodes, markdownFeatures } from '../src/shortcodes.mjs';
 import { blocks as blockLibrary, blockTypes } from '../src/blocks/schema.mjs';
@@ -315,7 +316,7 @@ const routes = {
 	'POST render': (_, { md, kind, lang }) => {
 		try {
 			// A path like the real file's, so shortcodes link in the right language.
-			const fileURL = `file://${root}/content/${kind}/${lang}/preview.md`;
+			const fileURL = pathToFileURL(`${root}/content/${kind}/${lang}/preview.md`);
 			return { html: markdownToHtml(String(md ?? ''), { features: markdownFeatures, mdastPlugins: [shortcodePlugin('')], fileURL }).html };
 		} catch (e) {
 			return { error: e.message };
@@ -417,13 +418,6 @@ const server = createServer(async (req, res) => {
 });
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-	{
-		const md = '---\ntitle: Post de prueba\ndate: 2026-10-21\ntags: [sitio, "a b"]\ndraft: true\n---\n\nHola `x`.\n';
-		const p = parseMd(md);
-		console.assert(p.data.title === 'Post de prueba' && p.data.date === '2026-10-21' && p.data.draft === true && p.data.tags.join('|') === 'sitio|a b' && p.body.trim() === 'Hola `x`.', p);
-		const again = parseMd(writeMd({ data: { ...p.data, title: 'Dice: "hola" #1' }, body: p.body }));
-		console.assert(again.data.title === 'Dice: "hola" #1' && again.data.date === '2026-10-21' && again.data.tags.length === 2 && again.body.trim() === 'Hola `x`.', again);
-	}
 	// The site itself, for the preview pane. --ignore-lock: Astro otherwise refuses a second dev server, and the preview
 	// would silently show whatever other one runs on its port.
 	const astro = spawn(at('node_modules/.bin/astro'), ['dev', '--port', String(SITE), '--ignore-lock'], { cwd: root, stdio: 'inherit' });

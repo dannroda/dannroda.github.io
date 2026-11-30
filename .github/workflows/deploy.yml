@@ -45,6 +45,10 @@ jobs:
           git commit -m 'chore: sync store data'
           git push
 
+      # Before deploying: the unit tests and the type check. The store data above is committed either way.
+      - run: npm test
+      - run: npm run check
+
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm run build
