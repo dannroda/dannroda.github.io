@@ -68,6 +68,11 @@ export const blocks = [
 		fields: [{ key: 'heading', label: 'Título', type: 'text' }, { key: 'intro', label: 'Bajada', type: 'text' }, { key: 'empty', label: 'Si no hay nada', type: 'text' }]
 	},
 	{
+		type: 'updates', label: 'Novedades', group: 'Secciones',
+		help: 'Posts de Bluesky, la última versión de cada herramienta y los posts del blog, por fecha. Se arma solo con lo que trae el sync.',
+		fields: [anchor, ...head, { key: 'limit', label: 'Cuántas', type: 'string', hint: 'Por defecto, 12.' }]
+	},
+	{
 		type: 'text', label: 'Texto', group: 'Contenido',
 		help: 'Texto en Markdown, con shortcodes como ::youtube{id="…"}.',
 		fields: [anchor, { key: 'body', label: 'Texto', type: 'markdown' }]

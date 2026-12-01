@@ -68,6 +68,24 @@
       }
     },
     {
+      "id": "b6",
+      "type": "updates",
+      "anchor": "updates",
+      "eyebrow": {
+        "es": "",
+        "en": ""
+      },
+      "heading": {
+        "es": "Novedades",
+        "en": "Updates"
+      },
+      "intro": {
+        "es": "Lo último: posts, versiones nuevas y el blog.",
+        "en": "The latest: posts, new releases and the blog."
+      },
+      "limit": ""
+    },
+    {
       "id": "b2",
       "type": "works",
       "heading": {

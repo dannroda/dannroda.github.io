@@ -106,7 +106,9 @@
     "contactTitle": "¿Hacemos algo?",
     "dateLocale": "es-AR",
     "copy": "Copiar",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "newRelease": "Nueva versión",
+    "newPost": "Nuevo post"
   },
   "en": {
     "tagline": "I make games and tools in Godot",
@@ -215,6 +217,8 @@
     "contactTitle": "Shall we make something?",
     "dateLocale": "en-US",
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "newRelease": "New release",
+    "newPost": "New post"
   }
 }

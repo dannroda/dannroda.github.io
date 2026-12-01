@@ -140,3 +140,27 @@
 .b-video .embed, .b-game .embed { margin: 0; }
 .b-game { max-width: 720px; }
 
+
+/* Updates: one card per Bluesky post, release or blog post (src/blocks/Updates.astro) */
+.updates-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 16px; align-items: start; }
+.update { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--surface); border: 1px solid var(--surface-3); border-radius: 14px; transition: border-color 0.25s, transform 0.25s var(--ease); }
+.update:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--surface-3)); }
+.update-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.update-meta svg { fill: var(--accent); flex: none; }
+.update-blog .update-meta svg { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+.update-meta time { color: var(--muted); }
+.update-meta time::before { content: '·'; margin-right: 10px; }
+.update-media { position: relative; display: block; margin: 0 -20px; overflow: hidden; }
+.update-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); transition: transform 0.5s var(--ease); }
+.update-media:hover img { transform: scale(1.04); }
+.update-play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: rgb(14 15 18 / 0.7); border: 2px solid var(--accent); color: var(--ink); font-size: 18px; padding-left: 4px; }
+.update-more { position: absolute; right: 10px; bottom: 10px; padding: 2px 10px; border-radius: 999px; background: rgb(14 15 18 / 0.75); font-size: var(--step-small); font-weight: 600; }
+.update-text { white-space: pre-line; overflow-wrap: anywhere; }
+.update-text a, .update h3 a { color: var(--accent); }
+.update-text a:hover, .update h3 a:hover { text-decoration: underline; }
+.update h3 { font-size: var(--step-statement); }
+.update h3 code { font-family: var(--mono); font-size: 0.7em; font-weight: 500; color: var(--muted); }
+.update-card { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); }
+.update-card b { font-weight: 600; }
+.update-source { color: var(--muted); margin-top: auto; }
+@media (prefers-reduced-motion: reduce) { .update, .update-media img { transition: none; } }
