@@ -6,6 +6,7 @@ import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, posix } from 'node:path';
 import sharp from 'sharp';
 import { steamId, itchUrl, githubRepo, assetId } from '../src/sources.mjs';
+import { bskyPosts } from './bluesky.mjs';
 
 const UA = { 'user-agent': 'dann.com.ar game sync' };
 const sources = JSON.parse(await readFile('content/sources.json', 'utf8'));
@@ -388,6 +389,33 @@ async function prune() {
 	}
 }
 
+// The author's Bluesky posts (content/profile.json › bluesky) as updates, with their pictures in public/updates/.
+// Bluesky's CDN addresses a picture by its content, so one already on disk is never fetched again.
+export async function bluesky(handle) {
+	const langs = Object.keys(JSON.parse(await readFile('content/texts.json', 'utf8')));
+	const { feed } = await get(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${encodeURIComponent(handle)}&filter=posts_and_author_threads&limit=100`);
+	const posts = bskyPosts(feed, { langs });
+	const dir = 'public/updates';
+	await mkdir(dir, { recursive: true });
+	for (const p of posts) {
+		p.images = await Promise.all(
+			p.images.map(async (img, i) => {
+				const name = `${p.id}-${i + 1}.webp`;
+				if (!(await stat(`${dir}/${name}`).then(() => true, () => false))) await writeFile(`${dir}/${name}`, await optimize(await get(img.src, 'buffer'), img.src));
+				return { ...img, src: `/updates/${name}` };
+			})
+		);
+	}
+	const kept = new Set(posts.flatMap((p) => p.images.map((i) => basename(i.src))));
+	for (const f of await readdir(dir)) if (!kept.has(f)) await rm(`${dir}/${f}`, { force: true });
+	const file = 'content/updates/bluesky.json';
+	const out = json(posts) + '\n';
+	if ((await readFile(file, 'utf8').catch(() => null)) === out) return console.log('= bluesky');
+	await mkdir('content/updates', { recursive: true });
+	await writeFile(file, out);
+	console.log(`~ bluesky (${posts.length} posts)`);
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
 	// A failing source keeps its previous file untouched; the exit code still flags it.
 	let failed = false;
@@ -404,6 +432,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	for (const repo of wanted.github) await run(`github ${repo}`, () => github(repo));
 	for (const id of wanted.assetlib) await run(`assetlib ${id}`, () => assetlib(id));
 	for (const w of wanted.wikis) await run(`wiki ${w.repo}`, async () => (await saveWiki(w, await wiki(w)), []));
+	const { bluesky: handle } = JSON.parse(await readFile('content/profile.json', 'utf8'));
+	if (handle) await run(`bluesky ${handle}`, async () => (await bluesky(handle), []));
 	await prune();
 	process.exit(failed ? 1 : 0);
 }

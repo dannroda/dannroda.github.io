@@ -1,0 +1,501 @@
+[
+	{
+		"date": "2026-11-04T02:23:28.283Z",
+		"id": "3mzhccc2qfs2h",
+		"images": [
+			{
+				"alt": "",
+				"height": 506,
+				"src": "/updates/3mzhccc2qfs2h-1.webp",
+				"width": 900
+			}
+		],
+		"lang": "en",
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3mzhccc2qfs2h",
+		"versions": {
+			"en": [
+				{
+					"text": "Last few days to vote! "
+				},
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/MadeWithGodot",
+					"text": "#MadeWithGodot"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/Ludum",
+					"text": "#Ludum"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/Ludum60",
+					"text": "#Ludum60"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://ldjam.com/events/ludum-dare/60/mr-duck/last-call-for-mr-duck-grab-the-remote-before-voting-ends",
+					"text": "ldjam.com/events/ludum..."
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://emarod.itch.io/mr-duck",
+					"text": "emarod.itch.io/mr-duck"
+				}
+			]
+		},
+		"video": true
+	},
+	{
+		"date": "2026-10-25T00:03:27.326Z",
+		"id": "3mynvspoduc2s",
+		"images": [
+			{
+				"alt": "",
+				"src": "/updates/3mynvspoduc2s-1.webp"
+			}
+		],
+		"lang": "en",
+		"link": {
+			"description": "Post-jam fixes based on your feedback Thanks to everyone who played and left a comment! We read all 35, and this update fixes the bugs you reported: Camera zoom bug fixed. In long sessions the camera....",
+			"title": "Rewind & Repair: post-jam fixes from your feedback",
+			"url": "https://emarod.itch.io/mr-duck/devlog/1727680/rewind-repair-post-jam-fixes-from-your-feedback"
+		},
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3mynvspoduc2s",
+		"versions": {
+			"en": [
+				{
+					"text": "Rewind & Repair: post-jam fixes from your feedback - Mr. Duck\n"
+				},
+				{
+					"href": "https://emarod.itch.io/mr-duck/devlog/1727680/rewind-repair-post-jam-fixes-from-your-feedback",
+					"text": "emarod.itch.io/mr-duck/devl..."
+				}
+			]
+		}
+	},
+	{
+		"date": "2026-10-23T00:32:34.439Z",
+		"id": "3myiwiwwros2t",
+		"images": [
+			{
+				"alt": "",
+				"height": 768,
+				"src": "/updates/3myiwiwwros2t-1.webp",
+				"width": 1024
+			}
+		],
+		"lang": "en",
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3myiwiwwros2t",
+		"versions": {
+			"en": [
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/Godot4.8",
+					"text": "#Godot4.8"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/ludum",
+					"text": "#ludum"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://ldjam.com/events/ludum-dare/60/mr-duck",
+					"text": "ldjam.com/events/ludum..."
+				}
+			]
+		}
+	},
+	{
+		"date": "2026-10-19T23:00:00.958Z",
+		"id": "3myb7wodilk2f",
+		"images": [],
+		"lang": "en",
+		"link": {
+			"description": "",
+			"title": "",
+			"url": "https://ldjam.com/events/ludum-dare/60/mr-duck"
+		},
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3myb7wodilk2f",
+		"versions": {
+			"en": [
+				{
+					"text": "Our "
+				},
+				{
+					"href": "https://bsky.app/hashtag/LD60",
+					"text": "#LD60"
+				},
+				{
+					"text": " entry "
+				},
+				{
+					"href": "https://ldjam.com/events/ludum-dare/60/mr-duck",
+					"text": "ldjam.com/events/ludum..."
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				}
+			]
+		}
+	},
+	{
+		"date": "2026-06-17T22:37:55.247Z",
+		"id": "3mojeuyuyws2u",
+		"images": [],
+		"lang": "en",
+		"link": {
+			"description": "Particle collisions Since GPU particles are processed entirely on the GPU, they don't have access to the game's physical world. If you need particles to collide with the environment, you ...",
+			"title": "3D Particle collisions",
+			"url": "https://docs.godotengine.org/en/latest/tutorials/3d/particles/collision.html"
+		},
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3mojeuyuyws2u",
+		"versions": {
+			"en": [
+				{
+					"text": "So this was added on Godot 4.0. I don't know how I missed it. "
+				},
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://docs.godotengine.org/en/latest/tutorials/3d/particles/collision.html",
+					"text": "docs.godotengine.org/en/latest/tu..."
+				}
+			]
+		}
+	},
+	{
+		"date": "2025-03-03T15:06:22.422Z",
+		"id": "3lji7zx2dzk2o",
+		"images": [
+			{
+				"alt": "",
+				"height": 221,
+				"src": "/updates/3lji7zx2dzk2o-1.webp",
+				"width": 452
+			}
+		],
+		"lang": "en",
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3lji7zx2dzk2o",
+		"versions": {
+			"en": [
+				{
+					"text": "Zsh aliases are such a noble fruit \n\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/zsh",
+					"text": "#zsh"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/bash",
+					"text": "#bash"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/GameDev",
+					"text": "#GameDev"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/Linux",
+					"text": "#Linux"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/ArchBTW",
+					"text": "#ArchBTW"
+				}
+			]
+		}
+	},
+	{
+		"date": "2025-02-25T04:29:41.540Z",
+		"id": "3lixznx3oz222",
+		"images": [
+			{
+				"alt": "",
+				"src": "/updates/3lixznx3oz222-1.webp"
+			}
+		],
+		"lang": "es",
+		"link": {
+			"description": "Fracas is a dungeon crawler that evokes a retro RPG experience and a complex story. In its short duration, it seeks to keep you intrigued as you solve the mystery behind this enigmatic character that ...",
+			"title": "Fracas on Steam",
+			"url": "https://store.steampowered.com/app/2824960/Fracas/"
+		},
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3lixznx3oz222",
+		"versions": {
+			"es": [
+				{
+					"href": "https://store.steampowered.com/app/2824960/Fracas/",
+					"text": "store.steampowered.com/app/2824960/..."
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/SteamNextFest",
+					"text": "#SteamNextFest"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				}
+			]
+		}
+	},
+	{
+		"date": "2025-02-21T00:21:32.357Z",
+		"id": "3linjwjssck2j",
+		"images": [
+			{
+				"alt": "",
+				"height": 772,
+				"src": "/updates/3linjwjssck2j-1.webp",
+				"width": 640
+			}
+		],
+		"lang": "en",
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3linjwjssck2j",
+		"versions": {
+			"en": [
+				{
+					"text": "Fracas will be part of RPG's Steam Next Fest this monday with a DEMO, and will be available to purchase after it ends!\n\n"
+				},
+				{
+					"href": "https://store.steampowered.com/app/2824960/Fracas/",
+					"text": "store.steampowered.com/app/2824960/..."
+				},
+				{
+					"text": "\n\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/GameDev",
+					"text": "#GameDev"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/SteamRelease",
+					"text": "#SteamRelease"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/SteamNextFest",
+					"text": "#SteamNextFest"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/Fracas",
+					"text": "#Fracas"
+				}
+			]
+		}
+	},
+	{
+		"date": "2025-02-20T16:11:17.986Z",
+		"id": "3limojw3bqk2e",
+		"images": [
+			{
+				"alt": "",
+				"height": 152,
+				"src": "/updates/3limojw3bqk2e-1.webp",
+				"width": 146
+			}
+		],
+		"lang": "en",
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3limojw3bqk2e",
+		"versions": {
+			"en": [
+				{
+					"text": "Impossible to get bored when Godot is so easy to hack with its own scripting language\n\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				},
+				{
+					"text": " "
+				},
+				{
+					"href": "https://bsky.app/hashtag/GameDev",
+					"text": "#GameDev"
+				}
+			]
+		}
+	},
+	{
+		"date": "2025-02-14T00:34:12.065Z",
+		"id": "3li3xeq3xoc2x",
+		"images": [],
+		"lang": "es",
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3li3xeq3xoc2x",
+		"versions": {
+			"es": [
+				{
+					"text": "A ver si estoy arregla lo horrendo que es mi feed.\n\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/godot",
+					"text": "#godot"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/gamedev",
+					"text": "#gamedev"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/unity3d",
+					"text": "#unity3d"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/steam",
+					"text": "#steam"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/minecraft",
+					"text": "#minecraft"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/balatro",
+					"text": "#balatro"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/blender",
+					"text": "#blender"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/linux",
+					"text": "#linux"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/archlinux",
+					"text": "#archlinux"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/nintendo",
+					"text": "#nintendo"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/games",
+					"text": "#games"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/gdscript",
+					"text": "#gdscript"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/svelte",
+					"text": "#svelte"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://bsky.app/hashtag/bun",
+					"text": "#bun"
+				}
+			]
+		}
+	}
+]
