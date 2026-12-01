@@ -17,14 +17,14 @@ async function readGames() {
 		// A repo already linked from another game's page is not listed again as a project.
 		.filter((g, _, all) => g.data.source !== 'github' || !all.some((o) => repoOf(o) && `https://github.com/${repoOf(o)}` === g.data.url.toLowerCase()))
 		.sort((a, b) => Number(b.own?.show === 'featured') - Number(a.own?.show === 'featured') || b.data.id - a.data.id);
-	// Vibe-coded work only shows in the Lab, whatever its source.
-	const lab = all.filter((g) => g.own?.ai === 'vibe');
-	const rest = all.filter((g) => g.own?.ai !== 'vibe');
-	const unpaid = rest.filter((g) => !g.own?.paid);
+	// /games/ splits games into paid work, jams and the rest; /tools/ lists the tools. The AI label no longer decides a section.
+	const played = all.filter((g) => (g.own?.kind ?? 'game') === 'game');
+	const unpaid = played.filter((g) => !g.own?.paid);
 	return {
 		all,
-		lab,
-		work: rest.filter((g) => g.own?.paid),
+		played,
+		tools: all.filter((g) => g.own?.kind === 'tool'),
+		work: played.filter((g) => g.own?.paid),
 		jams: unpaid.filter((g) => g.data.jam),
 		other: unpaid.filter((g) => !g.data.jam)
 	};

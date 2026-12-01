@@ -1,0 +1,76 @@
+{
+  "title": {
+    "es": "Juegos",
+    "en": "Games"
+  },
+  "description": {
+    "es": "Los juegos que hice: por encargo, en game jams y por mi cuenta, cada uno con cuánta IA lleva.",
+    "en": "The games I made: commissioned, in game jams and on my own, each with how much AI went into it."
+  },
+  "project": "",
+  "image": "",
+  "draft": false,
+  "blocks": [
+    {
+      "id": "g1",
+      "type": "hero",
+      "layout": "split",
+      "title": {
+        "es": "Juegos.",
+        "en": "Games."
+      },
+      "intro": {
+        "es": "Por encargo, en game jams y por mi cuenta. Cada uno dice cuánta IA lleva.",
+        "en": "Commissioned, in game jams and on my own. Each one says how much AI went into it."
+      },
+      "buttons": [],
+      "game": "",
+      "chips": [],
+      "side": "none",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageMobile": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "g2",
+      "type": "works",
+      "heading": {
+        "es": "Trabajos",
+        "en": "Work"
+      }
+    },
+    {
+      "id": "g3",
+      "type": "jams",
+      "heading": {
+        "es": "Game jams",
+        "en": "Game jams"
+      },
+      "intro": {
+        "es": "Un fin de semana, un juego. El resultado es el que publica cada jam.",
+        "en": "One weekend, one game. The result is the one each jam publishes."
+      }
+    },
+    {
+      "id": "g4",
+      "type": "other",
+      "heading": {
+        "es": "Otros juegos",
+        "en": "More games"
+      }
+    }
+  ]
+}

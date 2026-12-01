@@ -6,9 +6,9 @@ import { tx, type Item } from './util';
 
 const { b, lang } = Astro.props as { b: Item; lang: Lang };
 const s = t[lang];
-// The counts and the filter cover every work on the site, jams and Lab included.
-const { all, work: paid, other } = await games();
-// One component for two blocks: paid work, with the counts and the AI filter, and everything else that isn't a jam or Lab.
+// The counts and the filter cover every game: paid work, jams and the rest. Tools have their own page.
+const { played: all, work: paid, other } = await games();
+// One component for two blocks: paid work, with the counts and the AI filter, and the games that aren't paid or a jam.
 const main = b.type === 'works';
 const id = main ? 'work' : 'other';
 const work = main ? paid : other;

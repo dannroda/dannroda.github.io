@@ -26,14 +26,25 @@
       "buttons": [
         {
           "label": {
-            "es": "Ver los trabajos ↓",
-            "en": "See the work ↓"
+            "es": "Ver los juegos",
+            "en": "See the games"
           },
           "url": {
-            "es": "#work",
-            "en": "#work"
+            "es": "/es/games/",
+            "en": "/en/games/"
           },
           "style": "primary"
+        },
+        {
+          "label": {
+            "es": "Herramientas",
+            "en": "Tools"
+          },
+          "url": {
+            "es": "/es/tools/",
+            "en": "/en/tools/"
+          },
+          "style": "plain"
         },
         {
           "label": {
@@ -84,50 +95,6 @@
         "en": "The latest: posts, new releases and the blog."
       },
       "limit": ""
-    },
-    {
-      "id": "b2",
-      "type": "works",
-      "heading": {
-        "es": "Trabajos",
-        "en": "Work"
-      }
-    },
-    {
-      "id": "b3",
-      "type": "jams",
-      "heading": {
-        "es": "Game jams",
-        "en": "Game jams"
-      },
-      "intro": {
-        "es": "Un fin de semana, un juego. El resultado es el que publica cada jam.",
-        "en": "One weekend, one game. The result is the one each jam publishes."
-      }
-    },
-    {
-      "id": "b4",
-      "type": "other",
-      "heading": {
-        "es": "Otros proyectos",
-        "en": "More projects"
-      }
-    },
-    {
-      "id": "b5",
-      "type": "lab",
-      "heading": {
-        "es": "Lab",
-        "en": "Lab"
-      },
-      "intro": {
-        "es": "Experimentos hechos casi enteros con IA. Útiles o divertidos, sin garantías.",
-        "en": "Experiments made mostly with AI. Useful or fun, no guarantees."
-      },
-      "empty": {
-        "es": "Todavía no hay nada acá.",
-        "en": "Nothing here yet."
-      }
     }
   ]
 }

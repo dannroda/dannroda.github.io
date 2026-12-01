@@ -1,0 +1,34 @@
+---
+import AiTag from '../components/AiTag.astro';
+import { games, isCard, gameHref, gameSub, gameAi } from '../games';
+import { url, type Lang } from '../i18n';
+import { tx, type Item } from './util';
+
+const { b, lang } = Astro.props as { b: Item; lang: Lang };
+const { tools } = await games();
+---
+
+<section id={b.anchor || 'tools'} class="block tools" aria-labelledby={tx(b.heading, lang) ? 'h-tools' : undefined}>
+	{/* On /tools/ the page title already says it: without a heading the grid takes the whole width. */}
+	{(tx(b.heading, lang) || tx(b.intro, lang)) && (
+		<div class="tools-head">
+			{tx(b.heading, lang) && <h2 id="h-tools" data-rise>{tx(b.heading, lang)}</h2>}
+			{tx(b.intro, lang) && <p data-rise>{tx(b.intro, lang)}</p>}
+		</div>
+	)}
+	<div class="tools-items">
+		{
+			tools.length > 0 ? (
+				tools.map((g) => (
+					<a class="tool-item" href={gameHref(g, lang)} data-ai={gameAi(g)} data-rise>
+						{g.data.local_images.cover && <img class:list={{ gh: isCard(g) }} src={url(g.data.local_images.cover)} alt="" loading="lazy" width="640" height="480" />}
+						<span class="tool-title">{g.data.title}</span>
+						<span class="meta"><span class="muted">{gameSub(g)}</span><AiTag lang={lang} level={g.own?.ai} /></span>
+					</a>
+				))
+			) : (
+				<p>{tx(b.empty, lang)}</p>
+			)
+		}
+	</div>
+</section>

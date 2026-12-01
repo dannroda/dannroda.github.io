@@ -4,7 +4,7 @@ import '../styles/blocks.css';
 import Hero from '../blocks/Hero.astro';
 import Works from '../blocks/Works.astro';
 import Jams from '../blocks/Jams.astro';
-import Lab from '../blocks/Lab.astro';
+import Tools from '../blocks/Tools.astro';
 import Text from '../blocks/Text.astro';
 import Image from '../blocks/Image.astro';
 import Gallery from '../blocks/Gallery.astro';
@@ -19,7 +19,7 @@ import Band from '../blocks/Band.astro';
 import Updates from '../blocks/Updates.astro';
 import type { Lang } from '../i18n';
 
-const components: Record<string, any> = { hero: Hero, works: Works, other: Works, jams: Jams, lab: Lab, text: Text, image: Image, gallery: Gallery, video: Video, game: Game, buttons: Buttons, cards: Cards, table: Table, steps: Steps, panels: Panels, band: Band, updates: Updates };
+const components: Record<string, any> = { hero: Hero, works: Works, other: Works, jams: Jams, tools: Tools, text: Text, image: Image, gallery: Gallery, video: Video, game: Game, buttons: Buttons, cards: Cards, table: Table, steps: Steps, panels: Panels, band: Band, updates: Updates };
 const { blocks, lang } = Astro.props as { blocks: { id: string; type: string }[]; lang: Lang };
 // In `npm run dev` each block is tagged, so a click in the admin's preview opens it; the built site has no wrapper.
 const dev = import.meta.env.DEV;

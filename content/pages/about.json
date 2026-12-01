@@ -1,0 +1,57 @@
+{
+  "title": {
+    "es": "Sobre mí",
+    "en": "About"
+  },
+  "description": {
+    "es": "Daniel Rodriguez Aires: hago juegos y herramientas en Godot desde Argentina.",
+    "en": "Daniel Rodriguez Aires: I make games and tools in Godot, from Argentina."
+  },
+  "project": "",
+  "image": "",
+  "draft": false,
+  "blocks": [
+    {
+      "id": "a1",
+      "type": "hero",
+      "layout": "split",
+      "title": {
+        "es": "Sobre mí.",
+        "en": "About."
+      },
+      "intro": {
+        "es": "Soy Daniel Rodriguez Aires, DTO en los créditos de las jams. Hago juegos, jams y herramientas para el editor en GDScript y C++, desde Argentina.",
+        "en": "I’m Daniel Rodriguez Aires, DTO in jam credits. I make games, jams and editor tools in GDScript and C++, from Argentina."
+      },
+      "buttons": [],
+      "game": "",
+      "chips": [],
+      "side": "none",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageMobile": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "a2",
+      "type": "text",
+      "anchor": "",
+      "body": {
+        "es": "Cada trabajo de este sitio dice cuánta IA lleva: **hecho a mano**, **asistido por IA** o **vibe-coded**. La etiqueta está en cada lista y en cada ficha.\n\nPara escribirme, los links están acá abajo.",
+        "en": "Every work on this site says how much AI went into it: **handmade**, **AI-assisted** or **vibe-coded**. The label is on every list and every page.\n\nTo reach me, the links are below."
+      }
+    }
+  ]
+}

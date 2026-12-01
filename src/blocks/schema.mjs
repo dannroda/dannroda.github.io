@@ -49,12 +49,12 @@ export const blocks = [
 	},
 	{
 		type: 'works', label: 'Trabajos', group: 'Juegos',
-		help: 'Lo que me pagaron por desarrollar (marcado en cada juego), con el conteo y el filtro por uso de IA. Se arma solo.',
+		help: 'Los juegos que me pagaron por desarrollar (marcado en cada uno), con el conteo y el filtro por uso de IA. Se arma solo.',
 		fields: [{ key: 'heading', label: 'Título', type: 'text' }]
 	},
 	{
-		type: 'other', label: 'Otros proyectos', group: 'Juegos',
-		help: 'Los juegos y proyectos que no son pagos, ni de jam, ni del Lab. Se arma solo.',
+		type: 'other', label: 'Otros juegos', group: 'Juegos',
+		help: 'Los juegos que no son pagos ni de jam. Se arma solo.',
 		fields: [{ key: 'heading', label: 'Título', type: 'text' }]
 	},
 	{
@@ -63,9 +63,9 @@ export const blocks = [
 		fields: [{ key: 'heading', label: 'Título', type: 'text' }, { key: 'intro', label: 'Bajada', type: 'text' }]
 	},
 	{
-		type: 'lab', label: 'Lab', group: 'Juegos',
-		help: 'Lo marcado como vibe-coded. Se arma solo.',
-		fields: [{ key: 'heading', label: 'Título', type: 'text' }, { key: 'intro', label: 'Bajada', type: 'text' }, { key: 'empty', label: 'Si no hay nada', type: 'text' }]
+		type: 'tools', label: 'Herramientas', group: 'Juegos',
+		help: 'Lo marcado como herramienta en cada juego o proyecto. Se arma solo.',
+		fields: [anchor, { key: 'heading', label: 'Título', type: 'text' }, { key: 'intro', label: 'Bajada', type: 'text' }, { key: 'empty', label: 'Si no hay nada', type: 'text' }]
 	},
 	{
 		type: 'updates', label: 'Novedades', group: 'Secciones',

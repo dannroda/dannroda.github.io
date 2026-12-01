@@ -71,13 +71,16 @@ export const areas = ['design', 'code', 'art', 'audio', 'writing', 'tools', 'deb
 export const authors = ['me', 'ai', 'team', 'third'] as const;
 // One field, not featured + hidden booleans, so a game can't be both.
 export const shows = ['listed', 'featured', 'hidden'] as const;
+// Which page lists it: /games/ or /tools/.
+export const kinds = ['game', 'tool'] as const;
 const games = defineCollection({
 	loader: glob({ pattern: '*.json', base: './content/games' }),
 	schema: z.object({
 		// The admin writes '' for "not set"; everything downstream sees null.
 		ai: z.enum(aiLevels).or(z.literal('')).nullish().transform((v) => v || null),
 		show: z.enum(shows).default('listed'),
-		// I was paid to develop it: only these go under Work.
+		kind: z.enum(kinds).default('game'),
+		// I was paid to develop it: only these go under Work, on /games/.
 		paid: z.boolean().default(false),
 		// its landing page: a page of this site without the language ("godot-agent") or a full https:// link
 		landing: z.string().trim().nullish(),

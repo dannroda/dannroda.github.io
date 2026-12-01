@@ -1,0 +1,65 @@
+{
+  "title": {
+    "es": "Herramientas",
+    "en": "Tools"
+  },
+  "description": {
+    "es": "Herramientas para Godot: agentes de código en el editor, un gestor de versiones y un tablero de tareas.",
+    "en": "Tools for Godot: coding agents in the editor, a version manager and a task board."
+  },
+  "project": "",
+  "image": "",
+  "draft": false,
+  "blocks": [
+    {
+      "id": "t1",
+      "type": "hero",
+      "layout": "split",
+      "title": {
+        "es": "Herramientas.",
+        "en": "Tools."
+      },
+      "intro": {
+        "es": "Lo que uso para hacer juegos en Godot, publicado para que lo use cualquiera.",
+        "en": "What I use to make games in Godot, published for anyone to use."
+      },
+      "buttons": [],
+      "game": "",
+      "chips": [],
+      "side": "none",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageMobile": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "t2",
+      "type": "tools",
+      "anchor": "",
+      "heading": {
+        "es": "",
+        "en": ""
+      },
+      "intro": {
+        "es": "",
+        "en": ""
+      },
+      "empty": {
+        "es": "Todavía no hay nada acá.",
+        "en": "Nothing here yet."
+      }
+    }
+  ]
+}

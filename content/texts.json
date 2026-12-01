@@ -3,9 +3,9 @@
     "tagline": "Hago juegos y herramientas en Godot",
     "sub": "Y con IA, casi cualquier otra cosa. Acá separo bien una cosa de la otra.",
     "nav": {
-      "work": "Trabajos",
-      "jams": "Jams",
-      "lab": "Lab",
+      "games": "Juegos",
+      "tools": "Herramientas",
+      "about": "Sobre mí",
       "blog": "Blog",
       "links": "Links"
     },
@@ -114,9 +114,9 @@
     "tagline": "I make games and tools in Godot",
     "sub": "And with AI, almost anything else. Here I keep one apart from the other.",
     "nav": {
-      "work": "Work",
-      "jams": "Jams",
-      "lab": "Lab",
+      "games": "Games",
+      "tools": "Tools",
+      "about": "About",
       "blog": "Blog",
       "links": "Links"
     },

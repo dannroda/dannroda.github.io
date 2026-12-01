@@ -9,6 +9,7 @@ import { newPage, pageTitle } from './pages.js';
 export const STORES = { steam: 'Steam', itch: 'itch.io', github: 'GitHub', assetlib: 'Asset Library' };
 const AI = [['', 'Sin definir'], ['hand', 'Hecho a mano'], ['assisted', 'Asistido por IA'], ['vibe', 'Vibe-coded']];
 const SHOW = [['listed', 'En su lista'], ['featured', 'Destacado'], ['hidden', 'Oculto']];
+const KIND = [['game', 'Juego'], ['tool', 'Herramienta']];
 const AREAS = [['design', 'Diseño'], ['code', 'Código'], ['art', 'Arte'], ['audio', 'Audio'], ['writing', 'Escritura'], ['tools', 'Herramientas'], ['debugging', 'Depuración']];
 const WHO = [['me', 'Yo'], ['ai', 'IA + revisión'], ['team', 'Equipo'], ['third', 'Terceros']];
 
@@ -164,7 +165,7 @@ export const games = {
 	load(sel) {
 		const g = st.S.games.find((x) => x.slug === sel);
 		if (!g) return null;
-		const own = { ai: '', show: 'listed', paid: false, landing: '', role: { es: '', en: '' }, summary: { es: '', en: '' }, authorship: [], ...clone(g.own) };
+		const own = { ai: '', show: 'listed', kind: 'game', paid: false, landing: '', role: { es: '', en: '' }, summary: { es: '', en: '' }, authorship: [], ...clone(g.own) };
 		return { own, repo: sourceOf(g)?.entry?.repo ?? '' };
 	},
 	render() {
@@ -238,14 +239,15 @@ export const games = {
 				seg('show', SHOW, o.show, (v) => set(o, 'show', v)),
 				'Destacado sale en el primer pantallazo de la home (varios hacen un carrusel) y primero en su lista. Oculto no sale en ningún lado.'
 			),
+			field('Tipo', seg('kind', KIND, o.kind, (v) => set(o, 'kind', v)), 'Los juegos salen en /games/ y las herramientas en /tools/.'),
 			h(
 				'label.check',
 				{},
 				h('input', { type: 'checkbox', checked: !!o.paid, onchange: (e) => set(o, 'paid', e.target.checked) }),
 				'Me pagaron por desarrollarlo',
-				h('span.hint', {}, '(sale en Trabajos; si no, en Game jams u Otros proyectos)')
+				h('span.hint', {}, '(un juego pago sale en Trabajos; si no, en Game jams u Otros juegos)')
 			),
-			field('Uso de IA', seg('ai', AI, o.ai, (v) => set(o, 'ai', v)), 'Vibe-coded va al Lab, sea de la tienda que sea.'),
+			field('Uso de IA', seg('ai', AI, o.ai, (v) => set(o, 'ai', v)), 'Se muestra como etiqueta en cada lista y en la ficha.'),
 			h(
 				'fieldset',
 				{},

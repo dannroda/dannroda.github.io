@@ -65,11 +65,11 @@ const canonical = new URL(url(`/${lang}/${path}`), Astro.site);
 						<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg>
 					</button>
 					<nav id="site-nav" class="nav" aria-label={s.navLabel}>
-						<a href={url(`/${lang}/#work`)}>{s.nav.work}</a>
-						<a href={url(`/${lang}/#jams`)}>{s.nav.jams}</a>
-						<a href={url(`/${lang}/#lab`)}>{s.nav.lab}</a>
-						<a href="#contact">{s.contact}</a>
+						<a href={url(`/${lang}/games/`)}>{s.nav.games}</a>
+						<a href={url(`/${lang}/tools/`)}>{s.nav.tools}</a>
 						<a href={url(`/${lang}/blog/`)}>{s.nav.blog}</a>
+						<a href={url(`/${lang}/about/`)}>{s.nav.about}</a>
+						<a href="#contact">{s.contact}</a>
 						<a href={url(`/${alt}/${path}`)} hreflang={alt} lang={alt}>{alt.toUpperCase()}</a>
 					</nav>
 				</header>
