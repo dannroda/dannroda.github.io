@@ -20,8 +20,8 @@
         "en": "About."
       },
       "intro": {
-        "es": "Soy Daniel Rodriguez Aires, DTO en los créditos de las jams. Hago juegos, jams y herramientas para el editor en GDScript y C++, desde Argentina.",
-        "en": "I’m Daniel Rodriguez Aires, DTO in jam credits. I make games, jams and editor tools in GDScript and C++, from Argentina."
+        "es": "Soy Daniel Rodriguez Aires, programador de juegos en Bahía Blanca, Argentina. Trabajo en Godot 4: sistemas, herramientas para el editor y extensiones en C++ y Rust.",
+        "en": "I’m Daniel Rodriguez Aires, a game programmer from Bahía Blanca, Argentina. I work in Godot 4: systems, editor tools, and C++ and Rust extensions."
       },
       "buttons": [],
       "game": "",
@@ -49,8 +49,8 @@
       "type": "text",
       "anchor": "",
       "body": {
-        "es": "Cada trabajo de este sitio dice cuánta IA lleva: **hecho a mano**, **asistido por IA** o **vibe-coded**. La etiqueta está en cada lista y en cada ficha.\n\nPara escribirme, los links están acá abajo.",
-        "en": "Every work on this site says how much AI went into it: **handmade**, **AI-assisted** or **vibe-coded**. The label is on every list and every page.\n\nTo reach me, the links are below."
+        "es": "Desde 2023 trabajo por proyecto con **Rookbird Games**. En [Fracas](/es/games/fracas/) hice el generador de niveles (de tilemaps 2D a gridmaps 3D), la UI sobre statecharts, los íconos que cambian según el control, el guardado, la integración con Steam y FMOD, y el pipeline que sube cada build a Steam. Después vinieron [Godot Dojo](/es/games/godot-dojo/), bindings GDExtension en C++ y Rust para Dojo Engine; la publicación de Garden of the Atom en Steam; y un proyecto que Tactile Games le tercerizó a Rookbird: portar sus herramientas internas de Unity a Godot.\n\nAntes de los juegos fui sysadmin y webmaster: servidores, redes y streaming para medios y eventos, como la red del Bahía Electronic Sport Show. De ahí vienen el Docker, el CI/CD y las ganas de automatizar todo, y las [herramientas](/es/tools/) que publico.\n\nTambién hago jams, casi siempre la Ludum Dare: [Robot Factory](/es/games/robot-factory/), [Revenge of Lord Chicken](/es/games/revenge-of-lord-chicken/), [Little Eyes](/es/games/little-eyes/) y [Mr. Duck](/es/games/mr-duck/).\n\nCada trabajo de este sitio dice cuánta IA lleva: **hecho a mano**, **asistido por IA** o **vibe-coded**. La etiqueta está en cada lista y en cada ficha.\n\nPara escribirme, los links están acá abajo.",
+        "en": "Since 2023 I’ve worked project by project with **Rookbird Games**. On [Fracas](/en/games/fracas/) I built the level generator (2D tilemaps into 3D gridmaps), the statechart-driven UI, input prompts that follow the active controller, saves, the Steam and FMOD integration, and the pipeline that ships every build to Steam. Then came [Godot Dojo](/en/games/godot-dojo/), GDExtension bindings in C++ and Rust for Dojo Engine; Garden of the Atom’s Steam release; and a project Tactile Games outsourced to Rookbird: porting their internal tooling from Unity to Godot.\n\nBefore games I was a sysadmin and webmaster: servers, networks and streaming for media outlets and events, like the network for the Bahía Electronic Sport Show. That’s where the Docker, the CI/CD and the urge to automate everything come from, and the [tools](/en/tools/) I publish.\n\nI also do jams, mostly Ludum Dare: [Robot Factory](/en/games/robot-factory/), [Revenge of Lord Chicken](/en/games/revenge-of-lord-chicken/), [Little Eyes](/en/games/little-eyes/) and [Mr. Duck](/en/games/mr-duck/).\n\nEvery work on this site says how much AI went into it: **handmade**, **AI-assisted** or **vibe-coded**. The label is on every list and every page.\n\nTo reach me, the links are below."
       }
     }
   ]
