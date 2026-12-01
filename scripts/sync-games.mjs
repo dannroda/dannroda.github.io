@@ -165,6 +165,14 @@ export function readmeImages(md, base, root) {
 		.filter((u) => /^https:/.test(u) && !/shields\.io|badge|\/workflows\/|\.svg(\?|$)/i.test(u));
 }
 
+// Published releases only (no drafts or prereleases), newest first, the last five: what the home's updates list shows.
+export const releases = (list) =>
+	list
+		.filter((r) => !r.draft && !r.prerelease && r.published_at)
+		.sort((a, b) => b.published_at.localeCompare(a.published_at))
+		.slice(0, 5)
+		.map((r) => ({ tag: r.tag_name, name: r.name?.trim() || r.tag_name, date: r.published_at.slice(0, 10), url: r.html_url }));
+
 // Repos listed but not public yet (the API answers 404 for private ones): skipped without failing, and their old data is pruned.
 const unpublished = new Set();
 async function github(repo) {
@@ -178,6 +186,8 @@ async function github(repo) {
 		return [];
 	}
 	const readme = await get(`https://api.github.com/repos/${repo}/readme`).catch(() => null);
+	// No catch: a failed call keeps the repo's last sync rather than wiping its releases.
+	const rels = releases(await get(`https://api.github.com/repos/${repo}/releases?per_page=30`));
 	const root = `https://raw.githubusercontent.com/${r.full_name}/${r.default_branch}/`;
 	const pics = readme ? readmeImages(Buffer.from(readme.content, 'base64').toString(), root + readme.path, root) : [];
 	return {
@@ -193,6 +203,7 @@ async function github(repo) {
 		archived: r.archived,
 		license: r.license?.spdx_id ?? null,
 		created: r.created_at.slice(0, 10),
+		releases: rels,
 		// The README's first picture is the cover; GitHub's generated card only when it has none.
 		images: { cover: pics[0] ?? `https://opengraph.githubassets.com/1/${r.full_name}`, screenshots: pics.slice(1, 7) }
 	};

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { steamId, itchUrl, githubRepo, assetId, gameSlugOk } from '../src/sources.mjs';
-import { wikiSource, ogImage, itchShots, pageTitle, itchInfo, readmeImages, wikiPath, wikiLinks, suggestAi, localExt } from '../scripts/sync-games.mjs';
+import { wikiSource, ogImage, itchShots, pageTitle, itchInfo, readmeImages, releases, wikiPath, wikiLinks, suggestAi, localExt } from '../scripts/sync-games.mjs';
 
 test('source links read as ids, urls and repos', () => {
 	assert.equal(steamId('https://store.steampowered.com/app/2824960/Fracas/'), 2824960);
@@ -75,4 +75,14 @@ test('pictures are stored as WebP, GIFs as they are', () => {
 	assert.equal(localExt('https://x.org/a/cover.PNG'), '.webp');
 	assert.equal(localExt('https://x.org/a/shot.jpg?x=1'), '.webp');
 	assert.equal(localExt('https://x.org/anim.gif'), '.gif');
+});
+
+test('releases: only published ones, newest first, five at most', () => {
+	const r = (tag, date, extra = {}) => ({ tag_name: tag, name: '', published_at: `${date}T12:00:00Z`, html_url: `https://github.com/o/r/releases/tag/${tag}`, ...extra });
+	const list = [r('v1.0', '2026-01-01'), r('v2.0-beta', '2026-06-01', { prerelease: true }), r('draft', '2026-07-01', { draft: true }), r('v1.1', '2026-03-01', { name: ' Spring ' }), ...['a', 'b', 'c', 'd'].map((t, i) => r(t, `2025-0${i + 1}-01`))];
+	const out = releases(list);
+	assert.deepEqual(out.map((x) => x.tag), ['v1.1', 'v1.0', 'd', 'c', 'b']);
+	assert.deepEqual(out[0], { tag: 'v1.1', name: 'Spring', date: '2026-03-01', url: 'https://github.com/o/r/releases/tag/v1.1' });
+	assert.equal(out[1].name, 'v1.0');
+	assert.deepEqual(releases([{ tag_name: 'x', draft: false, prerelease: false, published_at: null }]), []);
 });

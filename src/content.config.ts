@@ -41,6 +41,7 @@ const store = defineCollection({
 		archived: z.boolean().optional(),
 		license: z.string().nullable().optional(),
 		created: z.string().optional(),
+		releases: z.array(z.object({ tag: z.string(), name: z.string(), date: z.string(), url: z.string() })).optional(),
 		// Godot Asset Library
 		godot_version: z.string().optional(),
 		version: z.string().optional(),
