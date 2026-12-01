@@ -266,3 +266,10 @@ thead th { border-top: 0; font-size: var(--step-small); font-weight: 500; color:
 	.wiki { grid-template-columns: minmax(0, 1fr); }
 	.wiki-nav { position: static; order: 1; }
 }
+
+/* ---------- Godot icons rising behind the hero ---------- */
+.bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bubbles svg { position: absolute; bottom: -30px; color: #9fdcff; opacity: 0.45; overflow: visible; animation: rise linear infinite; }
+.bubbles svg:nth-child(3n) { color: var(--accent); }
+@keyframes rise { to { transform: translate(20px, -720px) rotate(var(--spin, 40deg)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bubbles { display: none; } }

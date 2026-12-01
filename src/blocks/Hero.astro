@@ -46,7 +46,7 @@ const id = `h-${b.id}`;
 		</section>
 	) : (
 		<section class="hero" id={b.anchor || undefined} aria-labelledby={id} style={`--pattern: url(${url('/godot-pattern.svg')})`}>
-			<div class="hero-bg" aria-hidden="true" />
+			<div class="hero-bg" aria-hidden="true"><div class="bubbles" data-icons={url('/godot-pattern.svg')} /></div>
 			<div class="hero-text">
 				<h1 id={id} data-rise set:html={tx(b.title, lang)} />
 				{tx(b.intro, lang) && <p class="hero-intro" data-rise set:html={tx(b.intro, lang)} />}
@@ -92,6 +92,26 @@ const id = `h-${b.id}`;
 }
 
 <script>
+	// Godot editor icons rise behind the hero.
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.querySelectorAll<HTMLElement>('.bubbles[data-icons]').forEach(async (box) => {
+			const res = await fetch(box.dataset.icons!).catch(() => null);
+			if (!res?.ok) return;
+			const groups = [...new DOMParser().parseFromString(await res.text(), 'image/svg+xml').querySelectorAll('svg > g')].map((g) => g.innerHTML.replaceAll('#fff', 'currentColor'));
+			for (let i = 0; i < 16 && groups.length; i++) {
+				const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+				const size = 14 + 18 * Math.random();
+				el.innerHTML = `<g>${groups[Math.floor(Math.random() * groups.length)]}</g>`;
+				el.style.cssText = `left:${100 * Math.random()}%;width:${size}px;height:${size}px;--spin:${Math.round(120 * Math.random() - 60)}deg;animation-duration:${10 + 10 * Math.random()}s;animation-delay:${-18 * Math.random()}s`;
+				box.append(el);
+				// The pattern's icons use different coordinate scales, so each gets a viewBox from its own bounds.
+				const r = (el.firstChild as SVGGElement).getBBox();
+				const side = Math.max(r.width, r.height) + 1;
+				if (r.width) el.setAttribute('viewBox', `${r.x - 0.5} ${r.y - 0.5} ${side} ${side}`);
+			}
+		});
+	}
+
 	// Without this script the carousel still scrolls by touch or trackpad; the buttons only appear with it.
 	document.querySelectorAll<HTMLElement>('.hero-featured').forEach((root) => {
 		const track = root.querySelector<HTMLElement>('.hero-track');
