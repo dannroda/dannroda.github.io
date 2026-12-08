@@ -5,7 +5,7 @@
 	"homepage": null,
 	"id": 1431692384,
 	"image_sums": {
-		"cover": "67a6266cf0bf66b892133ef1c6e3e9365e39dd97"
+		"cover": "f691967cf8deb713824e4f75acf41708ab8deaf3"
 	},
 	"images": {
 		"cover": "https://opengraph.githubassets.com/1/dannroda/godot-agent-plugins",
@@ -19,6 +19,12 @@
 		"trailer": null
 	},
 	"releases": [
+		{
+			"date": "2026-12-08",
+			"name": "v0.8.0",
+			"tag": "v0.8.0",
+			"url": "https://github.com/dannroda/godot-agent-plugins/releases/tag/v0.8.0"
+		},
 		{
 			"date": "2026-12-03",
 			"name": "v0.7.1",
@@ -40,7 +46,7 @@
 	],
 	"source": "github",
 	"stars": 1,
-	"synced_at": "2026-12-03T10:48:48.379Z",
+	"synced_at": "2026-12-08T21:00:06.778Z",
 	"title": "godot-agent-plugins",
 	"topics": [],
 	"url": "https://github.com/dannroda/godot-agent-plugins"

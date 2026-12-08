@@ -96,7 +96,8 @@
 			"Retro",
 			"Side Scroller",
 			"Singleplayer"
-		]
+		],
+		"Updated": "08 December 2026 @ 13:23 UTC"
 	},
 	"jam": {
 		"entries": 735,
@@ -147,7 +148,7 @@
 		"trailer": null
 	},
 	"source": "itch",
-	"synced_at": "2026-11-30T16:21:24.373Z",
+	"synced_at": "2026-12-08T20:59:59.614Z",
 	"tags": [
 		"2d",
 		"3d",
