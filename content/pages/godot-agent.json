@@ -232,8 +232,8 @@
             "en": "Connect your agent"
           },
           "text": {
-            "es": "Pedile que lea <code>addons/anvil_mcp/CONNECT.md</code>, o copiá la configuración desde el editor. Sin secretos, y sigue andando al reiniciar.",
-            "en": "Tell it to read <code>addons/anvil_mcp/CONNECT.md</code>, or copy the config from the editor. No secrets, and it keeps working after a restart."
+            "es": "Una entrada para tu usuario sirve en todos tus proyectos. Con el editor cerrado, el agente igual puede leer y diagnosticar el proyecto.",
+            "en": "One entry for your user serves every project. With the editor closed, the agent can still read and diagnose your project."
           },
           "tags": {
             "es": [],

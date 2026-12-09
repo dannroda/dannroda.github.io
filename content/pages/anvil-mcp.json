@@ -20,8 +20,8 @@
         "en": "The Godot editor’s tools, <em>for any MCP agent</em>."
       },
       "intro": {
-        "es": "Un plugin de editor para Godot 4 que le da a Claude Code, Google Antigravity o cualquier cliente MCP las herramientas del propio editor: leer y editar escenas y scripts con deshacer, correr el juego y probarlo como un jugador. Lo que cambia el proyecto pide permiso en un diálogo del editor. Gratis y con licencia MIT.",
-        "en": "An editor plugin for Godot 4 that gives Claude Code, Google Antigravity or any MCP client the editor’s own tools: read and edit scenes and scripts with undo, run the game and test it like a player. Anything that changes the project asks first in an editor dialog. Free and MIT licensed."
+        "es": "Un plugin de editor para Godot 4 que le da a Claude Code, Google Antigravity o cualquier cliente MCP las herramientas del propio editor: leer y editar escenas y scripts con deshacer, correr el juego y probarlo como un jugador. Lo agregás una vez a tu agente y sirve en todos tus proyectos; con el editor cerrado, igual puede leer y diagnosticar el proyecto. Lo que cambia el proyecto pide permiso en un diálogo del editor. Gratis y con licencia MIT.",
+        "en": "An editor plugin for Godot 4 that gives Claude Code, Google Antigravity or any MCP client the editor’s own tools: read and edit scenes and scripts with undo, run the game and test it like a player. Add it to your agent once and it serves every project; with the editor closed, it can still read and diagnose your project. Anything that changes the project asks first in an editor dialog. Free and MIT licensed."
       },
       "buttons": [
         {
@@ -99,12 +99,12 @@
         "en": "Connect"
       },
       "heading": {
-        "es": "Tu agente, conectado al editor.",
-        "en": "Your agent, connected to the editor."
+        "es": "Una entrada, para todos tus proyectos.",
+        "en": "One entry, for every project."
       },
       "intro": {
-        "es": "Abrí el proyecto con AnvilMcp activo y conectá tu agente de una de estas formas. La entrada stdio no lleva secretos y sigue andando después de reiniciar el editor, así que puede ir en un archivo del proyecto.",
-        "en": "Open the project with AnvilMcp enabled and connect your agent in one of these ways. The stdio entry has no secrets and keeps working after the editor restarts, so it can go in a project file."
+        "es": "Agregá AnvilMcp a tu agente una vez, para tu usuario: encuentra solo el editor del proyecto donde corre el agente. Con el editor abierto, el agente tiene todas las herramientas; con el editor cerrado, igual puede leer y diagnosticar el proyecto. La entrada no lleva secretos.",
+        "en": "Add AnvilMcp to your agent once, for your user: it finds the editor of the project the agent runs in on its own. With the editor open, the agent gets every tool; with it closed, it can still read and diagnose your project. The entry has no secrets."
       },
       "style": "grid",
       "image": {
@@ -150,8 +150,8 @@
             "en": "Copy the config"
           },
           "text": {
-            "es": "<b>Proyecto → Herramientas → AnvilMcp: copy the MCP config</b> copia la entrada para pegarla donde tu agente guarda sus servidores MCP (<code>command</code>, <code>args</code> y <code>env</code>).",
-            "en": "<b>Project → Tools → AnvilMcp: copy the MCP config</b> copies the entry to paste wherever your agent keeps its MCP servers (<code>command</code>, <code>args</code> and <code>env</code>)."
+            "es": "<b>Proyecto → Herramientas → AnvilMcp: copy the MCP config</b> copia la entrada para pegarla donde tu agente guarda sus servidores MCP (<code>command</code> y <code>args</code>).",
+            "en": "<b>Project → Tools → AnvilMcp: copy the MCP config</b> copies the entry to paste wherever your agent keeps its MCP servers (<code>command</code> and <code>args</code>)."
           },
           "tags": {
             "es": [],
@@ -174,14 +174,42 @@
             "en": "Claude Code"
           },
           "text": {
-            "es": "Con la entrada copiada. Agregá <code>-s project</code> para guardarla en <code>.mcp.json</code> y compartirla con tu equipo.",
-            "en": "With the copied entry. Add <code>-s project</code> to save it in <code>.mcp.json</code> and share it with your team."
+            "es": "Con la entrada copiada, una vez para tu usuario. Si tu agente arranca los servidores MCP en otra carpeta, <code>GODOT_AGENT_PROJECT</code> le dice cuál es el proyecto.",
+            "en": "With the copied entry, once for your user. If your agent starts its MCP servers in another folder, <code>GODOT_AGENT_PROJECT</code> tells it which project to use."
           },
           "tags": {
             "es": [],
             "en": []
           },
-          "command": "claude mcp add-json godot '<entry>'",
+          "command": "claude mcp add-json -s user godot '<entry>'",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Con el editor cerrado",
+            "en": "With the editor closed"
+          },
+          "text": {
+            "es": "Arranca un editor sin ventana que contesta lo que lee o diagnostica: árboles de escena, errores, validaciones, búsquedas y la API de tu versión. Lo demás le pide al agente que te pida abrir el editor, y al abrirlo las herramientas se mudan ahí. Con varios editores abiertos, <code>editors</code> los lista y cambia de uno a otro.",
+            "en": "It starts a windowless editor that answers what reads or diagnoses: scene trees, errors, validations, searches and the API of your version. Anything else tells the agent to ask you to open the editor, and when you do, the tools move there. With several editors open, <code>editors</code> lists them and switches between them."
+          },
+          "tags": {
+            "es": [
+              "editors"
+            ],
+            "en": [
+              "editors"
+            ]
+          },
+          "command": "",
           "linkLabel": {
             "es": "",
             "en": ""
@@ -647,6 +675,34 @@
             "en": ""
           },
           "wide": false
+        },
+        {
+          "title": {
+            "es": "Tus propias herramientas",
+            "en": "Your own tools"
+          },
+          "text": {
+            "es": "Cada <code>res://agent_tools/&lt;nombre&gt;.gd</code> se vuelve <code>godot.&lt;nombre&gt;</code>. Se aprueban en <b>Proyecto → Herramientas → AnvilMcp: approve the project’s tools…</b>, que muestra su código.",
+            "en": "Each <code>res://agent_tools/&lt;name&gt;.gd</code> becomes <code>godot.&lt;name&gt;</code>. Approve them in <b>Project → Tools → AnvilMcp: approve the project’s tools…</b>, which shows their code."
+          },
+          "tags": {
+            "es": [
+              "project_tools"
+            ],
+            "en": [
+              "project_tools"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
         }
       ],
       "asideHeading": {
@@ -962,8 +1018,8 @@
             "en": "Load a cloned project’s tools without your approval"
           },
           "text": {
-            "es": "Las herramientas propias del proyecto (<code>res://agent_tools/</code>) solo cargan en una máquina donde aprobaste su código. Por ahora, aprobarlas requiere ForgeAgent.",
-            "en": "The project’s own tools (<code>res://agent_tools/</code>) only load on a machine where you approved their code. For now, approving them needs ForgeAgent."
+            "es": "Las herramientas propias del proyecto (<code>res://agent_tools/</code>) solo cargan en una máquina donde aprobaste su código.",
+            "en": "The project’s own tools (<code>res://agent_tools/</code>) only load on a machine where you approved their code."
           },
           "tags": {
             "es": [],
@@ -1088,8 +1144,8 @@
       "notes": [
         {
           "text": {
-            "es": "Godot 4.7 o más nuevo. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar.",
-            "en": "Godot 4.7 or newer. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet."
+            "es": "Godot 4.7 o más nuevo. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar. El proyecto tiene que haberse abierto en el editor al menos una vez, para obtener la entrada.",
+            "en": "Godot 4.7 or newer. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet. The project must have been opened in the editor at least once, to get the entry."
           }
         },
         {
@@ -1138,8 +1194,8 @@
         },
         {
           "text": {
-            "es": "Pedile a tu agente que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecte.",
-            "en": "Tell your agent to read <code>addons/anvil_mcp/CONNECT.md</code> and connect."
+            "es": "Pedile a tu agente que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecte: una vez, para todos tus proyectos.",
+            "en": "Tell your agent to read <code>addons/anvil_mcp/CONNECT.md</code> and connect: once, for every project."
           }
         }
       ],
