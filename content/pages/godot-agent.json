@@ -20,14 +20,14 @@
         "en": "Your coding agent, <em>inside</em> the Godot editor."
       },
       "intro": {
-        "es": "Dos plugins para Godot 4. <b>AnvilMcp</b> es la base: le da a tu agente (Claude Code, Google Antigravity o cualquier cliente MCP) las herramientas del propio editor, para editar escenas con deshacer, correr el juego y probarlo como un jugador. <b>ForgeAgent</b> trabaja sobre AnvilMcp y pone el agente en un dock del editor. Gratis y con licencia MIT.",
-        "en": "Two plugins for Godot 4. <b>AnvilMcp</b> is the base: it gives your agent (Claude Code, Google Antigravity or any MCP client) the editor’s own tools, to edit scenes with undo, run the game and test it like a player. <b>ForgeAgent</b> works on top of AnvilMcp and puts the agent in an editor dock. Free and MIT licensed."
+        "es": "Godot Agent Harness son dos plugins para Godot 4: uno le da a tu agente las herramientas del editor, el otro pone el agente adentro del editor. Elegí por cuál empezar.",
+        "en": "Godot Agent Harness is two plugins for Godot 4: one gives your agent the editor’s tools, the other puts the agent inside the editor. Pick where to start."
       },
       "buttons": [
         {
           "label": {
-            "es": "AnvilMcp",
-            "en": "AnvilMcp"
+            "es": "AnvilMcp: para tu agente",
+            "en": "AnvilMcp: for your agent"
           },
           "url": {
             "es": "/es/anvil-mcp/",
@@ -37,25 +37,14 @@
         },
         {
           "label": {
-            "es": "ForgeAgent",
-            "en": "ForgeAgent"
+            "es": "ForgeAgent: el agente en el editor",
+            "en": "ForgeAgent: the agent in the editor"
           },
           "url": {
             "es": "/es/forge-agent/",
             "en": "/en/forge-agent/"
           },
           "style": "plain"
-        },
-        {
-          "label": {
-            "es": "Descargar (GitHub)",
-            "en": "Download (GitHub)"
-          },
-          "url": {
-            "es": "https://github.com/dannroda/godot-agent/releases/latest",
-            "en": "https://github.com/dannroda/godot-agent/releases/latest"
-          },
-          "style": "ghost"
         }
       ],
       "game": "godot-agent",
@@ -79,42 +68,22 @@
           }
         }
       ],
-      "side": "image",
+      "side": "none",
       "image": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/overview.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/overview.png"
+        "es": "",
+        "en": ""
       },
       "imageMobile": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/chat.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/chat.png"
+        "es": "",
+        "en": ""
       },
       "imageAlt": {
-        "es": "El editor de Godot con una escena 2D de asteroides y el dock Agent a la derecha, después de un turno en el que el agente leyó la escena, editó un script y conectó una señal.",
-        "en": "The Godot editor with a 2D asteroids scene and the Agent dock on the right, after a turn where the agent read the scene, edited a script and connected a signal."
+        "es": "",
+        "en": ""
       },
       "caption": {
-        "es": "Modo Construir en Godot 4.7.2: el plan, cada herramienta, el diff y la respuesta quedan en el dock, al lado de la escena que cambiaron.",
-        "en": "Build mode in Godot 4.7.2: the plan, each tool call, the diff and the answer stay in the dock, next to the scene they changed."
-      },
-      "imageSize": {
-        "es": [
-          1920,
-          1200
-        ],
-        "en": [
-          1920,
-          1200
-        ]
-      },
-      "imageMobileSize": {
-        "es": [
-          480,
-          1108
-        ],
-        "en": [
-          480,
-          1108
-        ]
+        "es": "",
+        "en": ""
       },
       "logo": {
         "es": "",
@@ -126,12 +95,12 @@
       "type": "cards",
       "anchor": "plugins",
       "eyebrow": {
-        "es": "Godot Agent Harness",
-        "en": "Godot Agent Harness"
+        "es": "Dos plugins",
+        "en": "Two plugins"
       },
       "heading": {
-        "es": "La base y el complemento.",
-        "en": "The base and the add-on."
+        "es": "¿Qué querés hacer?",
+        "en": "What do you want to do?"
       },
       "intro": {
         "es": "",
@@ -152,30 +121,26 @@
       },
       "items": [
         {
+          "icon": {
+            "es": "/media/anvil-mcp.svg",
+            "en": "/media/anvil-mcp.svg"
+          },
           "title": {
             "es": "AnvilMcp",
             "en": "AnvilMcp"
           },
           "text": {
-            "es": "Las herramientas del editor de Godot, para cualquier agente MCP. Casi 100: escenas con deshacer, correr el juego y probarlo como un jugador, build y export. Lo que cambia el proyecto pide permiso en el editor.",
-            "en": "The Godot editor’s tools, for any MCP agent. Nearly 100 of them: scenes with undo, running the game and testing it like a player, builds and exports. Anything that changes the project asks first in the editor."
+            "es": "<b>Ya tengo un agente</b> (Claude Code, Google Antigravity u otro cliente MCP) y quiero que use el editor de Godot: escenas con deshacer, correr el juego y probarlo. Es la base de los dos.",
+            "en": "<b>I already have an agent</b> (Claude Code, Google Antigravity or another MCP client) and want it to use the Godot editor: scenes with undo, running the game and testing it. It’s the base of both."
           },
           "tags": {
-            "es": [
-              "Claude Code",
-              "Google Antigravity",
-              "MCP"
-            ],
-            "en": [
-              "Claude Code",
-              "Google Antigravity",
-              "MCP"
-            ]
+            "es": [],
+            "en": []
           },
           "command": "",
           "linkLabel": {
-            "es": "Ver AnvilMcp",
-            "en": "See AnvilMcp"
+            "es": "Ir a AnvilMcp",
+            "en": "Go to AnvilMcp"
           },
           "linkUrl": {
             "es": "/es/anvil-mcp/",
@@ -184,64 +149,30 @@
           "wide": false
         },
         {
+          "icon": {
+            "es": "/media/forge-agent.svg",
+            "en": "/media/forge-agent.svg"
+          },
           "title": {
             "es": "ForgeAgent",
             "en": "ForgeAgent"
           },
           "text": {
-            "es": "Claude Code y Antigravity, en un dock del editor de Godot. Trabaja sobre AnvilMcp y suma modos de permisos, One-shot, revisión en el Script Editor y varias sesiones a la vez.",
-            "en": "Claude Code and Antigravity, docked in the Godot editor. It works on top of AnvilMcp and adds permission modes, One-shot, review in the Script Editor and several sessions at once."
+            "es": "<b>Quiero el agente adentro de Godot</b>: el chat en un dock del editor, con modos de permisos, One-shot y varias sesiones a la vez. Trabaja sobre AnvilMcp.",
+            "en": "<b>I want the agent inside Godot</b>: the chat in an editor dock, with permission modes, One-shot and several sessions at once. It works on top of AnvilMcp."
           },
           "tags": {
-            "es": [
-              "Plan",
-              "Build",
-              "Auto",
-              "One-shot"
-            ],
-            "en": [
-              "Plan",
-              "Build",
-              "Auto",
-              "One-shot"
-            ]
+            "es": [],
+            "en": []
           },
           "command": "",
           "linkLabel": {
-            "es": "Ver ForgeAgent",
-            "en": "See ForgeAgent"
+            "es": "Ir a ForgeAgent",
+            "en": "Go to ForgeAgent"
           },
           "linkUrl": {
             "es": "/es/forge-agent/",
             "en": "/en/forge-agent/"
-          },
-          "wide": false
-        },
-        {
-          "title": {
-            "es": "Skills",
-            "en": "Skills"
-          },
-          "text": {
-            "es": "Diez plugins de skills para trabajar en juegos de Godot 4, para cualquier agente, con estos plugins o sin ellos.",
-            "en": "Ten skill plugins for working on Godot 4 games, for any agent, with or without these plugins."
-          },
-          "tags": {
-            "es": [
-              "SKILL.md"
-            ],
-            "en": [
-              "SKILL.md"
-            ]
-          },
-          "command": "",
-          "linkLabel": {
-            "es": "Ver las skills",
-            "en": "See the skills"
-          },
-          "linkUrl": {
-            "es": "#skills",
-            "en": "#skills"
           },
           "wide": false
         }
@@ -263,6 +194,318 @@
     },
     {
       "id": "b3",
+      "type": "cards",
+      "anchor": "anvil",
+      "eyebrow": {
+        "es": "AnvilMcp",
+        "en": "AnvilMcp"
+      },
+      "heading": {
+        "es": "Las herramientas del editor, para cualquier agente MCP.",
+        "en": "The editor’s tools, for any MCP agent."
+      },
+      "intro": {
+        "es": "Lo que cambia el proyecto pide permiso en un diálogo del editor; leer y diagnosticar corre sin preguntar.",
+        "en": "Anything that changes the project asks first in an editor dialog; reading and diagnosing run without asking."
+      },
+      "style": "grid",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [
+        {
+          "icon": {
+            "es": "",
+            "en": ""
+          },
+          "title": {
+            "es": "Conectá tu agente",
+            "en": "Connect your agent"
+          },
+          "text": {
+            "es": "Pedile que lea <code>addons/anvil_mcp/CONNECT.md</code>, o copiá la configuración desde el editor. Sin secretos, y sigue andando al reiniciar.",
+            "en": "Tell it to read <code>addons/anvil_mcp/CONNECT.md</code>, or copy the config from the editor. No secrets, and it keeps working after a restart."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "icon": {
+            "es": "",
+            "en": ""
+          },
+          "title": {
+            "es": "Casi 100 herramientas",
+            "en": "Nearly 100 tools"
+          },
+          "text": {
+            "es": "Escenas como pasos del deshacer de Godot, scripts, tilemaps, modelos 3D, archivos, build de GDExtension, bake y export.",
+            "en": "Scenes as steps in Godot’s undo, scripts, tilemaps, 3D models, files, GDExtension builds, bake and export."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "icon": {
+            "es": "",
+            "en": ""
+          },
+          "title": {
+            "es": "Probá el juego como un jugador",
+            "en": "Test the game like a player"
+          },
+          "text": {
+            "es": "Clicks y teclas reales, frame a frame, detectores dentro del juego y regresiones que corren sin tokens.",
+            "en": "Real clicks and keys, frame by frame, in-game detectors and regressions that run without tokens."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [
+        {
+          "label": {
+            "es": "Ver AnvilMcp",
+            "en": "See AnvilMcp"
+          },
+          "url": {
+            "es": "/es/anvil-mcp/",
+            "en": "/en/anvil-mcp/"
+          },
+          "style": "plain"
+        }
+      ],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b4",
+      "type": "cards",
+      "anchor": "forge",
+      "eyebrow": {
+        "es": "ForgeAgent",
+        "en": "ForgeAgent"
+      },
+      "heading": {
+        "es": "Claude Code y Antigravity, en un dock del editor.",
+        "en": "Claude Code and Antigravity, docked in the editor."
+      },
+      "intro": {
+        "es": "Todo lo que hace en el editor pasa por las herramientas de AnvilMcp.",
+        "en": "Everything it does in the editor goes through AnvilMcp’s tools."
+      },
+      "style": "grid",
+      "image": {
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/overview.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/overview.png"
+      },
+      "imageAlt": {
+        "es": "El editor de Godot con una escena 2D de asteroides y el dock Agent a la derecha, después de un turno en el que el agente leyó la escena, editó un script y conectó una señal.",
+        "en": "The Godot editor with a 2D asteroids scene and the Agent dock on the right, after a turn where the agent read the scene, edited a script and connected a signal."
+      },
+      "caption": {
+        "es": "Modo Construir en Godot 4.7.2: el plan, cada herramienta, el diff y la respuesta quedan en el dock, al lado de la escena que cambiaron.",
+        "en": "Build mode in Godot 4.7.2: the plan, each tool call, the diff and the answer stay in the dock, next to the scene they changed."
+      },
+      "items": [
+        {
+          "icon": {
+            "es": "",
+            "en": ""
+          },
+          "title": {
+            "es": "Seis modos",
+            "en": "Six modes"
+          },
+          "text": {
+            "es": "De Preguntar a Auto: decidís qué puede tocar el agente en cada uno.",
+            "en": "From Ask to Auto: you decide what the agent may touch in each one."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "icon": {
+            "es": "",
+            "en": ""
+          },
+          "title": {
+            "es": "One-shot",
+            "en": "One-shot"
+          },
+          "text": {
+            "es": "Le das un juego entero y te devuelve una rama, con un evaluador que lo juega antes de darlo por hecho.",
+            "en": "Give it a whole game and get a branch back, with an evaluator that plays it before anything counts as done."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "icon": {
+            "es": "",
+            "en": ""
+          },
+          "title": {
+            "es": "Veredictos jugando",
+            "en": "Verdicts by playing"
+          },
+          "text": {
+            "es": "Un playtest solo cuenta si el agente jugó; los que pasan quedan como regresiones.",
+            "en": "A playtest only counts if the agent played; the ones that pass become regressions."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "icon": {
+            "es": "",
+            "en": ""
+          },
+          "title": {
+            "es": "Varias sesiones",
+            "en": "Several sessions"
+          },
+          "text": {
+            "es": "Una por pestaña, cada una con su agente y su cuenta, y revisión de cada turno en el Script Editor.",
+            "en": "One per tab, each with its own agent and account, and each turn reviewed in the Script Editor."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [
+        {
+          "label": {
+            "es": "Ver ForgeAgent",
+            "en": "See ForgeAgent"
+          },
+          "url": {
+            "es": "/es/forge-agent/",
+            "en": "/en/forge-agent/"
+          },
+          "style": "plain"
+        }
+      ],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b5",
       "type": "cards",
       "anchor": "skills",
       "eyebrow": {
@@ -748,7 +991,7 @@
       }
     },
     {
-      "id": "b4",
+      "id": "b6",
       "type": "band",
       "anchor": "install",
       "heading": {

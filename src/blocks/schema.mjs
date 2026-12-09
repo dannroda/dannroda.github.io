@@ -107,6 +107,7 @@ export const blocks = [
 			{ key: 'style', label: 'Estilo', type: 'select', options: [['grid', 'Grilla con bordes'], ['grid-mono', 'Grilla, títulos en monoespaciada'], ['rules', 'Columnas con línea de acento']] },
 			...sideImage,
 			{ key: 'items', label: 'Tarjetas', type: 'list', fields: [
+				{ key: 'icon', label: 'Ícono', type: 'image', hint: 'Opcional: un ícono cuadrado arriba del título, sin texto (SVG).' },
 				{ key: 'title', label: 'Título', type: 'text' },
 				{ key: 'text', label: 'Texto', type: 'html' },
 				{ key: 'tags', label: 'Etiquetas', type: 'tags' },

@@ -5,12 +5,14 @@ import type { Lang } from '../i18n';
 import { tx, link, words, type Item } from './util';
 const { x, lang } = Astro.props as { x: Item; lang: Lang };
 const tags = words(x.tags, lang);
+const href = link(x.linkUrl, lang);
 ---
 
 <div class:list={['ga-tool', { 'ga-regressions': x.wide }]}>
+	{link(x.icon, lang) && <img class="ga-tool-icon" src={link(x.icon, lang)} alt="" width="56" height="56" />}
 	<h3>{tx(x.title, lang)}</h3>
 	{tx(x.text, lang) && <p set:html={tx(x.text, lang)} />}
 	{tags.length > 0 && <div class="ga-names">{tags.map((n) => <span>{n}</span>)}</div>}
 	{x.command && <Copy command={x.command} lang={lang} />}
-	{link(x.linkUrl, lang) && <a class="small" href={link(x.linkUrl, lang)}>{tx(x.linkLabel, lang)} ↗</a>}
+	{href && <a class="small" href={href}>{tx(x.linkLabel, lang)} {/^https?:/.test(href) ? '↗' : '→'}</a>}
 </div>
