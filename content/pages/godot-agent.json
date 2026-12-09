@@ -1960,7 +1960,7 @@
             "es": "",
             "en": ""
           },
-          "wide": true
+          "wide": false
         },
         {
           "title": {
@@ -2016,7 +2016,7 @@
             "es": "",
             "en": ""
           },
-          "wide": true
+          "wide": false
         },
         {
           "title": {
@@ -2060,7 +2060,7 @@
             "es": "",
             "en": ""
           },
-          "wide": true
+          "wide": false
         },
         {
           "title": {
@@ -2096,7 +2096,7 @@
             "es": "",
             "en": ""
           },
-          "wide": true
+          "wide": false
         }
       ],
       "asideHeading": {

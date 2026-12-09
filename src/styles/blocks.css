@@ -106,7 +106,6 @@
 .ga-regressions { grid-column: 1 / -1; }
 .ga-regressions a { width: fit-content; text-decoration: underline; }
 
-/* .ga-tools gives 3, 2 or 1 columns: all divide the six regular plugins; the rest are wide (full row) */
 .ga-skills h3 { font-family: var(--mono); font-weight: 500; letter-spacing: -0.01em; }
 .ga-skills .ga-names { margin-top: auto; }
 .ga-get { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
