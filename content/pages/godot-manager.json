@@ -301,8 +301,8 @@
             "en": "Only the templates you use"
           },
           "text": {
-            "es": "Export templates de las plataformas que pidas. Lee los archivos directo del <code>.tpz</code> remoto, sin bajar el archivo entero, y los deja donde los busca el editor.",
-            "en": "Export templates for the platforms you ask for. It reads the files straight out of the remote <code>.tpz</code>, without downloading the whole archive, and puts them where the editor looks for them."
+            "es": "Export templates de las plataformas que pidas, o de una sola variante (<code>linux.arm64</code>, <code>web.threads</code>…), y desinstalar las que ya no usás. Lee los archivos directo del <code>.tpz</code> remoto, sin bajar el archivo entero, y los deja donde los busca el editor.",
+            "en": "Export templates for the platforms you ask for, or a single variant (<code>linux.arm64</code>, <code>web.threads</code>…), and uninstall the ones you no longer use. It reads the files straight out of the remote <code>.tpz</code>, without downloading the whole archive, and puts them where the editor looks for them."
           },
           "tags": {
             "es": [
@@ -633,8 +633,8 @@
             "en": "It updates itself"
           },
           "text": {
-            "es": "<code>godot-manager self-update</code> actualiza el CLI, <code>godot</code> y la interfaz, verificados contra <code>SHA256SUMS</code>. La interfaz se fija una vez por día y se actualiza sola; <b>Reiniciar</b> abre la versión nueva, y <b>Buscar ahora</b> en Ajustes busca a mano. Con el PKGBUILD de Arch, se actualiza con <code>makepkg</code>.",
-            "en": "<code>godot-manager self-update</code> updates the CLI, <code>godot</code> and the GUI, checked against <code>SHA256SUMS</code>. The GUI checks once a day and updates itself; <b>Restart</b> opens the new version, and <b>Check now</b> in Settings checks by hand. With the Arch PKGBUILD, update through <code>makepkg</code>."
+            "es": "<code>godot-manager self-update</code> actualiza el CLI, <code>godot</code> y la interfaz, verificados contra <code>SHA256SUMS</code>. La interfaz se fija una vez por día y se actualiza sola; <b>Reiniciar</b> abre la versión nueva, y <b>Buscar ahora</b> en Ajustes busca a mano. Si lo instalaste con un gestor de paquetes (el PKGBUILD de Arch, Scoop…), no consulta GitHub: se actualiza con ese gestor.",
+            "en": "<code>godot-manager self-update</code> updates the CLI, <code>godot</code> and the GUI, checked against <code>SHA256SUMS</code>. The GUI checks once a day and updates itself; <b>Restart</b> opens the new version, and <b>Check now</b> in Settings checks by hand. If a package manager installed it (the Arch PKGBUILD, Scoop…), it doesn’t check GitHub: update through that package manager."
           },
           "tags": {
             "es": [
@@ -733,8 +733,8 @@
             "en": "Add plugin"
           },
           "text": {
-            "es": "La ventana arranca con sugeridos: Godot Agent, Scope Compass y lo mejor puntuado del Asset Store que es compatible con la versión del proyecto. Cada resultado es una tarjeta con imagen, autor, licencia, puntaje, tags y un enlace al Store o a GitHub.",
-            "en": "The window opens with suggestions: Godot Agent, Scope Compass and the top-rated Asset Store entries that work with the project’s Godot version. Each result is a card with image, author, license, rating, tags and a link to the Store or GitHub."
+            "es": "La ventana arranca con sugeridos: ForgeAgent, AnvilMcp, Scope Compass y lo mejor puntuado del Asset Store que es compatible con la versión del proyecto. Cada resultado es una tarjeta con imagen, autor, licencia, puntaje, tags y un enlace al Store o a GitHub. Los plugins copiados a mano en <code>addons/</code> tienen <b>Vincular…</b>: los busca en el Asset Store y desde ahí se actualizan como los demás.",
+            "en": "The window opens with suggestions: ForgeAgent, AnvilMcp, Scope Compass and the top-rated Asset Store entries that work with the project’s Godot version. Each result is a card with image, author, license, rating, tags and a link to the Store or GitHub. Plugins copied into <code>addons/</code> by hand get <b>Link…</b>: it finds them in the Asset Store, and from then on they update like the rest."
           },
           "tags": {
             "es": [
