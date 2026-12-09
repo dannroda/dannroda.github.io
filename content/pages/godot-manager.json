@@ -20,8 +20,8 @@
         "en": "Every Godot project, on <em>its own</em> version."
       },
       "intro": {
-        "es": "Un gestor de versiones de Godot para Linux y Windows. Instala builds oficiales (stable, dev y .NET), export templates y símbolos de debug, y verifica cada descarga. Un archivo <code>.godot-version</code> en el proyecto dice qué editor usa, y el comando <code>godot</code> abre ese. Es un CLI en Go, con una interfaz opcional parecida al Project Manager de Godot. Gratis y con licencia MIT.",
-        "en": "A Godot version manager for Linux and Windows. It installs official builds (stable, dev and .NET), export templates and debug symbols, and verifies every download. A <code>.godot-version</code> file in the project says which editor it uses, and the <code>godot</code> command opens that one. It’s a CLI written in Go, with an optional GUI that looks like Godot’s Project Manager. Free and MIT licensed."
+        "es": "Un gestor de versiones de Godot para Linux y Windows. Instala builds oficiales (stable, dev y .NET), export templates y símbolos de debug, y verifica cada descarga. Un archivo <code>.godot-version</code> en el proyecto dice qué editor usa, y el comando <code>godot</code> abre ese. Es un CLI en Go, con una interfaz opcional para proyectos, versiones y descargas. Gratis y con licencia MIT.",
+        "en": "A Godot version manager for Linux and Windows. It installs official builds (stable, dev and .NET), export templates and debug symbols, and verifies every download. A <code>.godot-version</code> file in the project says which editor it uses, and the <code>godot</code> command opens that one. It’s a CLI written in Go, with an optional GUI for projects, versions and downloads. Free and MIT licensed."
       },
       "buttons": [
         {
@@ -199,8 +199,8 @@
             "en": "An optional GUI"
           },
           "text": {
-            "es": "Hecha en Godot y parecida al Project Manager, hace todo a través del CLI. Está en inglés y en español, según el idioma del sistema.",
-            "en": "Built in Godot and similar to the Project Manager, it does all its work through the CLI. It’s in English and Spanish, following the system language."
+            "es": "Hecha en Godot, hace todo a través del CLI. Está en inglés y en español: el del sistema, o el que elijas en Ajustes.",
+            "en": "Built in Godot, it does all its work through the CLI. It’s in English and Spanish: the system’s language, or the one you pick in Settings."
           },
           "tags": {
             "es": [],
@@ -491,8 +491,8 @@
             "en": "Like the Project Manager, with versions."
           },
           "text": {
-            "es": "Una barra lateral con <b>Proyectos</b>, <b>Versiones</b>, <b>Descargar</b> y <b>Ajustes</b>, que muestra cuántas versiones tienen una release más nueva, la default y el progreso de las instalaciones, con <b>Cancelar</b>. Cada sección tiene sus acciones arriba y un panel a la derecha para lo que tengas seleccionado: en un proyecto, la versión con la que abre y sus plugins (agregarlos del Asset Store o de GitHub, actualizarlos o fijarlos); en Descargar, editor normal o .NET, símbolos y templates por plataforma, e instala directo.",
-            "en": "A sidebar with <b>Projects</b>, <b>Versions</b>, <b>Download</b> and <b>Settings</b>, showing how many versions have a newer release, the default, and the progress of installs, with <b>Cancel</b>. Each section has its actions at the top and a panel on the right for whatever you select: for a project, the version it opens with and its plugins (add them from the Asset Store or GitHub, update or pin them); in Download, standard or .NET editor, symbols and per-platform templates, and it installs right away."
+            "es": "Una barra lateral con <b>Proyectos</b>, <b>Versiones</b>, <b>Descargar</b> y <b>Ajustes</b>, que muestra cuántas versiones tienen una release más nueva, la default y el progreso de las instalaciones, con <b>Cancelar</b>. Cada sección tiene sus acciones arriba y un panel a la derecha para lo que tengas seleccionado: en un proyecto, la versión con la que abre y sus plugins (agregarlos del Asset Store o de GitHub, actualizarlos o fijarlos); en Descargar, editor normal o .NET, símbolos y templates por plataforma, e instala directo. Con una carpeta de proyectos en Ajustes, los proyectos nuevos que aparezcan ahí se suman solos.",
+            "en": "A sidebar with <b>Projects</b>, <b>Versions</b>, <b>Download</b> and <b>Settings</b>, showing how many versions have a newer release, the default, and the progress of installs, with <b>Cancel</b>. Each section has its actions at the top and a panel on the right for whatever you select: for a project, the version it opens with and its plugins (add them from the Asset Store or GitHub, update or pin them); in Download, standard or .NET editor, symbols and per-platform templates, and it installs right away. Set a projects folder in Settings and new projects in it are added on their own."
           },
           "image": {
             "es": "/media/godot-manager-install-dialog.es.webp",
@@ -579,8 +579,8 @@
             "en": "Project plugins"
           },
           "text": {
-            "es": "<code>godot-manager plugins</code> lista los plugins de editor y marca los que tienen problemas. <code>plugins disable</code> desactiva uno sin abrir el editor, y en la interfaz el botón <b>Detalles…</b> los muestra con interruptores. Godot 3 y 4.",
-            "en": "<code>godot-manager plugins</code> lists a project’s editor plugins and flags broken ones. <code>plugins disable</code> turns one off without opening the editor, and in the GUI the <b>Details…</b> button shows them with toggles. Godot 3 and 4."
+            "es": "<code>godot-manager plugins</code> lista los plugins de editor y marca los que tienen problemas. <code>plugins disable</code> desactiva uno sin abrir el editor, y en la interfaz el panel del proyecto los muestra con interruptores. Godot 3 y 4.",
+            "en": "<code>godot-manager plugins</code> lists a project’s editor plugins and flags broken ones. <code>plugins disable</code> turns one off without opening the editor, and in the GUI the project’s panel shows them with toggles. Godot 3 and 4."
           },
           "tags": {
             "es": [
@@ -761,8 +761,8 @@
             "en": "Assets too"
           },
           "text": {
-            "es": "Lo que no es un plugin, como música o sprites, aparece como <b>Assets</b> en los detalles del proyecto: se puede actualizar, fijar o desinstalar.",
-            "en": "Anything that isn’t a plugin, like music or sprites, shows up as <b>Assets</b> in the project details: update, pin or uninstall it."
+            "es": "Lo que no es un plugin, como música o sprites, aparece como <b>Assets</b> en el panel del proyecto: se puede actualizar, fijar o desinstalar.",
+            "en": "Anything that isn’t a plugin, like music or sprites, shows up as <b>Assets</b> in the project’s panel: update, pin or uninstall it."
           },
           "tags": {
             "es": [],
