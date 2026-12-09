@@ -97,8 +97,8 @@
         "en": ""
       },
       "imageAlt": {
-        "es": "La sección Proyectos de Godot Manager con cinco proyectos, cada uno con su versión de Godot (fijada, la default o 4.3-stable sin instalar, con Instalar…) y Abrir y Correr en su fila. Space Shooter está seleccionado: el panel de la derecha muestra su carpeta, que abre con 4.8-rc1 fijada, y sus plugins Dialogue Manager, Phantom Camera (fijado) y Godot Agent, cada uno con su interruptor, Fijar o Soltar y Desinstalar.",
-        "en": "Godot Manager’s Projects section with five projects, each showing its Godot version (pinned, the default, or 4.3-stable not installed, with Install…) and Open and Run on its row. Space Shooter is selected: the right panel shows its folder, that it opens with 4.8-rc1 pinned, and its plugins Dialogue Manager, Phantom Camera (pinned) and Godot Agent, each with its toggle, Pin or Unpin and Uninstall."
+        "es": "La sección Proyectos de Godot Manager con cinco proyectos de demo, cada uno con su versión de Godot (fijada, la por defecto o 4.3-stable sin instalar, con Instalar…). Space Shooter está seleccionado, con 4.8-rc3 fijada y Abrir y Correr en su fila; el panel de la derecha muestra sus tres plugins, AnvilMcp 0.5.1, Dialogue Manager y ForgeAgent 0.5.1, activos, cada uno con Fijar versión y Desinstalar.",
+        "en": "Godot Manager’s Projects section with five demo projects, each showing its Godot version (pinned, the default, or 4.3-stable not installed, with Install…). Space Shooter is selected, pinned to 4.8-rc3, with Open and Run on its row; the right panel shows its three plugins, AnvilMcp 0.5.1, Dialogue Manager and ForgeAgent 0.5.1, enabled, each with Pin version and Uninstall."
       },
       "caption": {
         "es": "Cada proyecto con la versión que pide. Si no está instalada, se instala desde ahí.",
@@ -106,12 +106,12 @@
       },
       "imageSize": {
         "es": [
-          1200,
-          720
+          1360,
+          840
         ],
         "en": [
-          1200,
-          720
+          1360,
+          840
         ]
       }
     },
@@ -458,17 +458,17 @@
       },
       "imageSize": {
         "es": [
-          1200,
-          720
+          1360,
+          840
         ],
         "en": [
-          1200,
-          720
+          1360,
+          840
         ]
       },
       "alt": {
-        "es": "La sección Versiones con las versiones instaladas agrupadas por serie (4.8, 4.7 y 4.5): la default con una estrella, las etiquetas Symbols y Mono, y avisos de releases más nuevas, 4.8-rc1 y 4.5.2-stable. 4.8-beta5 está seleccionada, con sus acciones en el panel: abrir el editor, actualizar, elegirla como default, export templates, símbolos de debug y mostrar la carpeta.",
-        "en": "The Versions section with the installed versions grouped by series (4.8, 4.7 and 4.5): the default starred, Symbols and Mono tags, and notices of newer releases, 4.8-rc1 and 4.5.2-stable. 4.8-beta5 is selected, with its actions in the panel: open the editor, update, make it the default, export templates, debug symbols and show the folder."
+        "es": "La sección Versiones con las versiones instaladas agrupadas por serie (4.8, 4.7 y 4.6): la por defecto, 4.7.2-stable, con una estrella, la etiqueta Mono y avisos de releases más nuevas. 4.8-rc2 está seleccionada, con el aviso «Nueva: 4.8-rc3» y sus acciones en el panel: abrir el Project Manager, actualizar a 4.8-rc3, elegirla por defecto, export templates, agregar símbolos de debug, mostrar la carpeta y desinstalar.",
+        "en": "The Versions section with the installed versions grouped by series (4.8, 4.7 and 4.6): the default, 4.7.2-stable, starred, a Mono tag and notices of newer releases. 4.8-rc2 is selected, with a “New: 4.8-rc3” notice and its actions in the panel: open the Project Manager, update to 4.8-rc3, set as default, export templates, add debug symbols, show the folder and uninstall."
       },
       "caption": {
         "es": "Las versiones instaladas, con lo que tiene cada una.",
@@ -499,8 +499,8 @@
             "en": "/media/godot-manager-install-dialog.en.webp"
           },
           "imageAlt": {
-            "es": "La sección Descargar con las releases stable oficiales, cada una con su fecha y tamaño, y las instaladas marcadas. 4.7.1-stable está seleccionada: el panel muestra el editor Standard o Mono (.NET), los export templates de linux, web y windows tildados, el comando que va a correr, una descarga de 1.26 GiB y el botón Instalar.",
-            "en": "The Download section with the official stable releases, each with its date and size, and the installed ones marked. 4.7.1-stable is selected: the panel shows the Standard or Mono (.NET) editor, the linux, web and windows export templates checked, the command it will run, a 1.26 GiB download and the Install button."
+            "es": "La sección Descargar con las releases stable oficiales, cada una con su fecha y tamaño, y las instaladas marcadas. 4.6.2-stable está seleccionada: el panel muestra el editor Standard o Mono (.NET), los export templates tildados con la lista de plataformas y sus variantes (android, ios, linux con linux.x86_64…), una descarga de 1.23 GiB y el botón Instalar.",
+            "en": "The Download section with the official stable releases, each with its date and size, and the installed ones marked. 4.6.2-stable is selected: the panel shows the Standard or Mono (.NET) editor, the export templates checked with the list of platforms and their variants (android, ios, linux with linux.x86_64…), a 1.23 GiB download and the Install button."
           },
           "code": {
             "es": "",
