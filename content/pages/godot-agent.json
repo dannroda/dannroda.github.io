@@ -1673,8 +1673,8 @@
         "en": "Godot skills for any agent."
       },
       "intro": {
-        "es": "Seis plugins para trabajar en juegos de Godot 4: arquitectura, shaders, GDExtensions en C++, assets, video y pruebas. Funcionan con Codex, Cursor, Gemini CLI, OpenCode, Claude Code y otros, con este addon o sin él. Dentro del addon, la ventana Extensiones instala <code>gdscript</code> y <code>shaders</code> con un clic, y <b>Usar con todos los agentes</b> comparte las skills del proyecto o las tuyas con Google Antigravity, Codex y los demás.",
-        "en": "Six plugins for working on Godot 4 games: architecture, shaders, C++ GDExtensions, assets, video and testing. They work in Codex, Cursor, Gemini CLI, OpenCode, Claude Code and others, with or without this addon. Inside the addon, the Extensions window installs <code>gdscript</code> and <code>shaders</code> in one click, and <b>Use with all agents</b> shares your project’s or your own skills with Google Antigravity, Codex and the rest."
+        "es": "Diez plugins para trabajar en juegos de Godot 4: arquitectura, shaders, GDExtensions en C++, assets, video y pruebas, más lo básico de Godot, disciplinas, géneros y flujos de trabajo. Funcionan con Codex, Cursor, Gemini CLI, OpenCode, Claude Code y otros, con este addon o sin él, y en Google Antigravity se instalan como plugins nativos. Dentro del addon, la ventana Extensiones instala <code>gdscript</code> y <code>shaders</code> con un clic, y <b>Usar con todos los agentes</b> comparte las skills del proyecto o las tuyas con Google Antigravity, Codex y los demás.",
+        "en": "Ten plugins for working on Godot 4 games: architecture, shaders, C++ GDExtensions, assets, video and testing, plus Godot basics, disciplines, genres and workflows. They work in Codex, Cursor, Gemini CLI, OpenCode, Claude Code and others, with or without this addon, and install as native plugins in Google Antigravity. Inside the addon, the Extensions window installs <code>gdscript</code> and <code>shaders</code> in one click, and <b>Use with all agents</b> shares your project’s or your own skills with Google Antigravity, Codex and the rest."
       },
       "style": "grid-mono",
       "image": {
@@ -1696,8 +1696,8 @@
             "en": "gdscript"
           },
           "text": {
-            "es": "Diseñar y revisar GDScript: dónde viven el código y los datos, señales y autoloads, máquinas de estado, componentes, pools, Resources, saves y mods.",
-            "en": "Design and review GDScript: where code and data live, signals and autoloads, state machines, components, pools, Resources, saves and mods."
+            "es": "Diseñar y revisar GDScript: dónde viven el código y los datos, señales y autoloads, máquinas de estado, componentes, pools, Resources, saves y mods, recortar el código generado de más, un parser que rechaza APIs inventadas y reglas del proyecto que los agentes leen antes de editar.",
+            "en": "Design and review GDScript: where code and data live, signals and autoloads, state machines, components, pools, Resources, saves and mods, cutting generated-code slop, parser settings that reject made-up APIs, and written project rules agents read before editing."
           },
           "tags": {
             "es": [
@@ -1705,14 +1705,20 @@
               "godot-communication",
               "godot-patterns",
               "godot-data-driven",
-              "godot-code-review"
+              "godot-code-review",
+              "godot-deslop",
+              "godot-strict-checks",
+              "godot-constraints"
             ],
             "en": [
               "godot-architecture",
               "godot-communication",
               "godot-patterns",
               "godot-data-driven",
-              "godot-code-review"
+              "godot-code-review",
+              "godot-deslop",
+              "godot-strict-checks",
+              "godot-constraints"
             ]
           },
           "command": "",
@@ -1862,17 +1868,221 @@
             "en": "godot-testing"
           },
           "text": {
-            "es": "Probar el juego corriéndolo: tests de capturas contra imágenes aprobadas, y comparaciones de rendimiento de antes y después.",
-            "en": "Check the game by running it: screenshot tests against approved images, and before and after performance comparisons."
+            "es": "Revisar el juego: tests de capturas contra imágenes aprobadas, comparaciones de rendimiento de antes y después, e imports que cuestan memoria, tamaño o calidad.",
+            "en": "Check the game: screenshot tests against approved images, before and after performance comparisons, and import settings that cost memory, size or quality."
           },
           "tags": {
             "es": [
               "godot-visual-test",
-              "godot-performance"
+              "godot-performance",
+              "godot-import-check"
             ],
             "en": [
               "godot-visual-test",
-              "godot-performance"
+              "godot-performance",
+              "godot-import-check"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "godot",
+            "en": "godot"
+          },
+          "text": {
+            "es": "Lo básico de Godot: GDScript, nodos y escenas, señales, física, UI, animación, shaders, export, tests headless, subir de versión 4.x, localización, depuración y preparar un proyecto nuevo o existente.",
+            "en": "Godot basics: GDScript, nodes and scenes, signals, physics, UI, animation, shaders, export, headless tests, 4.x upgrades, localization, debugging, and setting up a new or existing project."
+          },
+          "tags": {
+            "es": [
+              "godot-gdscript",
+              "godot-nodes-scenes",
+              "godot-signals-groups",
+              "godot-2d-movement",
+              "godot-tilemap",
+              "godot-physics",
+              "godot-ui-control",
+              "godot-animation",
+              "godot-shaders",
+              "godot-3d-essentials",
+              "godot-resources",
+              "godot-audio",
+              "godot-multiplayer",
+              "godot-export",
+              "godot-csharp",
+              "godot-gdscript-headless-testing",
+              "godot-upgrade",
+              "godot-localization",
+              "godot-debugging",
+              "godot-project-setup"
+            ],
+            "en": [
+              "godot-gdscript",
+              "godot-nodes-scenes",
+              "godot-signals-groups",
+              "godot-2d-movement",
+              "godot-tilemap",
+              "godot-physics",
+              "godot-ui-control",
+              "godot-animation",
+              "godot-shaders",
+              "godot-3d-essentials",
+              "godot-resources",
+              "godot-audio",
+              "godot-multiplayer",
+              "godot-export",
+              "godot-csharp",
+              "godot-gdscript-headless-testing",
+              "godot-upgrade",
+              "godot-localization",
+              "godot-debugging",
+              "godot-project-setup"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": true
+        },
+        {
+          "title": {
+            "es": "disciplines",
+            "en": "disciplines"
+          },
+          "text": {
+            "es": "Oficio de desarrollo de juegos en Godot: IA, generación procedural, partidas guardadas, game feel, cámaras, input, audio y rendimiento.",
+            "en": "Game development practice for Godot: game AI, procedural generation, saves, game feel, cameras, input, audio, performance."
+          },
+          "tags": {
+            "es": [
+              "create-game-assets",
+              "game-ai",
+              "procedural-gen",
+              "dialogue-systems",
+              "save-systems",
+              "audio-design",
+              "shader-programming",
+              "physics-tuning",
+              "level-design",
+              "input-systems",
+              "game-feel",
+              "game-ui-ux",
+              "camera-systems",
+              "performance-optimization",
+              "ai-behavior-trees-utility-ai"
+            ],
+            "en": [
+              "create-game-assets",
+              "game-ai",
+              "procedural-gen",
+              "dialogue-systems",
+              "save-systems",
+              "audio-design",
+              "shader-programming",
+              "physics-tuning",
+              "level-design",
+              "input-systems",
+              "game-feel",
+              "game-ui-ux",
+              "camera-systems",
+              "performance-optimization",
+              "ai-behavior-trees-utility-ai"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": true
+        },
+        {
+          "title": {
+            "es": "genres",
+            "en": "genres"
+          },
+          "text": {
+            "es": "Guías por género.",
+            "en": "Genre playbooks."
+          },
+          "tags": {
+            "es": [
+              "platformer",
+              "roguelike",
+              "rpg",
+              "fps-shooter",
+              "tower-defense",
+              "card-game",
+              "visual-novel",
+              "survival-crafting",
+              "puzzle"
+            ],
+            "en": [
+              "platformer",
+              "roguelike",
+              "rpg",
+              "fps-shooter",
+              "tower-defense",
+              "card-game",
+              "visual-novel",
+              "survival-crafting",
+              "puzzle"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "workflows",
+            "en": "workflows"
+          },
+          "text": {
+            "es": "Game jams, prototipos rápidos, publicar en Steam e itch.io, y documentos de diseño.",
+            "en": "Game jams, fast prototypes, publishing on Steam and itch.io, game design documents."
+          },
+          "tags": {
+            "es": [
+              "game-jam",
+              "prototype-fast",
+              "steam-publish",
+              "itch-publish",
+              "game-docs"
+            ],
+            "en": [
+              "game-jam",
+              "prototype-fast",
+              "steam-publish",
+              "itch-publish",
+              "game-docs"
             ]
           },
           "command": "",
@@ -1909,6 +2119,13 @@
             "en": "Claude Code"
           },
           "command": "/plugin marketplace add dannroda/godot-agent-plugins"
+        },
+        {
+          "label": {
+            "es": "Google Antigravity",
+            "en": "Google Antigravity"
+          },
+          "command": "git clone https://github.com/dannroda/godot-agent-plugins && agy plugin install godot-agent-plugins/plugins/gdscript"
         }
       ],
       "buttons": [
@@ -1925,8 +2142,8 @@
         }
       ],
       "note": {
-        "es": "MIT. Para lo básico, el marketplace de Claude Code también lista cuatro plugins de <a href=\"https://github.com/gamedev-skills/awesome-gamedev-agent-skills\">awesome-gamedev-agent-skills</a>.",
-        "en": "MIT. For the basics, the Claude Code marketplace also lists four plugins from <a href=\"https://github.com/gamedev-skills/awesome-gamedev-agent-skills\">awesome-gamedev-agent-skills</a>."
+        "es": "MIT. <code>godot</code>, <code>disciplines</code>, <code>genres</code> y <code>workflows</code> empezaron como copia de <a href=\"https://github.com/gamedev-skills/awesome-gamedev-agent-skills\">awesome-gamedev-agent-skills</a> (Apache 2.0) y ahora se mantienen acá, con su licencia y su NOTICE.",
+        "en": "MIT. <code>godot</code>, <code>disciplines</code>, <code>genres</code> and <code>workflows</code> started as a copy of <a href=\"https://github.com/gamedev-skills/awesome-gamedev-agent-skills\">awesome-gamedev-agent-skills</a> (Apache 2.0) and are maintained here now, with their license and NOTICE."
       }
     },
     {

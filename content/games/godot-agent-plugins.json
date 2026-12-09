@@ -7,8 +7,8 @@
     "en": ""
   },
   "summary": {
-    "es": "Skills para agentes de código que trabajan en juegos de Godot 4: arquitectura y revisión de GDScript, shaders, assets de Blender y video.",
-    "en": ""
+    "es": "Skills para agentes de código que trabajan en juegos de Godot 4: GDScript, shaders, GDExtensions en C++, assets de Blender, video, pruebas, y lo básico de Godot, disciplinas, géneros y flujos de trabajo.",
+    "en": "Skills for coding agents working on Godot 4 games: GDScript, shaders, C++ GDExtensions, Blender assets, video, testing, plus Godot basics, disciplines, genres and workflows."
   },
   "authorship": [],
   "kind": "tool"
