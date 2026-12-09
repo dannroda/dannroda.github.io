@@ -1,6 +1,6 @@
 ---
 import AiTag from '../components/AiTag.astro';
-import { games, isCard, blurb, gameHref, gameSub, gameAi } from '../games';
+import { games, isCard, blurb, gameHref, gameSub, gameAi, gameTitle } from '../games';
 import { t, url, type Lang } from '../i18n';
 import { tx, type Item } from './util';
 
@@ -38,7 +38,7 @@ const filters = [['all', s.filterAll], ['hand', s.filterHand], ['assisted', s.fi
 						{g.data.local_images.cover && <img class:list={{ gh: isCard(g), steam: g.data.source === 'steam' }} src={url(g.data.local_images.cover)} alt="" loading="lazy" width="960" height="540" />}
 					</a>
 					<div class="work-text">
-						<h3><a href={gameHref(g, lang)}>{g.data.title}</a></h3>
+						<h3><a href={gameHref(g, lang)}>{gameTitle(g)}</a></h3>
 						{blurb(g, lang) && <p>{blurb(g, lang)}</p>}
 						<p class="meta"><span class="muted">{gameSub(g)}</span><AiTag lang={lang} level={g.own?.ai} /></p>
 					</div>

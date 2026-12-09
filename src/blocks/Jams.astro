@@ -1,6 +1,6 @@
 ---
 import AiTag from '../components/AiTag.astro';
-import { games, gameHref, gameAi, type Game } from '../games';
+import { games, gameHref, gameAi, gameTitle, type Game } from '../games';
 import { t, url, type Lang } from '../i18n';
 import { tx, type Item } from './util';
 
@@ -25,7 +25,7 @@ const rank = (g: Game) => {
 					<a class="jam-row" href={gameHref(g, lang)} data-ai={gameAi(g)} data-rise>
 						{g.data.local_images.cover && <img src={url(g.data.local_images.cover)} alt="" loading="lazy" width="320" height="200" />}
 						<span class="jam-name">
-							<span class="jam-title">{g.data.title}</span>
+							<span class="jam-title">{gameTitle(g)}</span>
 							<span>{g.data.jam?.name}{g.data.jam?.theme && ` · ${s.theme}: “${g.data.jam.theme}”`}</span>
 						</span>
 						<span class="jam-result">{rank(g)}</span>

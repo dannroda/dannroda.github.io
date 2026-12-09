@@ -44,6 +44,8 @@ export const list = (v: unknown) => (Array.isArray(v) ? v.join(', ') : typeof v 
 export const blurb = (g: Game, lang: Lang) => g.own?.summary?.[lang] || g.data.short?.[lang] || g.data.short?.en || g.data.description || null;
 
 // How every list shows a work: its page, its year, the store and what it was made with, and its AI label.
+// The name to show: your own, if you set one, or the store's title.
+export const gameTitle = (g: Game) => g.own?.name || g.data.title;
 export const gameHref = (g: Game, lang: Lang) => url(`/${lang}/games/${g.id}/`);
 export const gameYear = (g: Game) => (g.data.release_date ?? g.data.created)?.match(/\d{4}/)?.[0];
 // What a work was made with, as the store reports it: itch's "Made with" or the repo's language.

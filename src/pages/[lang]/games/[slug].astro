@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import AiTag from '../../../components/AiTag.astro';
 import { pages, hasWikis } from '../../../posts';
-import { games, list, storeName, isCard, repoOf, blurb, type Game } from '../../../games';
+import { games, list, storeName, isCard, repoOf, blurb, gameTitle, type Game } from '../../../games';
 import { t, url, langs, term, fmtDate, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
@@ -55,10 +55,10 @@ const repo = repoOf(game);
 const wiki = hasWikis && (await getCollection('wiki', (w) => w.data.wiki === game.id || w.data.repo.toLowerCase() === repo))[0]?.data.wiki;
 ---
 
-<Base lang={lang} title={d.title} description={short ?? undefined} image={d.local_images.cover ?? undefined} path={`games/${game.id}/`}>
+<Base lang={lang} title={gameTitle(game)} description={short ?? undefined} image={d.local_images.cover ?? undefined} path={`games/${game.id}/`}>
 	<section class="detail-hero">
 		<div class="intro-block">
-			<h1 class="lede-h1" data-rise>{d.title}</h1>
+			<h1 class="lede-h1" data-rise>{gameTitle(game)}</h1>
 			<div class="pills" data-rise>
 				<AiTag lang={lang} level={own?.ai} />
 				{role && <span class="small">{s.role}: {role}</span>}

@@ -1,7 +1,7 @@
 ---
 // The updates list: Bluesky posts, the latest release of each product and blog posts, newest first. Logic: src/updates.mjs.
 import Head from './Head.astro';
-import { games, gameHref } from '../games';
+import { games, gameHref, gameTitle } from '../games';
 import { posts, slugOf } from '../posts';
 import { t, url, fmtDate, type Lang } from '../i18n';
 import { updates } from '../updates.mjs';
@@ -16,7 +16,7 @@ const { all } = await games();
 const items = updates(
 	{
 		bluesky: bsky as any[],
-		releases: all.filter((g) => g.data.releases?.length).map((g) => ({ product: g.data.title, href: gameHref(g, lang), releases: g.data.releases })),
+		releases: all.filter((g) => g.data.releases?.length).map((g) => ({ product: gameTitle(g), href: gameHref(g, lang), releases: g.data.releases })),
 		blog: (await posts(lang)).map((p) => ({ title: p.data.title, description: p.data.description, date: p.data.date.toISOString(), href: url(`/${lang}/blog/${slugOf(p.id)}/`) }))
 	},
 	lang,

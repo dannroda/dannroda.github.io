@@ -165,7 +165,7 @@ export const games = {
 	load(sel) {
 		const g = st.S.games.find((x) => x.slug === sel);
 		if (!g) return null;
-		const own = { ai: '', show: 'listed', kind: 'game', paid: false, landing: '', role: { es: '', en: '' }, summary: { es: '', en: '' }, authorship: [], ...clone(g.own) };
+		const own = { ai: '', show: 'listed', kind: 'game', paid: false, landing: '', name: '', role: { es: '', en: '' }, summary: { es: '', en: '' }, authorship: [], ...clone(g.own) };
 		return { own, repo: sourceOf(g)?.entry?.repo ?? '' };
 	},
 	render() {
@@ -256,6 +256,7 @@ export const games = {
 				untranslated(o.summary) && missing(),
 				area(o, `summary.${lang}`, { rows: 4, 'aria-label': `Texto propio (${LANGS[lang]})`, placeholder: g.store.text?.[lang] || g.store.text?.en || '' })
 			),
+			field('Nombre visible', text(o, 'name', { placeholder: g.store.title }), 'Vacío: se usa el de la tienda (gris).'),
 			field(h('span', {}, 'Mi rol ', untranslated(o.role) && missing()), text(o, `role.${lang}`)),
 			h('fieldset', {}, h('legend', {}, 'Quién hizo qué'), authorship),
 			h(

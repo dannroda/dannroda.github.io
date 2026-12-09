@@ -1,6 +1,6 @@
 ---
 import AiTag from '../components/AiTag.astro';
-import { games, isCard, gameHref, gameSub, gameAi } from '../games';
+import { games, isCard, gameHref, gameSub, gameAi, gameTitle } from '../games';
 import { url, type Lang } from '../i18n';
 import { tx, type Item } from './util';
 
@@ -22,7 +22,7 @@ const { tools } = await games();
 				tools.map((g) => (
 					<a class="tool-item" href={gameHref(g, lang)} data-ai={gameAi(g)} data-rise>
 						{g.data.local_images.cover && <img class:list={{ gh: isCard(g) }} src={url(g.data.local_images.cover)} alt="" loading="lazy" width="640" height="480" />}
-						<span class="tool-title">{g.data.title}</span>
+						<span class="tool-title">{gameTitle(g)}</span>
 						<span class="meta"><span class="muted">{gameSub(g)}</span><AiTag lang={lang} level={g.own?.ai} /></span>
 					</a>
 				))

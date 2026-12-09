@@ -84,6 +84,8 @@ const games = defineCollection({
 		paid: z.boolean().default(false),
 		// its landing page: a page of this site without the language ("godot-agent") or a full https:// link
 		landing: z.string().trim().nullish(),
+		// the name the site shows instead of the store's title (a repo name, say); '' keeps the store's
+		name: z.string().trim().default(''),
 		role: text,
 		summary: text,
 		authorship: z

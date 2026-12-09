@@ -1,7 +1,7 @@
 ---
 import AiTag from '../components/AiTag.astro';
 import ButtonLink from './ButtonLink.astro';
-import { games, isCard, blurb, gameHref, gameYear } from '../games';
+import { games, isCard, blurb, gameHref, gameYear, gameTitle } from '../games';
 import { t, url, type Lang } from '../i18n';
 import { tx, link, size, type Item } from './util';
 
@@ -71,10 +71,10 @@ const id = `h-${b.id}`;
 						{featured.map((g) => (
 							<figure>
 								<a href={gameHref(g, lang)}>
-									{g.data.local_images.cover && <img class:list={{ gh: isCard(g), steam: g.data.source === 'steam' }} src={url(g.data.local_images.cover)} alt={g.data.title} width="1120" height="700" />}
+									{g.data.local_images.cover && <img class:list={{ gh: isCard(g), steam: g.data.source === 'steam' }} src={url(g.data.local_images.cover)} alt={gameTitle(g)} width="1120" height="700" />}
 								</a>
 								<figcaption>
-									<span><strong><a href={gameHref(g, lang)}>{g.data.title}</a>.</strong> {blurb(g, lang)}</span>
+									<span><strong><a href={gameHref(g, lang)}>{gameTitle(g)}</a>.</strong> {blurb(g, lang)}</span>
 									<span class="muted">{gameYear(g)}</span>
 								</figcaption>
 							</figure>
