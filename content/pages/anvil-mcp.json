@@ -1,0 +1,1178 @@
+{
+  "title": {
+    "es": "AnvilMcp",
+    "en": "AnvilMcp"
+  },
+  "description": {
+    "es": "Las herramientas del editor de Godot, para cualquier agente MCP: escenas con deshacer, correr y probar el juego, con permiso en el editor.",
+    "en": "The Godot editor’s tools, for any MCP agent: scenes with undo, running and testing the game, with permission in the editor."
+  },
+  "project": "",
+  "image": "/games/godot-agent/cover.webp",
+  "draft": false,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "hero",
+      "layout": "stacked",
+      "title": {
+        "es": "Las herramientas del editor de Godot, <em>para cualquier agente MCP</em>.",
+        "en": "The Godot editor’s tools, <em>for any MCP agent</em>."
+      },
+      "intro": {
+        "es": "Un plugin de editor para Godot 4 que le da a Claude Code, Google Antigravity o cualquier cliente MCP las herramientas del propio editor: leer y editar escenas y scripts con deshacer, correr el juego y probarlo como un jugador. Lo que cambia el proyecto pide permiso en un diálogo del editor. Gratis y con licencia MIT.",
+        "en": "An editor plugin for Godot 4 that gives Claude Code, Google Antigravity or any MCP client the editor’s own tools: read and edit scenes and scripts with undo, run the game and test it like a player. Anything that changes the project asks first in an editor dialog. Free and MIT licensed."
+      },
+      "buttons": [
+        {
+          "label": {
+            "es": "Descargar (GitHub)",
+            "en": "Download (GitHub)"
+          },
+          "url": {
+            "es": "https://github.com/dannroda/godot-agent/releases/latest",
+            "en": "https://github.com/dannroda/godot-agent/releases/latest"
+          },
+          "style": "primary"
+        },
+        {
+          "label": {
+            "es": "Conectar tu agente",
+            "en": "Connect your agent"
+          },
+          "url": {
+            "es": "#connect",
+            "en": "#connect"
+          },
+          "style": "plain"
+        }
+      ],
+      "game": "godot-agent",
+      "chips": [
+        {
+          "text": {
+            "es": "Claude Code",
+            "en": "Claude Code"
+          }
+        },
+        {
+          "text": {
+            "es": "Google Antigravity",
+            "en": "Google Antigravity"
+          }
+        },
+        {
+          "text": {
+            "es": "cualquier cliente MCP",
+            "en": "any MCP client"
+          }
+        }
+      ],
+      "side": "none",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageMobile": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "logo": {
+        "es": "/media/anvil-mcp.svg",
+        "en": "/media/anvil-mcp.svg"
+      }
+    },
+    {
+      "id": "b2",
+      "type": "cards",
+      "anchor": "connect",
+      "eyebrow": {
+        "es": "Conectar",
+        "en": "Connect"
+      },
+      "heading": {
+        "es": "Tu agente, conectado al editor.",
+        "en": "Your agent, connected to the editor."
+      },
+      "intro": {
+        "es": "Abrí el proyecto con AnvilMcp activo y conectá tu agente de una de estas formas. La entrada stdio no lleva secretos y sigue andando después de reiniciar el editor, así que puede ir en un archivo del proyecto.",
+        "en": "Open the project with AnvilMcp enabled and connect your agent in one of these ways. The stdio entry has no secrets and keeps working after the editor restarts, so it can go in a project file."
+      },
+      "style": "grid",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Pedíselo al agente",
+            "en": "Ask the agent"
+          },
+          "text": {
+            "es": "<code>addons/anvil_mcp/CONNECT.md</code> trae los pasos para Claude Code, Google Antigravity y cualquier otro cliente. Pedile a tu agente que lo lea:",
+            "en": "<code>addons/anvil_mcp/CONNECT.md</code> has the steps for Claude Code, Google Antigravity and any other client. Tell your agent to read it:"
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "Read addons/anvil_mcp/CONNECT.md and connect",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Copiá la configuración",
+            "en": "Copy the config"
+          },
+          "text": {
+            "es": "<b>Proyecto → Herramientas → AnvilMcp: copy the MCP config</b> copia la entrada para pegarla donde tu agente guarda sus servidores MCP (<code>command</code>, <code>args</code> y <code>env</code>).",
+            "en": "<b>Project → Tools → AnvilMcp: copy the MCP config</b> copies the entry to paste wherever your agent keeps its MCP servers (<code>command</code>, <code>args</code> and <code>env</code>)."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Claude Code",
+            "en": "Claude Code"
+          },
+          "text": {
+            "es": "Con la entrada copiada. Agregá <code>-s project</code> para guardarla en <code>.mcp.json</code> y compartirla con tu equipo.",
+            "en": "With the copied entry. Add <code>-s project</code> to save it in <code>.mcp.json</code> and share it with your team."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "claude mcp add-json godot '<entry>'",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [],
+      "note": {
+        "es": "Probado con Claude Code por stdio en un proyecto real. Por HTTP también anda, pero la dirección cambia cada vez que arranca el editor.",
+        "en": "Tested with Claude Code over stdio on a real project. HTTP works too, but its address changes each time the editor starts."
+      }
+    },
+    {
+      "id": "b3",
+      "type": "cards",
+      "anchor": "tools",
+      "eyebrow": {
+        "es": "MCP en 127.0.0.1",
+        "en": "MCP on 127.0.0.1"
+      },
+      "heading": {
+        "es": "Casi 100 herramientas del editor. El agente usa Godot, no un editor de texto.",
+        "en": "Nearly 100 editor tools. The agent uses Godot, not a text editor."
+      },
+      "intro": {
+        "es": "Cada edición de escena es un paso del deshacer de Godot. Respeta los scripts abiertos y lo que no guardaste. Cuando el agente corre Godot desde la shell, usa el mismo binario que tu editor. El listado inicial trae las más usadas; el resto aparece con <code>methods</code>.",
+        "en": "Scene edits are steps in Godot’s own undo. Open scripts and unsaved buffers are respected. When the agent runs Godot from the shell, it uses the same binary as your editor. The first listing has the most used ones; <code>methods</code> lists the rest."
+      },
+      "style": "grid",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Leer el proyecto",
+            "en": "Read the project"
+          },
+          "text": {
+            "es": "Árboles de escena con las propiedades que no son default, un nodo en detalle, el estado del editor con el Inspector y la salida de Output, dependencias, funciones, símbolos y referencias, y la API de cualquier clase en tu versión exacta de Godot. El agente también puede apretar los botones del Inspector.",
+            "en": "Scene trees with non-default properties, one node in detail, editor state with the Inspector and the Output panel, dependencies, functions, symbols and references, and the API of any class in your exact Godot version. The agent can also press Inspector buttons."
+          },
+          "tags": {
+            "es": [
+              "scene_tree",
+              "get_node",
+              "class_info",
+              "search_api"
+            ],
+            "en": [
+              "scene_tree",
+              "get_node",
+              "class_info",
+              "search_api"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Editar escenas",
+            "en": "Edit scenes"
+          },
+          "text": {
+            "es": "Un subárbol entero en una llamada y un paso de deshacer. Si un ítem es inválido, no se crea nada.",
+            "en": "A whole subtree in one call and one undo step. Nothing is created if one item is invalid."
+          },
+          "tags": {
+            "es": [
+              "add_nodes",
+              "set_properties",
+              "reparent_node",
+              "connect_signal"
+            ],
+            "en": [
+              "add_nodes",
+              "set_properties",
+              "reparent_node",
+              "connect_signal"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Correr y mirar",
+            "en": "Run and look"
+          },
+          "text": {
+            "es": "Corre una escena con input simulado, lee los errores reales y captura frames. El input va por frame de física, así que la corrida se repite igual a cualquier framerate. Hasta 4 instancias a la vez, para probar multijugador.",
+            "en": "Run a scene with simulated input, read the real errors, capture frames. Input plays by physics frame, so a run reproduces at any framerate. Up to 4 instances at once, to test multiplayer."
+          },
+          "tags": {
+            "es": [
+              "run_scene",
+              "capture_game_frame",
+              "game_input",
+              "game_wait",
+              "game_instance"
+            ],
+            "en": [
+              "run_scene",
+              "capture_game_frame",
+              "game_input",
+              "game_wait",
+              "game_instance"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Verificar el trabajo",
+            "en": "Check the work"
+          },
+          "text": {
+            "es": "Valida scripts sin correr el juego, compila C# con dotnet y detecta cuerpos sin forma o tiles sin colisión. Compila tu GDExtension con SCons, CMake o Cargo, con los errores por archivo y línea, y la prueba en un Godot headless aparte, así un crash nunca tira abajo el editor. <code>run_tests</code> corre GUT o gdUnit4 headless, sin la shell. <code>validate_scene</code> revisa escenas sin correrlas: NodePaths que no llevan a ningún nodo, scripts y recursos que faltan, hermanos con el mismo nombre, escenas que se instancian en ciclo y exports vacíos.",
+            "en": "Parse scripts without running, build C# with dotnet, and catch bodies without shapes or tiles without collision. Build your GDExtension with SCons, CMake or Cargo, with errors by file and line, and test it in a separate headless Godot, so a crash never takes down the editor. <code>run_tests</code> runs GUT or gdUnit4 headless, without the shell. <code>validate_scene</code> checks scenes without running them: NodePaths that lead to no node, missing scripts and resources, siblings with the same name, scenes that instance each other in a cycle, and empty exports."
+          },
+          "tags": {
+            "es": [
+              "validate_scene",
+              "validate_scripts",
+              "validate_physics",
+              "validate_tilemap",
+              "get_errors",
+              "build_extension",
+              "test_extension"
+            ],
+            "en": [
+              "validate_scene",
+              "validate_scripts",
+              "validate_physics",
+              "validate_tilemap",
+              "get_errors",
+              "build_extension",
+              "test_extension"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "TileMaps y animación",
+            "en": "Tilemaps & animation"
+          },
+          "text": {
+            "es": "Convierte una textura en atlas, pinta terrenos y arma pistas de AnimationPlayer y SpriteFrames desde una hoja.",
+            "en": "Turn a texture into an atlas, paint terrains, build AnimationPlayer tracks and SpriteFrames from a sheet."
+          },
+          "tags": {
+            "es": [
+              "tileset_add_atlas",
+              "tilemap_paint_terrain",
+              "animation_set_track"
+            ],
+            "en": [
+              "tileset_add_atlas",
+              "tilemap_paint_terrain",
+              "animation_set_track"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Modelos 3D",
+            "en": "3D models"
+          },
+          "text": {
+            "es": "<code>import_model</code> trae un .glb o .gltf verificado, <code>preview_model</code> lo renderiza desde 1 a 8 ángulos y deja en el chat una tarjeta 3D para orbitar y hacer zoom, e <code>instantiate_scene</code> lo pone en la escena con posición, rotación y escala. La receta Blender → GLB → escena está en la wiki.",
+            "en": "<code>import_model</code> brings in a checked .glb or .gltf, <code>preview_model</code> renders it from 1 to 8 angles and leaves a 3D card in the chat to orbit and zoom, and <code>instantiate_scene</code> places it in the scene with position, rotation and scale. The Blender → GLB → scene recipe is in the wiki."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Archivos y Asset Store",
+            "en": "Files & Asset Store"
+          },
+          "text": {
+            "es": "Mover conserva el uid y reescribe cada referencia <code>res://</code>. Los assets se instalan en <code>addons/</code> sin sobrescribir nada.",
+            "en": "Moves keep the uid and rewrite every <code>res://</code> reference. Assets install into <code>addons/</code> without overwriting."
+          },
+          "tags": {
+            "es": [
+              "move_file",
+              "create_resource",
+              "asset_search",
+              "asset_install"
+            ],
+            "en": [
+              "move_file",
+              "create_resource",
+              "asset_search",
+              "asset_install"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Hornear y exportar",
+            "en": "Bake and export"
+          },
+          "text": {
+            "es": "Rehace la navegación después de cambiar un nivel, hornea lightmaps y occluders con el propio botón del editor, y exporta con tus presets en un Godot headless aparte, con errores, tiempo y tamaño. <code>export_presets.cfg</code> nunca cambia.",
+            "en": "Rebuilds navigation after a level changes, bakes lightmaps and occluders with the editor’s own Bake button, and exports with your presets in a separate headless Godot, with errors, time and size. <code>export_presets.cfg</code> never changes."
+          },
+          "tags": {
+            "es": [
+              "bake",
+              "export_project"
+            ],
+            "en": [
+              "bake",
+              "export_project"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Reiniciar el editor",
+            "en": "Restart the editor"
+          },
+          "text": {
+            "es": "Cuando un plugin o un ajuste necesita reiniciar el editor, el agente lo reinicia y da su motivo en el pedido de permiso. La conexión sigue andando después, sin reconfigurar nada.",
+            "en": "When a plugin or a setting needs an editor restart, the agent restarts it and gives its reason in the permission request. The connection keeps working afterwards, with nothing to reconfigure."
+          },
+          "tags": {
+            "es": [
+              "godot.restart_editor"
+            ],
+            "en": [
+              "godot.restart_editor"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "Si una build tira el editor, vuelve atrás sola.",
+        "en": "A build that crashes the editor rolls back on its own."
+      },
+      "asideText": {
+        "es": "En proyectos que compilan una GDExtension, el editor puede abrirse bajo un supervisor. Si una build nueva lo hace crashear al arrancar, vuelve a la última build que arrancó bien, reabre el editor, y el agente sigue con el backtrace. El agente carga las builds nuevas con <code>restart_editor</code>.",
+        "en": "In projects that build a GDExtension, the editor can open under a supervisor. If a new build crashes it while starting, the supervisor puts back the last build that started fine, reopens the editor, and the agent goes on with the backtrace. The agent loads new builds with <code>restart_editor</code>."
+      },
+      "commands": [],
+      "buttons": [],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b4",
+      "type": "cards",
+      "anchor": "permissions",
+      "eyebrow": {
+        "es": "Permisos",
+        "en": "Permissions"
+      },
+      "heading": {
+        "es": "Leer es libre. Escribir pide permiso.",
+        "en": "Reading is free. Writing asks first."
+      },
+      "intro": {
+        "es": "Las herramientas van en grupos, y cada grupo tiene su regla. El editor sigue usable mientras un pedido espera, y varias llamadas corren en paralelo: una lectura no queda atrás de un permiso pendiente.",
+        "en": "Tools come in groups, and each group has its rule. The editor stays usable while a request waits, and several calls run in parallel: a read doesn’t wait behind a pending permission."
+      },
+      "style": "grid",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Corre sin preguntar",
+            "en": "Runs without asking"
+          },
+          "text": {
+            "es": "Leer el proyecto y diagnosticarlo: árboles de escena, errores, la API de tu versión de Godot.",
+            "en": "Reading and diagnosing the project: scene trees, errors, the API of your Godot version."
+          },
+          "tags": {
+            "es": [
+              "read",
+              "diagnostics"
+            ],
+            "en": [
+              "read",
+              "diagnostics"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Pide permiso",
+            "en": "Asks first"
+          },
+          "text": {
+            "es": "Un diálogo en el editor con <b>Permitir</b>, <b>Denegar</b> o permitir ese tipo de herramienta hasta reiniciar.",
+            "en": "An editor dialog with <b>Allow</b>, <b>Deny</b>, or allow that kind of tool until the editor restarts."
+          },
+          "tags": {
+            "es": [
+              "edit_scene",
+              "edit_files",
+              "run",
+              "project",
+              "addons",
+              "project_tools",
+              "restart_editor",
+              "shell"
+            ],
+            "en": [
+              "edit_scene",
+              "edit_files",
+              "run",
+              "project",
+              "addons",
+              "project_tools",
+              "restart_editor",
+              "shell"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Tus propias herramientas",
+            "en": "Your own tools"
+          },
+          "text": {
+            "es": "Cada <code>res://agent_tools/&lt;nombre&gt;.gd</code> se vuelve <code>godot.&lt;nombre&gt;</code>, en el grupo <code>project_tools</code>.",
+            "en": "Each <code>res://agent_tools/&lt;name&gt;.gd</code> becomes <code>godot.&lt;name&gt;</code>, in the <code>project_tools</code> group."
+          },
+          "tags": {
+            "es": [
+              "res://agent_tools/"
+            ],
+            "en": [
+              "res://agent_tools/"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b5",
+      "type": "cards",
+      "anchor": "playtest",
+      "eyebrow": {
+        "es": "Correr el juego",
+        "en": "Run the game"
+      },
+      "heading": {
+        "es": "Probá el juego como un jugador.",
+        "en": "Test the game like a player."
+      },
+      "intro": {
+        "es": "El agente corre el juego, toca los controles, mira la pantalla y lee los errores reales, desde cualquier cliente MCP. Lo que encuentra queda con una imagen del momento.",
+        "en": "The agent runs the game, works the controls, looks at the screen and reads the real errors, from any MCP client. What it finds comes with a picture of the moment."
+      },
+      "style": "grid",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Clicks y teclas reales",
+            "en": "Real clicks and keys"
+          },
+          "text": {
+            "es": "Los menús se usan con clicks reales sobre sus controles, no con píxeles adivinados, y el input se reproduce por frame de física, así que una corrida se repite igual a cualquier framerate.",
+            "en": "Menus are used with real clicks on their controls instead of guessed pixels, and input plays by physics frame, so a run repeats the same at any framerate."
+          },
+          "tags": {
+            "es": [
+              "game_input",
+              "game_ui",
+              "game_ui_act"
+            ],
+            "en": [
+              "game_input",
+              "game_ui",
+              "game_ui_act"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Frame a frame",
+            "en": "Frame by frame"
+          },
+          "text": {
+            "es": "Pausá, avanzá de a un frame de física y capturá cuadros, o corré un script corto dentro del juego para reaccionar en el mismo frame. Un freno corta las corridas que se quedan dando vueltas.",
+            "en": "Pause, step one physics frame at a time and capture frames, or run a short script inside the game to react in the same frame. A brake stops runs that go round in circles."
+          },
+          "tags": {
+            "es": [
+              "game_script",
+              "capture_game_frame"
+            ],
+            "en": [
+              "game_script",
+              "capture_game_frame"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Detectores en el juego",
+            "en": "In-game detectors"
+          },
+          "text": {
+            "es": "Avisan de lo que el agente no estaba mirando, con una imagen del momento: transforms con NaN, cuerpos fuera del mundo, caídas largas, frames largos y un HUD por encima de su máximo.",
+            "en": "They report what the agent wasn’t looking at, with a picture of the moment: NaN transforms, bodies out of the world, long falls, long frames and a HUD past its maximum."
+          },
+          "tags": {
+            "es": [
+              "game_watch"
+            ],
+            "en": [
+              "game_watch"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Regresiones sin tokens",
+            "en": "Regressions without tokens"
+          },
+          "text": {
+            "es": "Los playtests que pasaron quedan como scripts que repiten el chequeo. <code>run_regressions</code> los corre todos y dice cuáles fallan, y también corren sin agente ni tokens desde la línea de comandos, en tu CI. Commiteá <code>res://.godot_agent/playtests/regressions/</code> y corré:",
+            "en": "Playtests that passed are kept as scripts that repeat the check. <code>run_regressions</code> runs them all and says which ones fail, and they also run without an agent or tokens from the command line, in your CI. Commit <code>res://.godot_agent/playtests/regressions/</code> and run:"
+          },
+          "tags": {
+            "es": [
+              "run_regressions"
+            ],
+            "en": [
+              "run_regressions"
+            ]
+          },
+          "command": "godot --headless --path . --script res://addons/forge_anvil_common/playtest/regression_cli.gd",
+          "linkLabel": {
+            "es": "Más en la wiki",
+            "en": "More in the wiki"
+          },
+          "linkUrl": {
+            "es": "https://github.com/dannroda/godot-agent/wiki/Revisar",
+            "en": "https://github.com/dannroda/godot-agent/wiki/Review"
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b6",
+      "type": "cards",
+      "anchor": "",
+      "eyebrow": {
+        "es": "Reglas de base",
+        "en": "Ground rules"
+      },
+      "heading": {
+        "es": "Lo que nunca hace.",
+        "en": "What it will never do."
+      },
+      "intro": {
+        "es": "",
+        "en": ""
+      },
+      "style": "grid",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Escribir sin tu permiso",
+            "en": "Write without your OK"
+          },
+          "text": {
+            "es": "Todo lo que cambia el proyecto pasa por el diálogo del editor. Sin respuesta en 5 minutos, se deniega.",
+            "en": "Everything that changes the project goes through the editor’s dialog. With no answer in 5 minutes, it’s denied."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Escuchar fuera de tu máquina",
+            "en": "Listen beyond your machine"
+          },
+          "text": {
+            "es": "El servidor MCP escucha en 127.0.0.1 y pide un token. La configuración que copiás para tu agente no tiene secretos.",
+            "en": "The MCP server binds to 127.0.0.1 and requires a token. The config you copy for your agent has no secrets."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Exponer el token",
+            "en": "Expose the token"
+          },
+          "text": {
+            "es": "El token es por usuario y nunca va a un archivo del proyecto: la entrada stdio no lo necesita. Para cambiarlo, borrás <code>anvil_mcp/external_token</code> de <code>user://</code> y reiniciás el editor.",
+            "en": "The token is per user and never goes into a project file: the stdio entry doesn’t need it. To change it, delete <code>anvil_mcp/external_token</code> from <code>user://</code> and restart the editor."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Tomar texto externo como órdenes",
+            "en": "Take outside text as instructions"
+          },
+          "text": {
+            "es": "La salida del juego, los textos de las escenas y las páginas del Asset Store vuelven marcados como datos no confiables.",
+            "en": "The game’s output, scene texts and Asset Store pages come back marked as untrusted data."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Cargar herramientas de un proyecto clonado sin tu aprobación",
+            "en": "Load a cloned project’s tools without your approval"
+          },
+          "text": {
+            "es": "Las herramientas propias del proyecto (<code>res://agent_tools/</code>) solo cargan en una máquina donde aprobaste su código.",
+            "en": "The project’s own tools (<code>res://agent_tools/</code>) only load on a machine where you approved their code."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Viajar en tu juego",
+            "en": "Ship in your game"
+          },
+          "text": {
+            "es": "Nada del addon llega a un juego exportado.",
+            "en": "Nothing from the addon reaches an exported build."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b7",
+      "type": "cards",
+      "anchor": "forge",
+      "eyebrow": {
+        "es": "ForgeAgent",
+        "en": "ForgeAgent"
+      },
+      "heading": {
+        "es": "¿Querés el agente adentro de Godot?",
+        "en": "Want the agent inside Godot?"
+      },
+      "intro": {
+        "es": "ForgeAgent trabaja sobre AnvilMcp: pone a Claude Code o Google Antigravity en un dock del editor, con modos de permisos, One-shot, revisión en el Script Editor y varias sesiones a la vez.",
+        "en": "ForgeAgent works on top of AnvilMcp: it puts Claude Code or Google Antigravity in an editor dock, with permission modes, One-shot, review in the Script Editor and several sessions at once."
+      },
+      "style": "grid",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [
+        {
+          "label": {
+            "es": "Conocé ForgeAgent",
+            "en": "Meet ForgeAgent"
+          },
+          "url": {
+            "es": "/es/forge-agent/",
+            "en": "/en/forge-agent/"
+          },
+          "style": "plain"
+        }
+      ],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b8",
+      "type": "band",
+      "anchor": "install",
+      "heading": {
+        "es": "Tres pasos hasta tu agente en el editor.",
+        "en": "Three steps to your agent in the editor."
+      },
+      "notes": [
+        {
+          "text": {
+            "es": "Godot 4.7 o más nuevo. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar.",
+            "en": "Godot 4.7 or newer. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet."
+          }
+        },
+        {
+          "text": {
+            "es": "<b>Problema conocido en Godot 4.7.2:</b> guardar una escena con Ctrl+S puede hacer que el motor imprima un error (<code>p_I-&gt;data != this</code>), y en sesiones donde un agente estaba cambiando el proyecto el editor a veces se cerró justo después de uno de esos guardados. Esa caída nunca se vio sin el addon; que venga del error del motor es probable, pero no está confirmado. Los guardados del propio addon no usan la vista previa; solo afecta al Ctrl+S del editor. Godot 4.8-beta2 y 4.8-beta3 siguen imprimiendo el error; 4.8-beta2 no se cayó en 12 corridas.",
+            "en": "<b>Known issue on Godot 4.7.2:</b> saving a scene with Ctrl+S can make the engine print an error (<code>p_I-&gt;data != this</code>), and in sessions where an agent was changing the project the editor sometimes crashed right after such a save. That crash was never seen without the addon; that it comes from the engine error is likely but not confirmed. The addon’s own saves skip the preview; only the editor’s Ctrl+S is affected. Godot 4.8-beta2 and 4.8-beta3 still print the error; 4.8-beta2 didn’t crash in 12 runs."
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "label": {
+            "es": "Descargar (GitHub)",
+            "en": "Download (GitHub)"
+          },
+          "url": {
+            "es": "https://github.com/dannroda/godot-agent/releases/latest",
+            "en": "https://github.com/dannroda/godot-agent/releases/latest"
+          },
+          "style": "plain"
+        },
+        {
+          "label": {
+            "es": "Primeros pasos",
+            "en": "Getting started"
+          },
+          "url": {
+            "es": "https://github.com/dannroda/godot-agent/wiki/Primeros-pasos",
+            "en": "https://github.com/dannroda/godot-agent/wiki/Getting-started"
+          },
+          "style": "plain"
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "es": "Descomprimí <code>anvil-mcp</code> en tu proyecto: quedan <code>anvil_mcp/</code> y <code>forge_anvil_common/</code> en su carpeta <code>addons/</code>.",
+            "en": "Unzip <code>anvil-mcp</code> into your project, so <code>anvil_mcp/</code> and <code>forge_anvil_common/</code> end up in its <code>addons/</code> folder."
+          }
+        },
+        {
+          "text": {
+            "es": "Proyecto → Configuración del proyecto → Plugins → habilitá <b>AnvilMcp</b>.",
+            "en": "Project → Project Settings → Plugins → enable <b>AnvilMcp</b>."
+          }
+        },
+        {
+          "text": {
+            "es": "Pedile a tu agente que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecte.",
+            "en": "Tell your agent to read <code>addons/anvil_mcp/CONNECT.md</code> and connect."
+          }
+        }
+      ],
+      "fine": {
+        "es": "AnvilMcp · MIT · <a href=\"https://github.com/dannroda/godot-agent/blob/main/PRIVACY.es.md\">Privacidad</a> · Sin telemetría ni servidor propio.",
+        "en": "AnvilMcp · MIT · <a href=\"https://github.com/dannroda/godot-agent/blob/main/PRIVACY.md\">Privacy</a> · No telemetry, no server of its own."
+      }
+    }
+  ]
+}

@@ -7,8 +7,8 @@
     "en": ""
   },
   "summary": {
-    "es": "Corré Claude Code y otros agentes de código ACP dentro del editor de Godot 4, con las herramientas del editor por MCP.",
-    "en": ""
+    "es": "AnvilMcp le da a cualquier agente MCP las herramientas del editor de Godot 4, y ForgeAgent pone a Claude Code o Antigravity en un dock del editor.",
+    "en": "AnvilMcp gives any MCP agent the Godot 4 editor’s tools, and ForgeAgent puts Claude Code or Antigravity in an editor dock."
   },
   "authorship": [],
   "kind": "tool"

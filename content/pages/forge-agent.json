@@ -1,0 +1,1366 @@
+{
+  "title": {
+    "es": "ForgeAgent",
+    "en": "ForgeAgent"
+  },
+  "description": {
+    "es": "Claude Code y Antigravity, en un dock del editor de Godot, sobre las herramientas de AnvilMcp.",
+    "en": "Claude Code and Antigravity, docked in the Godot editor, on top of AnvilMcp’s tools."
+  },
+  "project": "",
+  "image": "/games/godot-agent/cover.webp",
+  "draft": false,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "hero",
+      "layout": "stacked",
+      "title": {
+        "es": "Claude Code y Antigravity, <em>en un dock</em> del editor de Godot.",
+        "en": "Claude Code and Antigravity, <em>docked</em> in the Godot editor."
+      },
+      "intro": {
+        "es": "Un plugin de editor para Godot 4 que trabaja sobre AnvilMcp: todo lo que hace en el editor pasa por sus herramientas. Suma el chat en un dock, modos de permisos, One-shot, revisión en el Script Editor y varias sesiones a la vez, una por pestaña, cada una con su agente y su cuenta. Gratis y con licencia MIT.",
+        "en": "An editor plugin for Godot 4 that works on top of AnvilMcp: everything it does in the editor goes through AnvilMcp’s tools. It adds the chat in a dock, permission modes, One-shot, review in the Script Editor and several sessions at once, one per tab, each with its own agent and account. Free and MIT licensed."
+      },
+      "buttons": [
+        {
+          "label": {
+            "es": "Descargar (GitHub)",
+            "en": "Download (GitHub)"
+          },
+          "url": {
+            "es": "https://github.com/dannroda/godot-agent/releases/latest",
+            "en": "https://github.com/dannroda/godot-agent/releases/latest"
+          },
+          "style": "primary"
+        },
+        {
+          "label": {
+            "es": "Leer la wiki",
+            "en": "Read the wiki"
+          },
+          "url": {
+            "es": "https://github.com/dannroda/godot-agent/wiki/Inicio",
+            "en": "https://github.com/dannroda/godot-agent/wiki"
+          },
+          "style": "plain"
+        }
+      ],
+      "game": "godot-agent",
+      "chips": [
+        {
+          "text": {
+            "es": "Claude Code",
+            "en": "Claude Code"
+          }
+        },
+        {
+          "text": {
+            "es": "Google Antigravity",
+            "en": "Google Antigravity"
+          }
+        },
+        {
+          "text": {
+            "es": "GDScript y C#",
+            "en": "GDScript & C#"
+          }
+        }
+      ],
+      "side": "image",
+      "image": {
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/overview.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/overview.png"
+      },
+      "imageMobile": {
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/chat.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/chat.png"
+      },
+      "imageAlt": {
+        "es": "El editor de Godot con una escena 2D de asteroides y el dock Agent a la derecha, después de un turno en el que el agente leyó la escena, editó un script y conectó una señal.",
+        "en": "The Godot editor with a 2D asteroids scene and the Agent dock on the right, after a turn where the agent read the scene, edited a script and connected a signal."
+      },
+      "caption": {
+        "es": "Modo Construir en Godot 4.7.2: el plan, cada herramienta, el diff y la respuesta quedan en el dock, al lado de la escena que cambiaron.",
+        "en": "Build mode in Godot 4.7.2: the plan, each tool call, the diff and the answer stay in the dock, next to the scene they changed."
+      },
+      "imageSize": {
+        "es": [
+          1920,
+          1200
+        ],
+        "en": [
+          1920,
+          1200
+        ]
+      },
+      "imageMobileSize": {
+        "es": [
+          480,
+          1108
+        ],
+        "en": [
+          480,
+          1108
+        ]
+      },
+      "logo": {
+        "es": "/media/forge-agent.svg",
+        "en": "/media/forge-agent.svg"
+      }
+    },
+    {
+      "id": "b2",
+      "type": "cards",
+      "anchor": "anvil",
+      "eyebrow": {
+        "es": "AnvilMcp",
+        "en": "AnvilMcp"
+      },
+      "heading": {
+        "es": "Las herramientas vienen de AnvilMcp.",
+        "en": "The tools come from AnvilMcp."
+      },
+      "intro": {
+        "es": "Casi 100 herramientas del editor (escenas con deshacer, correr y probar el juego, build y export) que ForgeAgent usa, y que también sirven a cualquier otro agente MCP.",
+        "en": "Nearly 100 editor tools (scenes with undo, running and testing the game, builds and exports) that ForgeAgent uses, and that any other MCP agent can use too."
+      },
+      "style": "grid",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [
+        {
+          "label": {
+            "es": "Conocé AnvilMcp",
+            "en": "Meet AnvilMcp"
+          },
+          "url": {
+            "es": "/es/anvil-mcp/",
+            "en": "/en/anvil-mcp/"
+          },
+          "style": "plain"
+        }
+      ],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b3",
+      "type": "table",
+      "anchor": "modes",
+      "eyebrow": {
+        "es": "Política de permisos",
+        "en": "Permission policy"
+      },
+      "heading": {
+        "es": "Seis modos. Vos decidís qué puede tocar cada uno.",
+        "en": "Six modes. You decide what each one may touch."
+      },
+      "intro": {
+        "es": "<b>Plan</b>, <b>Construir</b> y <b>Auto</b> son botones a la izquierda del composer; los demás, en <b>Más ▾</b>. Cada acción pertenece a un grupo, y cada grupo tiene una decisión por modo. Preguntar muestra una tarjeta con el diff; Denegar le explica al agente por qué. La matriz vive en <code>project_config.tres</code>, así que tu equipo la comparte. Sobre cualquiera de ellos, un <b>modo del proyecto</b> (<code>res://agent_modes/*.json</code>) con su nombre, sus instrucciones y su modelo limita qué archivos puede escribir el agente, también en One-shot, y nunca permite más que su modo base. Si la tarea pide otro modo, el agente lo propone en una tarjeta con el motivo y vos decidís.",
+        "en": "<b>Plan</b>, <b>Build</b> and <b>Auto</b> are buttons at the left of the composer; the rest are under <b>More ▾</b>. Every action belongs to a group, and each group has a decision per mode. Ask shows a card with the diff; Deny tells the agent why. The matrix lives in <code>project_config.tres</code>, so your team shares it. On top of any of them, a <b>project mode</b> (<code>res://agent_modes/*.json</code>) with its own name, instructions and model limits which files the agent may write, in One-shot too, and never allows more than its base mode. When the task calls for another mode, the agent proposes it on a card with its reason, and you decide."
+      },
+      "image": {
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/modes.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/modes.png"
+      },
+      "imageAlt": {
+        "es": "Los botones de modo del composer, Plan, Construir y Auto, con «Más ▾» abierto: Preguntar, Revisar y One-shot, y bajo Modos del proyecto Diseño de niveles (Construir), Shaders (Construir) y Solo tests (Auto), con Diseño de niveles elegido.",
+        "en": "The composer’s mode buttons Plan, Build and Auto, with “More ▾” open: Ask, Review and One-shot, then under Project modes Level design (Build), Shaders (Build) and Tests only (Auto), with Level design picked."
+      },
+      "caption": {
+        "es": "Los modos del proyecto aparecen en «Más ▾» debajo de los fijos, con su modo base entre paréntesis.",
+        "en": "Project modes show under “More ▾” below the fixed ones, with their base mode in parentheses."
+      },
+      "groupLabel": {
+        "es": "Grupo",
+        "en": "Group"
+      },
+      "columns": [
+        {
+          "name": {
+            "es": "Preguntar",
+            "en": "Ask"
+          },
+          "what": {
+            "es": "Responde sobre el proyecto. Solo lee.",
+            "en": "Answers about the project. Reads only."
+          }
+        },
+        {
+          "name": {
+            "es": "Plan",
+            "en": "Plan"
+          },
+          "what": {
+            "es": "Cada mensaje pide un plan. Solo lee.",
+            "en": "Every message asks for a plan. Reads only."
+          }
+        },
+        {
+          "name": {
+            "es": "Revisar",
+            "en": "Review"
+          },
+          "what": {
+            "es": "Hallazgos como marcas en el Script Editor.",
+            "en": "Findings as marks in the Script Editor."
+          }
+        },
+        {
+          "name": {
+            "es": "Construir",
+            "en": "Build"
+          },
+          "what": {
+            "es": "Edita y corre; pregunta por la shell y el Asset Store.",
+            "en": "Edits and runs; asks for the shell and the Asset Store."
+          }
+        },
+        {
+          "name": {
+            "es": "Auto",
+            "en": "Auto"
+          },
+          "what": {
+            "es": "Sin tarjetas para lo que se puede deshacer.",
+            "en": "No cards for what can be undone."
+          }
+        },
+        {
+          "name": {
+            "es": "One-shot",
+            "en": "One-shot"
+          },
+          "what": {
+            "es": "Un objetivo entero, con presupuestos.",
+            "en": "A whole goal, with budgets."
+          }
+        }
+      ],
+      "rows": [
+        {
+          "label": {
+            "es": "Leer y diagnósticos",
+            "en": "Read & diagnostics"
+          },
+          "cells": "allow, allow, allow, allow, allow, allow"
+        },
+        {
+          "label": {
+            "es": "Editar escenas y archivos",
+            "en": "Edit scenes & files"
+          },
+          "cells": "deny, deny, deny, allow, allow, allow"
+        },
+        {
+          "label": {
+            "es": "Correr el juego",
+            "en": "Run the game"
+          },
+          "cells": "deny, deny, ask, allow, allow, allow"
+        },
+        {
+          "label": {
+            "es": "Comandos de shell",
+            "en": "Shell commands"
+          },
+          "cells": "deny, deny, deny, ask, ask*, ask"
+        },
+        {
+          "label": {
+            "es": "Ajustes del proyecto y exportación",
+            "en": "Project settings & export"
+          },
+          "cells": "deny, deny, deny, allow, allow, allow"
+        },
+        {
+          "label": {
+            "es": "Instalar desde el Asset Store",
+            "en": "Install from the Asset Store"
+          },
+          "cells": "deny, deny, deny, ask, ask, ask"
+        }
+      ],
+      "allow": {
+        "es": "Permitir",
+        "en": "Allow"
+      },
+      "ask": {
+        "es": "Preguntar",
+        "en": "Ask"
+      },
+      "deny": {
+        "es": "Denegar",
+        "en": "Deny"
+      },
+      "note": {
+        "es": "* En Auto, los comandos de lectura y compilación de la lista permitida corren solos; <code>rm</code>, <code>git push</code>, <code>curl</code> y los instaladores siempre preguntan. En cualquier modo, escribir un <code>.tscn</code> a mano o un archivo del proyecto desde la shell se rechaza: las escenas solo cambian a través del editor. Los comandos de solo lectura (<code>cat</code>, <code>grep</code>, <code>ls</code>…) se rechazan sin tarjeta: el agente usa las herramientas del editor.",
+        "en": "* In Auto, read-only and build commands on the allowlist run on their own; <code>rm</code>, <code>git push</code>, <code>curl</code> and installers always ask. In any mode, writing a <code>.tscn</code> by hand or a project file from the shell is rejected: scenes change only through the editor. Read-only commands (<code>cat</code>, <code>grep</code>, <code>ls</code>…) are refused without a card: the agent uses the editor’s tools."
+      },
+      "imageSize": {
+        "es": [
+          780,
+          1108
+        ],
+        "en": [
+          780,
+          1108
+        ]
+      }
+    },
+    {
+      "id": "b4",
+      "type": "cards",
+      "anchor": "playtest",
+      "eyebrow": {
+        "es": "Modo Revisar · Playtest",
+        "en": "Review mode · Playtest"
+      },
+      "heading": {
+        "es": "Un veredicto solo cuenta si el agente jugó.",
+        "en": "A verdict only counts if the agent played."
+      },
+      "intro": {
+        "es": "Pedí qué revisar jugando. El agente juega con las herramientas de AnvilMcp y contesta pasó, falló o no se pudo probar. No cambia el proyecto.",
+        "en": "Say what to check by playing. The agent plays with AnvilMcp’s tools and answers passed, failed or could not test. It doesn’t change the project."
+      },
+      "style": "grid",
+      "image": {
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/playtest.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/playtest.png"
+      },
+      "imageAlt": {
+        "es": "Una tarjeta de playtest que falló («Los asteroides dejan de acelerar después de la oleada 3») con la evidencia y la grabación, debajo del panel de Revisar con el hallazgo.",
+        "en": "A failed playtest card (“Asteroids stop getting faster after wave 3”) with the evidence and the recording, under the Review panel with the finding."
+      },
+      "caption": {
+        "es": "Un veredicto que falló en el dock: la evidencia, lo que pudo cambiar sin jugar, lo que vieron los detectores y cómo reproducirlo.",
+        "en": "A failed verdict in the dock: the evidence, what may have changed without playing, what the detectors saw and how to reproduce it."
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Veredicto contrastado",
+            "en": "Checked verdict"
+          },
+          "text": {
+            "es": "Si no jugó, o si el veredicto depende de cómo se ve algo y no capturó ningún frame, cuenta como no se pudo probar. También lista lo que puede haber cambiado en el juego sin jugar.",
+            "en": "Without playing the game, or without a captured frame when the verdict depends on how something looks, it counts as could not test. It also lists what may have changed in the running game without playing."
+          },
+          "tags": {
+            "es": [
+              "game_set",
+              "game_call",
+              "game_script"
+            ],
+            "en": [
+              "game_set",
+              "game_call",
+              "game_script"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Verificar, lograr, explorar",
+            "en": "Check, reach, explore"
+          },
+          "text": {
+            "es": "Verificá algo, pedile un objetivo o que recorra un nivel y diga qué se ve mal. Un error de script no termina la corrida: el juego sigue y el error queda en la lista.",
+            "en": "Verify something, reach a goal or go through a level and say what looks wrong. A script error doesn’t end the run: the game goes on and the error is listed."
+          },
+          "tags": {
+            "es": [
+              "pasó",
+              "falló",
+              "no se pudo probar",
+              "explorado"
+            ],
+            "en": [
+              "passed",
+              "failed",
+              "could not test",
+              "explored"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Hallazgos para actuar",
+            "en": "Findings to act on"
+          },
+          "text": {
+            "es": "Van al panel de hallazgos, y uno marcado como que no es un bug no vuelve. Repetí el último playtest tal cual, o reproducí la grabación en el editor.",
+            "en": "Findings go to the panel, and one marked as not a bug doesn’t come back. Run the last playtest again as it was, or play the recording in the editor."
+          },
+          "tags": {
+            "es": [
+              "Mostrar en la escena",
+              "Verificar un arreglo",
+              "No es un bug"
+            ],
+            "en": [
+              "Show in the scene",
+              "Verify a fix",
+              "Not a bug"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Memoria entre corridas",
+            "en": "Memory between runs"
+          },
+          "text": {
+            "es": "Los playtests guardan lo que verificaron de tu juego y qué archivos cambiaron desde entonces, para que el siguiente vuelva a comprobar lo que puede haber quedado viejo.",
+            "en": "Playtests keep what they verified about your game and which files changed since, so the next one rechecks what may be out of date."
+          },
+          "tags": {
+            "es": [
+              "res://.godot_agent/playtests/"
+            ],
+            "en": [
+              "res://.godot_agent/playtests/"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Regresiones desde el panel",
+            "en": "Regressions from the panel"
+          },
+          "text": {
+            "es": "Guardá un playtest que pasó como regresión. <b>Correr regresiones</b> las corre todas sin el agente y sin gastar tokens, <b>Medir regresiones</b> planta bugs chicos en una copia en memoria del juego y te dice cuáles atrapan, y <b>Workflow de CI…</b> escribe el de GitHub Actions.",
+            "en": "Save a playtest that passed as a regression. <b>Run regressions</b> runs them all without the agent and without using tokens, <b>Measure regressions</b> plants small bugs in an in-memory copy of the game and tells you which ones they catch, and <b>CI workflow…</b> writes the GitHub Actions one."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "Más en la wiki",
+            "en": "More in the wiki"
+          },
+          "linkUrl": {
+            "es": "https://github.com/dannroda/godot-agent/wiki/Revisar",
+            "en": "https://github.com/dannroda/godot-agent/wiki/Review"
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [],
+      "note": {
+        "es": "",
+        "en": ""
+      },
+      "imageSize": {
+        "es": [
+          480,
+          1108
+        ],
+        "en": [
+          480,
+          1108
+        ]
+      }
+    },
+    {
+      "id": "b5",
+      "type": "steps",
+      "anchor": "oneshot",
+      "eyebrow": {
+        "es": "Pantalla One-shot · al lado de 2D / 3D / Script",
+        "en": "One-shot screen · next to 2D / 3D / Script"
+      },
+      "heading": {
+        "es": "Pedile un juego entero. Recibí una rama.",
+        "en": "Give it a whole game. Get a branch back."
+      },
+      "intro": {
+        "es": "«Un Pong de 2 jugadores con puntaje.» El agente escribe una spec, planifica, construye, prueba y reporta. Un evaluador aparte juega el resultado antes de darlo por terminado. Cada corrida se abre en su propia pestaña del dock. Nunca hace merge.",
+        "en": "“A 2-player Pong with score.” The agent writes a spec, plans, builds, playtests and reports. A separate evaluator plays the result before anything counts as done. Each run opens in its own dock tab. It never merges."
+      },
+      "steps": [
+        {
+          "title": {
+            "es": "Spec",
+            "en": "Spec"
+          },
+          "text": {
+            "es": "<code>spec.md</code>: mecánicas, ciclo de juego, dirección visual y qué significa «terminado». Sumá archivos de referencia (un GDD, arte conceptual, un boceto de nivel) y el agente los lee primero. Podés revisar la spec antes de que empiece.",
+            "en": "<code>spec.md</code>: mechanics, game loop, visual direction, what “done” means. Add reference files (a GDD, concept art, a level sketch) and the agent reads them first. You can review the spec before the build starts."
+          }
+        },
+        {
+          "title": {
+            "es": "Plan",
+            "en": "Plan"
+          },
+          "text": {
+            "es": "Tareas con su duración en vivo. Editá el plan mientras corre; el agente lo relee después de cada turno.",
+            "en": "Tasks with live durations. Edit the plan while it runs; the agent rereads it after each turn."
+          }
+        },
+        {
+          "title": {
+            "es": "Construir y verificar",
+            "en": "Build and verify"
+          },
+          "text": {
+            "es": "Edita, <code>run_scene</code>, mira capturas, lee errores y reporta checks como pass, fail o pending.",
+            "en": "Edit, <code>run_scene</code>, look at frames, read errors, report checks as pass, fail or pending."
+          }
+        },
+        {
+          "title": {
+            "es": "Checkpoints",
+            "en": "Checkpoints"
+          },
+          "text": {
+            "es": "Un commit <code>cpN</code> por tarea en <code>agent/&lt;fecha&gt;</code>. Restaurá cualquiera y seguí desde ahí.",
+            "en": "One <code>cpN</code> commit per task on <code>agent/&lt;date&gt;</code>. Restore any of them and resume from there."
+          }
+        },
+        {
+          "title": {
+            "es": "QA",
+            "en": "QA"
+          },
+          "text": {
+            "es": "Una sesión nueva, que nunca vio el chat del constructor, juega, lo contrasta con tus archivos de referencia y puntúa jugabilidad, funcionalidad, visual y sensación, y código. No puede editar ni aprobar un check que no pudo probar.",
+            "en": "A new session that never saw the builder’s chat plays the game, checks it against your reference files and scores playability, function, visuals and feel, and code. It can’t edit, or pass a check it could not test."
+          }
+        },
+        {
+          "title": {
+            "es": "Reporte",
+            "en": "Report"
+          },
+          "text": {
+            "es": "Lo que midió el harness, no lo que dice el agente: tiempo por tarea, herramientas, fallas, loops y pausas por cuota.",
+            "en": "What the harness measured, not what the agent claims: time per task, tools, failures, loops, quota pauses."
+          }
+        }
+      ],
+      "image": {
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/oneshot.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/oneshot.png"
+      },
+      "imageAlt": {
+        "es": "La pantalla One-shot: el objetivo, los presupuestos de cuota, tiempo, tokens y playtests, el plan con la tarea en curso, la actividad, el último playtest y los checkpoints de git.",
+        "en": "The One-shot screen: the goal, the quota, time, token and playtest budgets, the plan with the current task, the activity log, the last playtest and the git checkpoints."
+      },
+      "caption": {
+        "es": "Se pausa al 90 % de la cuota de tu plan, al terminar una tarea, y solo cuenta los límites del modelo que usás: si tu plan tiene una semana aparte para Fable, el panel la muestra como “Semana · Fable”.",
+        "en": "Pauses at 90 % of your plan quota, at the end of a task, counting only the limits of the model in use: if your plan has a separate week for Fable, the panel shows it as “Week · Fable”."
+      },
+      "imageSize": {
+        "es": [
+          1134,
+          1073
+        ],
+        "en": [
+          1134,
+          1073
+        ]
+      }
+    },
+    {
+      "id": "b6",
+      "type": "panels",
+      "anchor": "",
+      "panels": [
+        {
+          "eyebrow": {
+            "es": "Modo Revisar",
+            "en": "Review mode"
+          },
+          "heading": {
+            "es": "Los hallazgos caen en la línea.",
+            "en": "Findings land on the line."
+          },
+          "text": {
+            "es": "Bugs, estructura, rendimiento y estilo aparecen como marcas en el Script Editor, con Aplicar arreglo, Preguntar y Descartar. Traé los comentarios de un PR de GitHub como hallazgos, o exportá la revisión a <code>CLAUDE.md</code> como convenciones. Y después de cada turno, los cambios del agente quedan marcados en el margen: <b>✓</b> los conserva, <b>✗</b> rechaza solo ese.",
+            "en": "Bugs, structure, performance and style show as marks in the Script Editor, with Apply fix, Ask and Dismiss. Pull a GitHub PR’s comments in as findings, or export the review to <code>CLAUDE.md</code> as conventions. And after each turn, the agent’s changes are marked in the gutter: <b>✓</b> keeps one, <b>✗</b> rejects just that one."
+          },
+          "image": {
+            "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/review.png",
+            "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/review.png"
+          },
+          "imageAlt": {
+            "es": "Un hallazgo de revisión en el Script Editor, get_node en cada frame, con el arreglo sugerido y los botones Aplicar arreglo, Preguntar y Descartar.",
+            "en": "A review finding in the Script Editor, get_node on every frame, with the suggested fix and the Apply fix, Ask and Dismiss buttons."
+          },
+          "code": {
+            "es": "",
+            "en": ""
+          },
+          "keys": {
+            "es": "",
+            "en": ""
+          },
+          "imageSize": {
+            "es": [
+              1920,
+              1200
+            ],
+            "en": [
+              1920,
+              1200
+            ]
+          }
+        },
+        {
+          "eyebrow": {
+            "es": "Completado inline",
+            "en": "Inline completion"
+          },
+          "heading": {
+            "es": "Sugerencias en gris, locales por defecto.",
+            "en": "Grey suggestions, local by default."
+          },
+          "text": {
+            "es": "Reglas que conocen Godot, líneas que tu proyecto repite y un modelo n-gram de tu código. Sin red, salvo que agregues Ollama, llama.cpp u otro LLM.",
+            "en": "Rules that know Godot, lines your project repeats, and an n-gram model of your code. No network unless you add Ollama, llama.cpp or another LLM."
+          },
+          "image": {
+            "es": "",
+            "en": ""
+          },
+          "imageAlt": {
+            "es": "",
+            "en": ""
+          },
+          "code": {
+            "es": "<span class=\"k\">@onready var</span> <span class=\"ghost\">wave_label: Label = $HUD/WaveLabel</span>\n\n<span class=\"k\">func</span> _<span class=\"ghost\">physics_process(delta: float) -&gt; void:</span>",
+            "en": "<span class=\"k\">@onready var</span> <span class=\"ghost\">wave_label: Label = $HUD/WaveLabel</span>\n\n<span class=\"k\">func</span> _<span class=\"ghost\">physics_process(delta: float) -&gt; void:</span>"
+          },
+          "keys": {
+            "es": "<span><kbd>Tab</kbd> aceptar</span><span><kbd>Ctrl</kbd>+<kbd>→</kbd> palabra por palabra</span><span><kbd>Alt</kbd>+<kbd>I</kbd> pedirle un cambio al agente</span>",
+            "en": "<span><kbd>Tab</kbd> accept</span><span><kbd>Ctrl</kbd>+<kbd>→</kbd> word by word</span><span><kbd>Alt</kbd>+<kbd>I</kbd> ask the agent for a change</span>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "image",
+      "image": {
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/turn-marks.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/turn-marks.png"
+      },
+      "imageSize": {
+        "es": [
+          1920,
+          1200
+        ],
+        "en": [
+          1920,
+          1200
+        ]
+      },
+      "alt": {
+        "es": "spawner.gd en el Script Editor con dos cambios del último turno del agente, cada uno con ✓ y ✗ en el margen, y la barra de estado que dice 2 para revisar.",
+        "en": "spawner.gd in the Script Editor with two changes from the agent’s last turn, each with ✓ and ✗ in the gutter, and the status bar saying 2 to review."
+      },
+      "caption": {
+        "es": "Los cambios del último turno, en el margen del Script Editor: ✓ conserva uno, ✗ deshace solo ese.",
+        "en": "The last turn’s changes in the Script Editor gutter: ✓ keeps one, ✗ undoes just that one."
+      },
+      "wide": true
+    },
+    {
+      "id": "b8",
+      "type": "cards",
+      "anchor": "workflow",
+      "eyebrow": {
+        "es": "Trabajar con el agente",
+        "en": "Working with the agent"
+      },
+      "heading": {
+        "es": "Planes que se verifican jugando.",
+        "en": "Plans checked by playing."
+      },
+      "intro": {
+        "es": "Elegí el modo <b>Plan</b> (o <code>/plan</code>), editá o aprobá el plan, y <b>Aprobar y construir</b> pasa a Construir. Plan puede usar su propio modelo. Con Claude Code, lo que escribís mientras el agente trabaja entra en el turno en curso.",
+        "en": "Pick <b>Plan</b> mode (or <code>/plan</code>), edit or approve the plan, and <b>Approve and build</b> switches to Build. Plan can use its own model. With Claude Code, what you type while the agent works goes into the running turn."
+      },
+      "style": "grid",
+      "image": {
+        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/plan-verified.png",
+        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/plan-verified.png"
+      },
+      "imageAlt": {
+        "es": "Un plan aprobado con cada criterio de aceptación marcado con ✓ después de su playtest, y abajo el turno de construir.",
+        "en": "An approved plan whose acceptance criteria are each marked ✓ after a playtest, followed by the build turn."
+      },
+      "caption": {
+        "es": "Un plan aprobado: cada criterio quedó con ✓ después de jugarlo.",
+        "en": "An approved plan: each criterion got its ✓ after being played."
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Criterios jugables",
+            "en": "Playable criteria"
+          },
+          "text": {
+            "es": "Cada criterio del plan («CUANDO el jugador toca un enemigo, EL JUEGO PIERDE una vida») se juega después de construir, sin cambiar el proyecto. Los que fallan vuelven al agente con lo que vio el playtest, y solo esos se juegan de nuevo.",
+            "en": "Each criterion in the plan (“WHEN the player touches an enemy, THE GAME SHALL take one life away”) is played after the build, without changing the project. The ones that fail go back to the agent with what the playtest saw, and only those are played again."
+          },
+          "tags": {
+            "es": [
+              "/plan",
+              "4 ✓ · 1 ✗ · 1 ⊘"
+            ],
+            "en": [
+              "/plan",
+              "4 ✓ · 1 ✗ · 1 ⊘"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Segunda opinión",
+            "en": "Second opinion"
+          },
+          "text": {
+            "es": "Otro agente, de solo lectura y sin la conversación, revisa los cambios de un turno, un plan o tu pregunta. Su respuesta llega al agente solo si la mandás.",
+            "en": "Another agent, read-only and without the conversation, reviews a turn’s changes, a plan or your question. Its answer reaches the agent only if you send it."
+          },
+          "tags": {
+            "es": [
+              "/second-opinion"
+            ],
+            "en": [
+              "/second-opinion"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Recetas",
+            "en": "Recipes"
+          },
+          "text": {
+            "es": "Guardá un pedido que repetís (un enemigo nuevo, una pantalla de opciones) en <code>res://agent_recipes/</code>, con parámetros y chequeos que el resultado tiene que pasar. <code>/recipe</code> abre un formulario hecho con sus parámetros.",
+            "en": "Save a request you repeat (a new enemy, an options screen) in <code>res://agent_recipes/</code>, with parameters and checks the result must pass. <code>/recipe</code> opens a form built from its parameters."
+          },
+          "tags": {
+            "es": [
+              "/recipe"
+            ],
+            "en": [
+              "/recipe"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Reglas por archivo",
+            "en": "Rules by file"
+          },
+          "text": {
+            "es": "Las reglas de <code>.agents/rules</code>, <code>.claude/rules</code> o <code>.cursor/rules</code> le llegan a cualquier agente cuando un turno toca un archivo que coincide.",
+            "en": "Rules in <code>.agents/rules</code>, <code>.claude/rules</code> or <code>.cursor/rules</code> reach any agent when a turn touches a matching file."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Hooks y chequeos del proyecto",
+            "en": "Project hooks and checks"
+          },
+          "text": {
+            "es": "Corré las regresiones, tus tests de GUT o gdUnit4 o un comando después de cada turno que cambia archivos; una falla vuelve al agente para que la arregle. Los hooks reaccionan a guardar, terminar el juego o exportar.",
+            "en": "Run the regressions, your GUT or gdUnit4 tests or a command after each turn that changes files; a failure goes back to the agent to fix. Hooks react to saving, the game ending or an export."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Seguir al agente",
+            "en": "Follow the agent"
+          },
+          "text": {
+            "es": "El editor salta a lo que el agente edita: el script en la línea que cambió, o la escena con el nodo seleccionado. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> manda el mensaje y lo sigue durante ese pedido.",
+            "en": "The editor jumps to what the agent edits: the script at the changed line, or the scene with the node selected. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> sends your message and follows it for that request."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Desde un issue de GitHub",
+            "en": "From a GitHub issue"
+          },
+          "text": {
+            "es": "Desde el <b>+</b>, una pestaña nueva a partir de un issue abre una copia aparte del proyecto donde el agente trabaja en él. Al cerrarla, elegí hacer push, abrir el PR y que siga: el agente arregla checks que fallan, conflictos y comentarios de revisión hasta que el PR se pueda mergear. Nunca hace merge.",
+            "en": "<b>+ → New tab from a GitHub issue…</b> opens a separate copy of the project where the agent works on it. When you close the tab, choose <b>Push, open a PR and keep fixing it</b>: the agent fixes failing checks, conflicts and review comments until the PR can be merged. It never merges."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Variantes en paralelo",
+            "en": "Variants in parallel"
+          },
+          "text": {
+            "es": "Pedí «tres versiones del salto»: cada una corre en su propia pestaña y su copia del proyecto, y las regresiones guardadas del proyecto las juzgan.",
+            "en": "Ask for “three versions of the jump”: each one runs in its own tab and copy of the project, and the project’s saved regressions judge them."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Revisar un turno",
+            "en": "Review a turn"
+          },
+          "text": {
+            "es": "Recorré los cambios de un turno de a uno, conservando o rechazando cada uno, comentá cualquier línea y mandale los comentarios al agente. Mencioná <code>@changes</code> (el diff sin commitear), <code>@commit:&lt;sha&gt;</code> o <code>@terminal:&lt;id&gt;</code>.",
+            "en": "Walk through a turn’s changes one at a time with Keep or Reject, comment on any line and send the comments to the agent. Mention <code>@changes</code> (the uncommitted diff), <code>@commit:&lt;sha&gt;</code> or <code>@terminal:&lt;id&gt;</code>."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Varias sesiones a la vez",
+            "en": "Several sessions at once"
+          },
+          "text": {
+            "es": "Un punto de color en cada pestaña dice si te espera, trabaja o terminó. Los cambios de cada turno muestran lo que otra sesión escribió mientras tanto, y el costo de la sesión y de cada turno aparece cuando el agente lo informa. La cuota del plan se ve antes del primer mensaje.",
+            "en": "A colored dot on each tab says whether it’s waiting for you, working or finished. Each turn’s changes show what another session wrote meanwhile, and the cost of the session and of each turn appears when the agent reports it. The plan quota shows before the first message."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Ventana aparte (experimental)",
+            "en": "Separate window (experimental)"
+          },
+          "text": {
+            "es": "Desde el menú <b>⋯</b>, las mismas sesiones se abren fuera del editor, con una barra de sesiones (agente, cuenta, modo y estado) y los cambios y el costo por cuenta.",
+            "en": "<b>⋯ → Open in a separate window</b> shows the same sessions outside the editor, with a sidebar of sessions (agent, account, mode and state) and the changes and cost per account."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Cuentas y cuota",
+            "en": "Accounts and quota"
+          },
+          "text": {
+            "es": "Varias cuentas por agente, la cuota de tu plan a la vista y, en One-shot, una pausa al llegar al límite. Cambiar de cuenta para esquivar límites puede ir contra los términos del proveedor: el dock te avisa y te sugiere cambiar de agente o usar una API key.",
+            "en": "Several accounts per agent, your plan’s quota in sight and, in One-shot, a pause at the limit. Switching accounts to get past limits can break the provider’s terms: the dock warns you and suggests switching agents or using an API key instead."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [],
+      "note": {
+        "es": "",
+        "en": ""
+      },
+      "imageSize": {
+        "es": [
+          480,
+          1108
+        ],
+        "en": [
+          480,
+          1108
+        ]
+      }
+    },
+    {
+      "id": "b9",
+      "type": "cards",
+      "anchor": "",
+      "eyebrow": {
+        "es": "Reglas",
+        "en": "Ground rules"
+      },
+      "heading": {
+        "es": "Lo que nunca va a hacer.",
+        "en": "What it will never do."
+      },
+      "intro": {
+        "es": "",
+        "en": ""
+      },
+      "style": "rules",
+      "image": {
+        "es": "",
+        "en": ""
+      },
+      "imageAlt": {
+        "es": "",
+        "en": ""
+      },
+      "caption": {
+        "es": "",
+        "en": ""
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Hacer merge o push sin tu aprobación",
+            "en": "Merge or push without your OK"
+          },
+          "text": {
+            "es": "One-shot trabaja en su propia rama. Vos revisás y vos hacés el merge. Desde un issue de GitHub, hace push y abre el PR solo si lo elegís al cerrar la pestaña, y tampoco hace merge.",
+            "en": "One-shot works on its own branch. You review and you merge. From a GitHub issue, it pushes and opens the PR only if you choose to when you close the tab, and it doesn’t merge either."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Guardar tus API keys",
+            "en": "Store your API keys"
+          },
+          "text": {
+            "es": "Los perfiles nombran una variable de entorno; el valor se lee en cada pedido. Las keys y los tokens se ocultan en todo lugar donde podrían verse: chat, Agent Log, tarjetas de permiso y de error, historial en disco e informes del One-shot. Lo que el agente escribe o ejecuta conserva el valor real.",
+            "en": "Profiles name an environment variable; the value is read at request time. Keys and tokens are masked wherever they could show: chat, Agent Log, permission and error cards, history on disk and One-shot reports. What the agent writes or runs keeps the real value."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Leer las credenciales del agente",
+            "en": "Read the agent’s credentials"
+          },
+          "text": {
+            "es": "El inicio de sesión usa el login del propio agente. Los códigos pegados nunca llegan al log. Para nombrar las cuentas, solo lee el email que guarda Claude Code.",
+            "en": "Sign-in runs the agent’s own login. Pasted codes never reach the log. To label accounts, it reads only the email Claude Code keeps."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Viajar en tu juego",
+            "en": "Ship in your game"
+          },
+          "text": {
+            "es": "Nada del addon llega a un juego exportado.",
+            "en": "Nothing from the addon reaches an exported build."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Correr el código de un proyecto clonado sin tu aprobación",
+            "en": "Run a cloned project’s code without your approval"
+          },
+          "text": {
+            "es": "Los servidores MCP, las herramientas, los hooks y los comandos de recetas del proyecto solo arrancan en una máquina donde los aprobaste, viendo antes qué corren.",
+            "en": "The project’s MCP servers, tools, hooks and recipe commands only start on a machine where you approved them, after seeing what they run."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Dejar que una sesión le dé órdenes a otra",
+            "en": "Let one session give orders to another"
+          },
+          "text": {
+            "es": "Un mensaje entre pestañas pide permiso, llega como datos y no como instrucciones, y nunca va a una sesión con más permisos.",
+            "en": "A message between tabs asks for permission, arrives as data rather than instructions, and never goes to a session with more permissions."
+          },
+          "tags": {
+            "es": [],
+            "en": []
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        }
+      ],
+      "asideHeading": {
+        "es": "",
+        "en": ""
+      },
+      "asideText": {
+        "es": "",
+        "en": ""
+      },
+      "commands": [],
+      "buttons": [],
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "b10",
+      "type": "band",
+      "anchor": "install",
+      "heading": {
+        "es": "ForgeAgent se suma a AnvilMcp.",
+        "en": "ForgeAgent adds on to AnvilMcp."
+      },
+      "notes": [
+        {
+          "text": {
+            "es": "Godot 4.7 o más nuevo. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar. Agentes soportados: Claude Code (con Node.js y <code>npx</code>) y Google Antigravity por <code>agy acp</code>. Interfaz en inglés y español. El agente usa tu propia cuenta con su proveedor.",
+            "en": "Godot 4.7 or newer. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet. Supported agents: Claude Code (with Node.js and <code>npx</code>) and Google Antigravity through <code>agy acp</code>. Interface in English and Spanish. The agent uses your own account with its provider."
+          }
+        },
+        {
+          "text": {
+            "es": "ForgeAgent trabaja sobre AnvilMcp: todo lo que hace en el editor pasa por sus herramientas. Sin AnvilMcp, es solo un chat con tu agente: no puede ver ni cambiar el editor.",
+            "en": "ForgeAgent works on top of AnvilMcp: everything it does in the editor goes through AnvilMcp’s tools. Without AnvilMcp, ForgeAgent is only a chat with your agent: it can’t see or change the editor."
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "label": {
+            "es": "Descargar (GitHub)",
+            "en": "Download (GitHub)"
+          },
+          "url": {
+            "es": "https://github.com/dannroda/godot-agent/releases/latest",
+            "en": "https://github.com/dannroda/godot-agent/releases/latest"
+          },
+          "style": "plain"
+        },
+        {
+          "label": {
+            "es": "Primeros pasos",
+            "en": "Getting started"
+          },
+          "url": {
+            "es": "https://github.com/dannroda/godot-agent/wiki/Primeros-pasos",
+            "en": "https://github.com/dannroda/godot-agent/wiki/Getting-started"
+          },
+          "style": "plain"
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "es": "Descomprimí <code>anvil-mcp</code> y <code>godot-agent-harness</code> en tu proyecto: quedan <code>anvil_mcp/</code>, <code>forge_agent/</code> y <code>forge_anvil_common/</code> en su carpeta <code>addons/</code>.",
+            "en": "Unzip <code>anvil-mcp</code> and <code>godot-agent-harness</code> into your project, so <code>anvil_mcp/</code>, <code>forge_agent/</code> and <code>forge_anvil_common/</code> end up in its <code>addons/</code> folder."
+          }
+        },
+        {
+          "text": {
+            "es": "Proyecto → Configuración del proyecto → Plugins → habilitá <b>AnvilMcp</b> y <b>ForgeAgent</b>.",
+            "en": "Project → Project Settings → Plugins → enable <b>AnvilMcp</b> and <b>ForgeAgent</b>."
+          }
+        },
+        {
+          "text": {
+            "es": "En el dock Agent, tocá <b>Agregar</b> en Claude Code o Google Antigravity, entrá con tu cuenta y tocá <b>Iniciar sesión</b>.",
+            "en": "In the Agent dock, <b>Add</b> Claude Code or Google Antigravity, sign in and <b>Start session</b>."
+          }
+        }
+      ],
+      "fine": {
+        "es": "ForgeAgent · MIT · <a href=\"https://github.com/dannroda/godot-agent/blob/main/PRIVACY.es.md\">Privacidad</a> · Sin telemetría ni servidor propio.",
+        "en": "ForgeAgent · MIT · <a href=\"https://github.com/dannroda/godot-agent/blob/main/PRIVACY.md\">Privacy</a> · No telemetry, no server of its own."
+      }
+    }
+  ]
+}
