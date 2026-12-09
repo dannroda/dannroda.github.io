@@ -35,6 +35,7 @@ export const blocks = [
 		fields: [
 			anchor,
 			{ key: 'layout', label: 'Diseño', type: 'select', options: [['split', 'Texto e imagen lado a lado'], ['stacked', 'Título arriba, imagen abajo']] },
+			{ key: 'logo', label: 'Logo', type: 'image', hint: 'Opcional: un ícono cuadrado arriba del título, sin texto (SVG). Solo con «Título arriba».' },
 			{ key: 'title', label: 'Título', type: 'html', hint: '<em>palabra</em> la pinta del color de acento.' },
 			{ key: 'intro', label: 'Bajada', type: 'html' },
 			{ key: 'buttons', label: 'Botones', type: 'list', fields: button },

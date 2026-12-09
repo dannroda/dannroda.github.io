@@ -21,7 +21,14 @@ const id = `h-${b.id}`;
 		<section class="ga-hero" id={b.anchor || undefined} aria-labelledby={id} style={`--pattern: url(${url('/godot-pattern.svg')})`}>
 			<div class="hero-bg" aria-hidden="true" />
 			<div class="ga-hero-text">
-				<h1 id={id} set:html={tx(b.title, lang)} />
+				{link(b.logo, lang) ? (
+					<div class="ga-hero-title">
+						<img class="ga-hero-logo" src={link(b.logo, lang)} alt="" width="88" height="88" />
+						<h1 id={id} set:html={tx(b.title, lang)} />
+					</div>
+				) : (
+					<h1 id={id} set:html={tx(b.title, lang)} />
+				)}
 				<div class="ga-hero-side">
 					{tx(b.intro, lang) && <p class="ga-lead" set:html={tx(b.intro, lang)} />}
 					{buttons.length > 0 && <div class="pills">{buttons.map((x) => <ButtonLink x={x} lang={lang} />)}</div>}

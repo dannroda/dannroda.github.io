@@ -30,6 +30,8 @@
 .ga-hero-text { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 64px; align-items: end; }
 .ga-hero h1 { font-size: var(--step-display); line-height: 0.94; letter-spacing: -0.045em; text-wrap: balance; }
 .ga-hero h1 em { font-style: normal; color: var(--accent); }
+.ga-hero-title { display: flex; flex-direction: column; gap: 24px; }
+.ga-hero-logo { width: clamp(64px, 7vw, 88px); height: auto; }
 .ga-hero-side { display: flex; flex-direction: column; gap: 28px; }
 .ga-lead { color: var(--muted); font-size: var(--step-lead); }
 .ga-agents { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--step-small); }
