@@ -420,8 +420,8 @@
             "en": "3D models"
           },
           "text": {
-            "es": "<code>import_model</code> trae un .glb o .gltf verificado, <code>preview_model</code> lo renderiza desde 1 a 8 ángulos y deja en el chat una tarjeta 3D para orbitar y hacer zoom, e <code>instantiate_scene</code> lo pone en la escena con posición, rotación y escala. La receta Blender → GLB → escena está en la wiki.",
-            "en": "<code>import_model</code> brings in a checked .glb or .gltf, <code>preview_model</code> renders it from 1 to 8 angles and leaves a 3D card in the chat to orbit and zoom, and <code>instantiate_scene</code> places it in the scene with position, rotation and scale. The Blender → GLB → scene recipe is in the wiki."
+            "es": "<code>import_model</code> trae un .glb o .gltf verificado, <code>preview_model</code> lo renderiza desde 1 a 8 ángulos y le devuelve las vistas al agente como imágenes (en ForgeAgent, también una tarjeta 3D para orbitar y hacer zoom), e <code>instantiate_scene</code> lo pone en la escena con posición, rotación y escala. La receta Blender → GLB → escena está en la wiki.",
+            "en": "<code>import_model</code> brings in a checked .glb or .gltf, <code>preview_model</code> renders it from 1 to 8 angles and returns the views to the agent as images (in ForgeAgent, also a 3D card to orbit and zoom), and <code>instantiate_scene</code> places it in the scene with position, rotation and scale. The Blender → GLB → scene recipe is in the wiki."
           },
           "tags": {
             "es": [],
@@ -513,10 +513,10 @@
           },
           "tags": {
             "es": [
-              "godot.restart_editor"
+              "restart_editor"
             ],
             "en": [
-              "godot.restart_editor"
+              "restart_editor"
             ]
           },
           "command": "",
@@ -536,8 +536,8 @@
         "en": "A build that crashes the editor rolls back on its own."
       },
       "asideText": {
-        "es": "En proyectos que compilan una GDExtension, el editor puede abrirse bajo un supervisor. Si una build nueva lo hace crashear al arrancar, vuelve a la última build que arrancó bien, reabre el editor, y el agente sigue con el backtrace. El agente carga las builds nuevas con <code>restart_editor</code>.",
-        "en": "In projects that build a GDExtension, the editor can open under a supervisor. If a new build crashes it while starting, the supervisor puts back the last build that started fine, reopens the editor, and the agent goes on with the backtrace. The agent loads new builds with <code>restart_editor</code>."
+        "es": "En proyectos que compilan una GDExtension, el editor puede abrirse bajo un supervisor. Si una build nueva lo hace crashear al arrancar, vuelve a la última build que arrancó bien, y reabre el editor; la conexión sigue andando. En ForgeAgent, la sesión sigue sola con el backtrace. El agente carga las builds nuevas con <code>restart_editor</code>.",
+        "en": "In projects that build a GDExtension, the editor can open under a supervisor. If a new build crashes it while starting, the supervisor puts back the last build that started fine, and reopens the editor; the connection keeps working. In ForgeAgent, the session goes on by itself with the backtrace. The agent loads new builds with <code>restart_editor</code>."
       },
       "commands": [],
       "buttons": [],
@@ -635,34 +635,6 @@
               "project_tools",
               "restart_editor",
               "shell"
-            ]
-          },
-          "command": "",
-          "linkLabel": {
-            "es": "",
-            "en": ""
-          },
-          "linkUrl": {
-            "es": "",
-            "en": ""
-          },
-          "wide": false
-        },
-        {
-          "title": {
-            "es": "Tus propias herramientas",
-            "en": "Your own tools"
-          },
-          "text": {
-            "es": "Cada <code>res://agent_tools/&lt;nombre&gt;.gd</code> se vuelve <code>godot.&lt;nombre&gt;</code>, en el grupo <code>project_tools</code>.",
-            "en": "Each <code>res://agent_tools/&lt;name&gt;.gd</code> becomes <code>godot.&lt;name&gt;</code>, in the <code>project_tools</code> group."
-          },
-          "tags": {
-            "es": [
-              "res://agent_tools/"
-            ],
-            "en": [
-              "res://agent_tools/"
             ]
           },
           "command": "",
@@ -790,15 +762,17 @@
             "en": "In-game detectors"
           },
           "text": {
-            "es": "Avisan de lo que el agente no estaba mirando, con una imagen del momento: transforms con NaN, cuerpos fuera del mundo, caídas largas, frames largos y un HUD por encima de su máximo.",
-            "en": "They report what the agent wasn’t looking at, with a picture of the moment: NaN transforms, bodies out of the world, long falls, long frames and a HUD past its maximum."
+            "es": "Avisan de lo que el agente no estaba mirando, con una imagen del momento: transforms con NaN, cuerpos fuera del mundo, caídas largas, frames largos y un HUD por encima de su máximo. Sus hallazgos llegan solos, en la respuesta de la siguiente herramienta del juego.",
+            "en": "They report what the agent wasn’t looking at, with a picture of the moment: NaN transforms, bodies out of the world, long falls, long frames and a HUD past its maximum. Their findings arrive on their own, in the answer of the next game tool."
           },
           "tags": {
             "es": [
-              "game_watch"
+              "game_input",
+              "game_ui"
             ],
             "en": [
-              "game_watch"
+              "game_input",
+              "game_ui"
             ]
           },
           "command": "",
@@ -818,8 +792,8 @@
             "en": "Regressions without tokens"
           },
           "text": {
-            "es": "Los playtests que pasaron quedan como scripts que repiten el chequeo. <code>run_regressions</code> los corre todos y dice cuáles fallan, y también corren sin agente ni tokens desde la línea de comandos, en tu CI. Commiteá <code>res://.godot_agent/playtests/regressions/</code> y corré:",
-            "en": "Playtests that passed are kept as scripts that repeat the check. <code>run_regressions</code> runs them all and says which ones fail, and they also run without an agent or tokens from the command line, in your CI. Commit <code>res://.godot_agent/playtests/regressions/</code> and run:"
+            "es": "<code>run_regressions</code> repite las regresiones guardadas y dice cuáles fallan; también corren sin agente ni tokens desde la línea de comandos, en tu CI. ForgeAgent guarda una cada vez que un playtest pasa. Commiteá <code>res://.godot_agent/playtests/regressions/</code> y corré:",
+            "en": "<code>run_regressions</code> repeats the saved regressions and says which fail; they also run without an agent or tokens from the command line, in your CI. ForgeAgent saves one each time a playtest passes. Commit <code>res://.godot_agent/playtests/regressions/</code> and run:"
           },
           "tags": {
             "es": [
@@ -988,8 +962,8 @@
             "en": "Load a cloned project’s tools without your approval"
           },
           "text": {
-            "es": "Las herramientas propias del proyecto (<code>res://agent_tools/</code>) solo cargan en una máquina donde aprobaste su código.",
-            "en": "The project’s own tools (<code>res://agent_tools/</code>) only load on a machine where you approved their code."
+            "es": "Las herramientas propias del proyecto (<code>res://agent_tools/</code>) solo cargan en una máquina donde aprobaste su código. Por ahora, aprobarlas requiere ForgeAgent.",
+            "en": "The project’s own tools (<code>res://agent_tools/</code>) only load on a machine where you approved their code. For now, approving them needs ForgeAgent."
           },
           "tags": {
             "es": [],
@@ -1120,8 +1094,8 @@
         },
         {
           "text": {
-            "es": "<b>Problema conocido en Godot 4.7.2:</b> guardar una escena con Ctrl+S puede hacer que el motor imprima un error (<code>p_I-&gt;data != this</code>), y en sesiones donde un agente estaba cambiando el proyecto el editor a veces se cerró justo después de uno de esos guardados. Esa caída nunca se vio sin el addon; que venga del error del motor es probable, pero no está confirmado. Los guardados del propio addon no usan la vista previa; solo afecta al Ctrl+S del editor. Godot 4.8-beta2 y 4.8-beta3 siguen imprimiendo el error; 4.8-beta2 no se cayó en 12 corridas.",
-            "en": "<b>Known issue on Godot 4.7.2:</b> saving a scene with Ctrl+S can make the engine print an error (<code>p_I-&gt;data != this</code>), and in sessions where an agent was changing the project the editor sometimes crashed right after such a save. That crash was never seen without the addon; that it comes from the engine error is likely but not confirmed. The addon’s own saves skip the preview; only the editor’s Ctrl+S is affected. Godot 4.8-beta2 and 4.8-beta3 still print the error; 4.8-beta2 didn’t crash in 12 runs."
+            "es": "<b>Problema conocido en Godot 4.7.2:</b> guardar una escena con Ctrl+S puede hacer que el motor imprima un error (<code>p_I-&gt;data != this</code>), y en sesiones donde un agente estaba cambiando el proyecto el editor a veces se cerró justo después de uno de esos guardados. Esa caída nunca se vio sin el addon; que venga del error del motor es probable, pero no está confirmado. Los guardados del propio addon no usan la vista previa; solo afecta al Ctrl+S del editor. Las betas de Godot 4.8 siguen imprimiendo el error.",
+            "en": "<b>Known issue on Godot 4.7.2:</b> saving a scene with Ctrl+S can make the engine print an error (<code>p_I-&gt;data != this</code>), and in sessions where an agent was changing the project the editor sometimes crashed right after such a save. That crash was never seen without the addon; that it comes from the engine error is likely but not confirmed. The addon’s own saves skip the preview; only the editor’s Ctrl+S is affected. Godot 4.8 betas still print the error."
           }
         }
       ],
