@@ -2058,7 +2058,7 @@
             "es": "",
             "en": ""
           },
-          "wide": false
+          "wide": true
         },
         {
           "title": {
@@ -2094,7 +2094,7 @@
             "es": "",
             "en": ""
           },
-          "wide": false
+          "wide": true
         }
       ],
       "asideHeading": {
