@@ -61,10 +61,11 @@
 .ga-d.deny::before { height: 2px; border-radius: 0; background: var(--deny); }
 
 /* 3, 2 or 1 columns: all divide the six groups, so no empty cell shows the hairline colour */
-.ga-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--surface-3); border-radius: 10px; overflow: hidden; }
+/* Lines between cards come from each card's shadow, not the grid's background, so an empty last cell stays the page colour */
+.ga-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border-radius: 10px; overflow: hidden; }
 @media (max-width: 960px) { .ga-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ga-tools { grid-template-columns: minmax(0, 1fr); } }
-.ga-tool { background: var(--bg); padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ga-tool { background: var(--bg); box-shadow: 0 0 0 1px var(--surface-3); padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .ga-tool h3 { font-size: 1.25rem; }
 .ga-tool p { color: var(--muted); font-size: var(--step-small); }
 .ga-names { font-size: 12.5px; color: var(--accent); display: flex; flex-wrap: wrap; gap: 4px 10px; }

@@ -4,8 +4,8 @@
     "en": "Godot Agent Harness"
   },
   "description": {
-    "es": "Tu agente de código, dentro del editor de Godot: Claude Code o cualquier agente ACP, con las herramientas del propio editor, deshacer y los permisos que elegís.",
-    "en": "Your coding agent, inside the Godot editor: Claude Code or any ACP agent, with the editor’s own tools, undo and permissions you choose."
+    "es": "Las herramientas del propio editor de Godot para tu agente de código: AnvilMcp sirve a Claude Code o a cualquier agente MCP, con deshacer y permisos; ForgeAgent, opcional, lo suma como un dock del editor.",
+    "en": "The Godot editor’s own tools for your coding agent: AnvilMcp works with Claude Code or any MCP agent, with undo and permissions; ForgeAgent, optional, adds it as an editor dock."
   },
   "project": "",
   "image": "/games/godot-agent/cover.webp",
@@ -20,8 +20,8 @@
         "en": "Your coding agent, <em>inside</em> the Godot editor."
       },
       "intro": {
-        "es": "Un addon de editor para Godot 4. El agente lee y edita escenas y scripts con las herramientas del propio editor, con deshacer, corre el juego y lo prueba. Cada cambio pasa por los permisos que elegís. Trabajá en varias sesiones a la vez, una por pestaña del dock, cada una con su agente y su cuenta. Gratis y con licencia MIT.",
-        "en": "An editor addon for Godot 4. The agent reads and edits scenes and scripts with the editor’s own tools, with undo, runs the game and tests it. Every change goes through permissions you choose. Run several sessions at once, one per dock tab, each with its own agent and account. Free and MIT licensed."
+        "es": "Dos addons de editor para Godot 4. <b>AnvilMcp</b> es el único necesario: le da a cualquier agente que hable MCP las herramientas del propio editor, para leer y editar escenas y scripts con deshacer, correr el juego y probarlo; lo que cambia el proyecto pide permiso antes. <b>ForgeAgent</b> es un complemento opcional que integra el agente en un dock del editor: modos de permisos, varias sesiones a la vez, una por pestaña, cada una con su agente y su cuenta. Gratis y con licencia MIT.",
+        "en": "Two editor addons for Godot 4. <b>AnvilMcp</b> is the only one you need: it gives any agent that speaks MCP the editor’s own tools, to read and edit scenes and scripts with undo, run the game and test it; anything that changes the project asks first. <b>ForgeAgent</b> is an optional add-on that puts the agent in an editor dock: permission modes, several sessions at once, one per tab, each with its own agent and account. Free and MIT licensed."
       },
       "buttons": [
         {
@@ -57,8 +57,8 @@
         },
         {
           "text": {
-            "es": "cualquier agente ACP",
-            "en": "any ACP agent"
+            "es": "cualquier agente MCP",
+            "en": "any MCP agent"
           }
         },
         {
@@ -111,8 +111,8 @@
       "type": "table",
       "anchor": "modes",
       "eyebrow": {
-        "es": "godot.* · política de permisos",
-        "en": "godot.* · permission policy"
+        "es": "ForgeAgent · godot.* · política de permisos",
+        "en": "ForgeAgent · godot.* · permission policy"
       },
       "heading": {
         "es": "Seis modos. Vos decidís qué puede tocar cada uno.",
@@ -284,8 +284,8 @@
         "en": "70+ editor tools. The agent uses Godot, not a text editor."
       },
       "intro": {
-        "es": "Cada edición de escena es un paso del deshacer de Godot. Respeta los scripts abiertos y lo que no guardaste. Cuando el agente corre Godot desde la shell, usa el mismo binario que tu editor. Las herramientas son un plugin aparte, AnvilMcp, que sirve a cualquier agente que hable MCP: pedile que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecta solo, o copiá la configuración desde <b>Proyecto → Herramientas</b>. Lo que cambia el proyecto pide permiso en un diálogo del editor.",
-        "en": "Scene edits are steps in Godot’s own undo. Open scripts and unsaved buffers are respected. When the agent runs Godot from the shell, it uses the same binary as your editor. The tools are a plugin of their own, AnvilMcp, for any agent that speaks MCP: tell it to read <code>addons/anvil_mcp/CONNECT.md</code> and it connects on its own, or copy the config from <b>Project → Tools</b>. Anything that changes the project asks in an editor dialog."
+        "es": "Cada edición de escena es un paso del deshacer de Godot. Respeta los scripts abiertos y lo que no guardaste. Cuando el agente corre Godot desde la shell, usa el mismo binario que tu editor. Estas herramientas son AnvilMcp, el único plugin necesario, y sirven a cualquier agente que hable MCP, con ForgeAgent o sin él: pedile que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecta solo, o copiá la configuración desde <b>Proyecto → Herramientas</b>. Lo que cambia el proyecto pide permiso en un diálogo del editor.",
+        "en": "Scene edits are steps in Godot’s own undo. Open scripts and unsaved buffers are respected. When the agent runs Godot from the shell, it uses the same binary as your editor. These tools are AnvilMcp, the only plugin you need, and they work with any agent that speaks MCP, with or without ForgeAgent: tell it to read <code>addons/anvil_mcp/CONNECT.md</code> and it connects on its own, or copy the config from <b>Project → Tools</b>. Anything that changes the project asks in an editor dialog."
       },
       "style": "grid",
       "image": {
@@ -416,6 +416,7 @@
           },
           "tags": {
             "es": [
+              "validate_scene",
               "validate_scripts",
               "validate_physics",
               "validate_tilemap",
@@ -424,6 +425,7 @@
               "test_extension"
             ],
             "en": [
+              "validate_scene",
               "validate_scripts",
               "validate_physics",
               "validate_tilemap",
@@ -912,8 +914,8 @@
       "type": "steps",
       "anchor": "oneshot",
       "eyebrow": {
-        "es": "Pantalla One-shot · al lado de 2D / 3D / Script",
-        "en": "One-shot screen · next to 2D / 3D / Script"
+        "es": "ForgeAgent · Pantalla One-shot · al lado de 2D / 3D / Script",
+        "en": "ForgeAgent · One-shot screen · next to 2D / 3D / Script"
       },
       "heading": {
         "es": "Pedile un juego entero. Recibí una rama.",
@@ -1015,8 +1017,8 @@
       "panels": [
         {
           "eyebrow": {
-            "es": "Modo Revisar",
-            "en": "Review mode"
+            "es": "ForgeAgent · Modo Revisar",
+            "en": "ForgeAgent · Review mode"
           },
           "heading": {
             "es": "Los hallazgos caen en la línea.",
@@ -1055,8 +1057,8 @@
         },
         {
           "eyebrow": {
-            "es": "Completado inline",
-            "en": "Inline completion"
+            "es": "ForgeAgent · Completado inline",
+            "en": "ForgeAgent · Inline completion"
           },
           "heading": {
             "es": "Sugerencias en gris, locales por defecto.",
@@ -1117,8 +1119,8 @@
       "type": "cards",
       "anchor": "workflow",
       "eyebrow": {
-        "es": "Trabajar con el agente",
-        "en": "Working with the agent"
+        "es": "ForgeAgent · Trabajar con el agente",
+        "en": "ForgeAgent · Working with the agent"
       },
       "heading": {
         "es": "Planes que se verifican jugando.",
@@ -2195,20 +2197,20 @@
       "steps": [
         {
           "text": {
-            "es": "Descomprimí <code>godot-agent-harness</code> y <code>anvil-mcp</code> en tu proyecto: quedan <code>forge_agent/</code>, <code>anvil_mcp/</code> y <code>forge_anvil_common/</code> en su carpeta <code>addons/</code>.",
-            "en": "Unzip <code>godot-agent-harness</code> and <code>anvil-mcp</code> into your project, so <code>forge_agent/</code>, <code>anvil_mcp/</code> and <code>forge_anvil_common/</code> end up in its <code>addons/</code> folder."
+            "es": "Descomprimí <code>anvil-mcp</code> en tu proyecto: quedan <code>anvil_mcp/</code> y <code>forge_anvil_common/</code> en su carpeta <code>addons/</code>. Con eso alcanza. Para tener el agente en un dock del editor, sumá <code>godot-agent-harness</code> (<code>forge_agent/</code>).",
+            "en": "Unzip <code>anvil-mcp</code> into your project, so <code>anvil_mcp/</code> and <code>forge_anvil_common/</code> end up in its <code>addons/</code> folder. That’s all you need. For the agent in an editor dock, add <code>godot-agent-harness</code> too (<code>forge_agent/</code>)."
           }
         },
         {
           "text": {
-            "es": "Proyecto → Configuración del proyecto → Plugins → habilitá <b>ForgeAgent</b> y <b>AnvilMcp</b>.",
-            "en": "Project → Project Settings → Plugins → enable <b>ForgeAgent</b> and <b>AnvilMcp</b>."
+            "es": "Proyecto → Configuración del proyecto → Plugins → habilitá <b>AnvilMcp</b> (y <b>ForgeAgent</b> si lo instalaste).",
+            "en": "Project → Project Settings → Plugins → enable <b>AnvilMcp</b> (and <b>ForgeAgent</b> if you installed it)."
           }
         },
         {
           "text": {
-            "es": "En el dock Agent, tocá <b>Agregar</b> en Claude Code (u otro agente), entrá con tu cuenta y tocá <b>Iniciar sesión</b>.",
-            "en": "In the Agent dock, <b>Add</b> Claude Code (or another agent), sign in and <b>Start session</b>."
+            "es": "Pedile a tu agente que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecte. Con ForgeAgent, en el dock Agent tocá <b>Agregar</b> en Claude Code (u otro agente), entrá con tu cuenta y tocá <b>Iniciar sesión</b>.",
+            "en": "Tell your agent to read <code>addons/anvil_mcp/CONNECT.md</code> and connect. With ForgeAgent, in the Agent dock, <b>Add</b> Claude Code (or another agent), sign in and <b>Start session</b>."
           }
         }
       ],
