@@ -5,9 +5,9 @@
 	"homepage": "https://dann.com.ar/godot-manager/",
 	"id": 1458321841,
 	"image_sums": {
-		"cover": "1ae3800e5a9779a3b8ca3580db9980555d60c5c8",
-		"shot-1": "f836b2b5ef220f48b5ad6daa48b088d03ad84fc0",
-		"shot-2": "e8012bb2872f93297e3f5b65112c55c84aea4919"
+		"cover": "ece0314bce3393fca612b7de669fa58b943cdf29",
+		"shot-1": "656075b56394cbc52a692301add4218cb24154b0",
+		"shot-2": "08980d2ee65d964e8cb64a44e4b69a60941b84c1"
 	},
 	"images": {
 		"cover": "https://raw.githubusercontent.com/dannroda/godot-manager/main/docs/screenshots/projects.png",
@@ -27,6 +27,12 @@
 		"trailer": null
 	},
 	"releases": [
+		{
+			"date": "2026-12-09",
+			"name": "godot-manager 2.8.0",
+			"tag": "v2.8.0",
+			"url": "https://github.com/dannroda/godot-manager/releases/tag/v2.8.0"
+		},
 		{
 			"date": "2026-12-04",
 			"name": "godot-manager 2.7.0",
@@ -50,17 +56,11 @@
 			"name": "godot-manager 2.6.0",
 			"tag": "v2.6.0",
 			"url": "https://github.com/dannroda/godot-manager/releases/tag/v2.6.0"
-		},
-		{
-			"date": "2026-12-01",
-			"name": "godot-manager 2.5.2",
-			"tag": "v2.5.2",
-			"url": "https://github.com/dannroda/godot-manager/releases/tag/v2.5.2"
 		}
 	],
 	"source": "github",
 	"stars": 0,
-	"synced_at": "2026-12-05T17:36:05.597Z",
+	"synced_at": "2026-12-09T04:47:23.858Z",
 	"title": "godot-manager",
 	"topics": [
 		"godot",
