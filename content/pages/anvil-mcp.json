@@ -20,8 +20,8 @@
         "en": "The Godot editor’s tools, <em>for any MCP agent</em>."
       },
       "intro": {
-        "es": "Un plugin de editor para Godot 4 que le da a Claude Code, Google Antigravity o cualquier cliente MCP las herramientas del propio editor: leer y editar escenas y scripts con deshacer, correr el juego y probarlo como un jugador. Lo agregás una vez a tu agente y sirve en todos tus proyectos; con el editor cerrado, igual puede leer y diagnosticar el proyecto. Lo que cambia el proyecto pide permiso en un diálogo del editor. Gratis y con licencia MIT.",
-        "en": "An editor plugin for Godot 4 that gives Claude Code, Google Antigravity or any MCP client the editor’s own tools: read and edit scenes and scripts with undo, run the game and test it like a player. Add it to your agent once and it serves every project; with the editor closed, it can still read and diagnose your project. Anything that changes the project asks first in an editor dialog. Free and MIT licensed."
+        "es": "Un plugin de editor para Godot 4 que le da a Claude Code, Google Antigravity o cualquier cliente MCP las herramientas del propio editor: leer y editar escenas y scripts con deshacer, correr el juego y probarlo como un jugador. Lo agregás una vez a tu agente y sirve en todos los proyectos que tengan AnvilMcp; con el editor cerrado, igual puede leer y diagnosticar el proyecto. Lo que cambia el proyecto pide permiso en un diálogo del editor. Gratis y con licencia MIT.",
+        "en": "An editor plugin for Godot 4 that gives Claude Code, Google Antigravity or any MCP client the editor’s own tools: read and edit scenes and scripts with undo, run the game and test it like a player. Add it to your agent once and it serves every project that has AnvilMcp; with the editor closed, it can still read and diagnose your project. Anything that changes the project asks first in an editor dialog. Free and MIT licensed."
       },
       "buttons": [
         {
@@ -99,12 +99,12 @@
         "en": "Connect"
       },
       "heading": {
-        "es": "Una entrada, para todos tus proyectos.",
-        "en": "One entry, for every project."
+        "es": "Una entrada, para todos tus proyectos con AnvilMcp.",
+        "en": "One entry, for every project with AnvilMcp."
       },
       "intro": {
-        "es": "Agregá AnvilMcp a tu agente una vez, para tu usuario: encuentra solo el editor del proyecto donde corre el agente. Con el editor abierto, el agente tiene todas las herramientas; con el editor cerrado, igual puede leer y diagnosticar el proyecto. La entrada no lleva secretos.",
-        "en": "Add AnvilMcp to your agent once, for your user: it finds the editor of the project the agent runs in on its own. With the editor open, the agent gets every tool; with it closed, it can still read and diagnose your project. The entry has no secrets."
+        "es": "Agregá AnvilMcp a tu agente una vez, para tu usuario; en cada proyecto alcanza con instalar y activar el plugin. La entrada encuentra solo el editor del proyecto donde corre el agente. Con el editor abierto, el agente tiene todas las herramientas; con el editor cerrado, igual puede leer y diagnosticar el proyecto. La entrada no lleva secretos.",
+        "en": "Add AnvilMcp to your agent once, for your user; in each project, installing and enabling the plugin is enough. The entry it finds the editor of the project the agent runs in on its own. With the editor open, the agent gets every tool; with it closed, it can still read and diagnose your project. The entry has no secrets."
       },
       "style": "grid",
       "image": {
@@ -232,8 +232,8 @@
       "commands": [],
       "buttons": [],
       "note": {
-        "es": "Probado con Claude Code por stdio en un proyecto real. Por HTTP también anda, pero la dirección cambia cada vez que arranca el editor.",
-        "en": "Tested with Claude Code over stdio on a real project. HTTP works too, but its address changes each time the editor starts."
+        "es": "Probado con Claude Code por stdio en un proyecto real con el editor abierto; con el editor cerrado, con la suite automática en Linux (Godot 4.7.2 y 4.8-rc3). Por HTTP también anda, pero la dirección cambia cada vez que arranca el editor.",
+        "en": "Tested with Claude Code over stdio on a real project with the editor open; with the editor closed, by the automated suite on Linux (Godot 4.7.2 and 4.8-rc3). HTTP works too, but its address changes each time the editor starts."
       }
     },
     {
@@ -970,8 +970,8 @@
             "en": "Expose the token"
           },
           "text": {
-            "es": "El token es por usuario y nunca va a un archivo del proyecto: la entrada stdio no lo necesita. Para cambiarlo, borrás <code>anvil_mcp/external_token</code> de <code>user://</code> y reiniciás el editor.",
-            "en": "The token is per user and never goes into a project file: the stdio entry doesn’t need it. To change it, delete <code>anvil_mcp/external_token</code> from <code>user://</code> and restart the editor."
+            "es": "El token queda en tu máquina, en archivos que solo vos podés leer, fuera de git y de los exports; la entrada stdio no lo necesita. Para cambiarlo, borrás <code>anvil_mcp/external_token</code> de la carpeta <code>user://</code> del proyecto y reiniciás el editor.",
+            "en": "The token stays on your machine, in files only you can read and outside git and exports; the stdio entry doesn’t need it. To change it, delete <code>anvil_mcp/external_token</code> from the project’s <code>user://</code> folder and restart the editor."
           },
           "tags": {
             "es": [],
@@ -1144,14 +1144,14 @@
       "notes": [
         {
           "text": {
-            "es": "Godot 4.7 o más nuevo. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar. El proyecto tiene que haberse abierto en el editor al menos una vez, para obtener la entrada.",
-            "en": "Godot 4.7 or newer. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet. The project must have been opened in the editor at least once, to get the entry."
+            "es": "Godot 4.7 o 4.8. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar. El proyecto tiene que haberse abierto en el editor al menos una vez, para obtener la entrada.",
+            "en": "Godot 4.7 or 4.8. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet. The project must have been opened in the editor at least once, to get the entry."
           }
         },
         {
           "text": {
-            "es": "<b>Problema conocido en Godot 4.7.2:</b> guardar una escena con Ctrl+S puede hacer que el motor imprima un error (<code>p_I-&gt;data != this</code>), y en sesiones donde un agente estaba cambiando el proyecto el editor a veces se cerró justo después de uno de esos guardados. Esa caída nunca se vio sin el addon; que venga del error del motor es probable, pero no está confirmado. Los guardados del propio addon no usan la vista previa; solo afecta al Ctrl+S del editor. Las betas de Godot 4.8 siguen imprimiendo el error.",
-            "en": "<b>Known issue on Godot 4.7.2:</b> saving a scene with Ctrl+S can make the engine print an error (<code>p_I-&gt;data != this</code>), and in sessions where an agent was changing the project the editor sometimes crashed right after such a save. That crash was never seen without the addon; that it comes from the engine error is likely but not confirmed. The addon’s own saves skip the preview; only the editor’s Ctrl+S is affected. Godot 4.8 betas still print the error."
+            "es": "<b>Problema conocido en Godot 4.7.2:</b> guardar una escena con Ctrl+S puede hacer que el motor imprima un error (<code>p_I-&gt;data != this</code>), y en sesiones donde un agente estaba cambiando el proyecto el editor a veces se cerró justo después de uno de esos guardados. Esa caída nunca se vio sin el addon; que venga del error del motor es probable, pero no está confirmado. Los guardados del propio addon no usan la vista previa; solo afecta al Ctrl+S del editor.",
+            "en": "<b>Known issue on Godot 4.7.2:</b> saving a scene with Ctrl+S can make the engine print an error (<code>p_I-&gt;data != this</code>), and in sessions where an agent was changing the project the editor sometimes crashed right after such a save. That crash was never seen without the addon; that it comes from the engine error is likely but not confirmed. The addon’s own saves skip the preview; only the editor’s Ctrl+S is affected."
           }
         }
       ],
@@ -1194,8 +1194,8 @@
         },
         {
           "text": {
-            "es": "Pedile a tu agente que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecte: una vez, para todos tus proyectos.",
-            "en": "Tell your agent to read <code>addons/anvil_mcp/CONNECT.md</code> and connect: once, for every project."
+            "es": "Pedile a tu agente que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecte. Esto se hace una vez: en tus próximos proyectos alcanza con los pasos 1 y 2.",
+            "en": "Tell your agent to read <code>addons/anvil_mcp/CONNECT.md</code> and connect. You do this once: in your next projects, steps 1 and 2 are enough."
           }
         }
       ],

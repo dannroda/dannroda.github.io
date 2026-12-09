@@ -1302,8 +1302,8 @@
       "notes": [
         {
           "text": {
-            "es": "Godot 4.7 o más nuevo. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar. Agentes soportados: Claude Code (con Node.js y <code>npx</code>) y Google Antigravity por <code>agy acp</code>. Interfaz en inglés y español. El agente usa tu propia cuenta con su proveedor.",
-            "en": "Godot 4.7 or newer. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet. Supported agents: Claude Code (with Node.js and <code>npx</code>) and Google Antigravity through <code>agy acp</code>. Interface in English and Spanish. The agent uses your own account with its provider."
+            "es": "Godot 4.7 o 4.8. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar. Agentes soportados: Claude Code (con Node.js y <code>npx</code>) y Google Antigravity por <code>agy acp</code>. Interfaz en inglés y español. El agente usa tu propia cuenta con su proveedor.",
+            "en": "Godot 4.7 or 4.8. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet. Supported agents: Claude Code (with Node.js and <code>npx</code>) and Google Antigravity through <code>agy acp</code>. Interface in English and Spanish. The agent uses your own account with its provider."
           }
         },
         {

@@ -232,8 +232,8 @@
             "en": "Connect your agent"
           },
           "text": {
-            "es": "Una entrada para tu usuario sirve en todos tus proyectos. Con el editor cerrado, el agente igual puede leer y diagnosticar el proyecto.",
-            "en": "One entry for your user serves every project. With the editor closed, the agent can still read and diagnose your project."
+            "es": "Una entrada para tu usuario sirve en todos tus proyectos con AnvilMcp. Con el editor cerrado, el agente igual puede leer y diagnosticar el proyecto.",
+            "en": "One entry for your user serves every project with AnvilMcp. With the editor closed, the agent can still read and diagnose your project."
           },
           "tags": {
             "es": [],
@@ -1013,8 +1013,8 @@
         },
         {
           "text": {
-            "es": "Godot 4.7 o más nuevo. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar.",
-            "en": "Godot 4.7 or newer. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet."
+            "es": "Godot 4.7 o 4.8. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar.",
+            "en": "Godot 4.7 or 4.8. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet."
           }
         }
       ],
