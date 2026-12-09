@@ -276,16 +276,16 @@
       "type": "cards",
       "anchor": "tools",
       "eyebrow": {
-        "es": "MCP en 127.0.0.1",
-        "en": "MCP on 127.0.0.1"
+        "es": "AnvilMcp · MCP en 127.0.0.1",
+        "en": "AnvilMcp · MCP on 127.0.0.1"
       },
       "heading": {
         "es": "Más de 70 herramientas. El agente usa Godot, no un editor de texto.",
         "en": "70+ editor tools. The agent uses Godot, not a text editor."
       },
       "intro": {
-        "es": "Cada edición de escena es un paso del deshacer de Godot. Respeta los scripts abiertos y lo que no guardaste. Cuando el agente corre Godot desde la shell, usa el mismo binario que tu editor.",
-        "en": "Scene edits are steps in Godot’s own undo. Open scripts and unsaved buffers are respected. When the agent runs Godot from the shell, it uses the same binary as your editor."
+        "es": "Cada edición de escena es un paso del deshacer de Godot. Respeta los scripts abiertos y lo que no guardaste. Cuando el agente corre Godot desde la shell, usa el mismo binario que tu editor. Las herramientas son un plugin aparte, AnvilMcp, que sirve a cualquier agente que hable MCP: pedile que lea <code>addons/anvil_mcp/CONNECT.md</code> y se conecta solo, o copiá la configuración desde <b>Proyecto → Herramientas</b>. Lo que cambia el proyecto pide permiso en un diálogo del editor.",
+        "en": "Scene edits are steps in Godot’s own undo. Open scripts and unsaved buffers are respected. When the agent runs Godot from the shell, it uses the same binary as your editor. The tools are a plugin of their own, AnvilMcp, for any agent that speaks MCP: tell it to read <code>addons/anvil_mcp/CONNECT.md</code> and it connects on its own, or copy the config from <b>Project → Tools</b>. Anything that changes the project asks in an editor dialog."
       },
       "style": "grid",
       "image": {
@@ -411,8 +411,8 @@
             "en": "Check the work"
           },
           "text": {
-            "es": "Valida scripts sin correr el juego, compila C# con dotnet y detecta cuerpos sin forma o tiles sin colisión. Compila tu GDExtension con SCons, CMake o Cargo, con los errores por archivo y línea, y la prueba en un Godot headless aparte, así un crash nunca tira abajo el editor. <code>run_tests</code> corre GUT o gdUnit4 headless, sin la shell.",
-            "en": "Parse scripts without running, build C# with dotnet, and catch bodies without shapes or tiles without collision. Build your GDExtension with SCons, CMake or Cargo, with errors by file and line, and test it in a separate headless Godot, so a crash never takes down the editor. <code>run_tests</code> runs GUT or gdUnit4 headless, without the shell."
+            "es": "Valida scripts sin correr el juego, compila C# con dotnet y detecta cuerpos sin forma o tiles sin colisión. Compila tu GDExtension con SCons, CMake o Cargo, con los errores por archivo y línea, y la prueba en un Godot headless aparte, así un crash nunca tira abajo el editor. <code>run_tests</code> corre GUT o gdUnit4 headless, sin la shell. <code>validate_scene</code> revisa escenas sin correrlas: NodePaths que no llevan a ningún nodo, scripts y recursos que faltan, hermanos con el mismo nombre, escenas que se instancian en ciclo y exports vacíos.",
+            "en": "Parse scripts without running, build C# with dotnet, and catch bodies without shapes or tiles without collision. Build your GDExtension with SCons, CMake or Cargo, with errors by file and line, and test it in a separate headless Godot, so a crash never takes down the editor. <code>run_tests</code> runs GUT or gdUnit4 headless, without the shell. <code>validate_scene</code> checks scenes without running them: NodePaths that lead to no node, missing scripts and resources, siblings with the same name, scenes that instance each other in a cycle, and empty exports."
           },
           "tags": {
             "es": [
@@ -870,7 +870,7 @@
             "es": [],
             "en": []
           },
-          "command": "godot --headless --path . --script res://addons/godot_agent/playtest/regression_cli.gd",
+          "command": "godot --headless --path . --script res://addons/forge_anvil_common/playtest/regression_cli.gd",
           "linkLabel": {
             "es": "Más en la wiki",
             "en": "More in the wiki"
@@ -994,8 +994,8 @@
         "en": "The One-shot screen: the goal, the quota, time, token and playtest budgets, the plan with the current task, the activity log, the last playtest and the git checkpoints."
       },
       "caption": {
-        "es": "Se pausa al 90 % de la cuota de tu plan, al terminar una tarea, y solo cuenta los límites del modelo que usás: si tu plan tiene una semana aparte para Fable, el panel la muestra como “Semana · Fable”. Si llegás al límite, cambiás de cuenta sin perder la sesión.",
-        "en": "Pauses at 90 % of your plan quota, at the end of a task, counting only the limits of the model in use: if your plan has a separate week for Fable, the panel shows it as “Week · Fable”. Hit the limit and switch accounts without losing the session."
+        "es": "Se pausa al 90 % de la cuota de tu plan, al terminar una tarea, y solo cuenta los límites del modelo que usás: si tu plan tiene una semana aparte para Fable, el panel la muestra como “Semana · Fable”.",
+        "en": "Pauses at 90 % of your plan quota, at the end of a task, counting only the limits of the model in use: if your plan has a separate week for Fable, the panel shows it as “Week · Fable”."
       },
       "imageSize": {
         "es": [
@@ -1554,8 +1554,8 @@
             "en": "Listen beyond your machine"
           },
           "text": {
-            "es": "El servidor MCP escucha solo en 127.0.0.1, con un token que cambia en cada arranque y se oculta en el chat, las tarjetas, el Agent Log y el historial.",
-            "en": "The MCP server binds to 127.0.0.1 with a token that changes on every start and is masked in the chat, the cards, the Agent Log and the history."
+            "es": "El servidor MCP escucha en 127.0.0.1 y pide un token, que se enmascara en el chat, las tarjetas, el Agent Log y el historial. La configuración que copiás para otros agentes no tiene secretos.",
+            "en": "The MCP server binds to 127.0.0.1 and requires a token, masked in the chat, the cards, the Agent Log and the history. The config you copy for other agents has no secrets."
           },
           "tags": {
             "es": [],
@@ -2157,8 +2157,8 @@
       "notes": [
         {
           "text": {
-            "es": "Godot 4.7 o más nuevo. Para Claude Code, Node.js con <code>npx</code>. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2, 4.8-rc1 y Godot .NET 4.7.2, en Linux: Claude Code de punta a punta y Google Antigravity con un recorrido real. Codex, Windows y macOS todavía sin verificar. Interfaz en inglés y español. MIT y gratis: el agente usa tu propia cuenta con su proveedor.",
-            "en": "Godot 4.7 or newer. For Claude Code, Node.js with <code>npx</code>. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2, 4.8-rc1 and Godot .NET 4.7.2, on Linux: Claude Code end to end and Google Antigravity with a real session walkthrough. Codex, Windows and macOS not verified yet. Interface in English and Spanish. MIT, free: the agent uses your own account with its provider."
+            "es": "Godot 4.7 o más nuevo. Para Claude Code, Node.js con <code>npx</code>. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux. Agentes soportados: Claude Code y Google Antigravity (<code>agy acp</code>); cualquier otro agente ACP se agrega desde el registro, sin verificar. Windows y macOS todavía sin verificar. Interfaz en inglés y español. MIT y gratis: el agente usa tu propia cuenta con su proveedor.",
+            "en": "Godot 4.7 or newer. For Claude Code, Node.js with <code>npx</code>. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux. Supported agents: Claude Code and Google Antigravity (<code>agy acp</code>); any other ACP agent can be added from the registry, unverified. Windows and macOS not verified yet. Interface in English and Spanish. MIT, free: the agent uses your own account with its provider."
           }
         },
         {
@@ -2195,14 +2195,14 @@
       "steps": [
         {
           "text": {
-            "es": "Copiá <code>addons/godot_agent/</code> en la carpeta <code>addons/</code> de tu proyecto.",
-            "en": "Copy <code>addons/godot_agent/</code> into your project’s <code>addons/</code> folder."
+            "es": "Descomprimí <code>godot-agent-harness</code> y <code>anvil-mcp</code> en tu proyecto: quedan <code>forge_agent/</code>, <code>anvil_mcp/</code> y <code>forge_anvil_common/</code> en su carpeta <code>addons/</code>.",
+            "en": "Unzip <code>godot-agent-harness</code> and <code>anvil-mcp</code> into your project, so <code>forge_agent/</code>, <code>anvil_mcp/</code> and <code>forge_anvil_common/</code> end up in its <code>addons/</code> folder."
           }
         },
         {
           "text": {
-            "es": "Proyecto → Configuración del proyecto → Plugins → habilitá <b>Godot Agent Harness</b>.",
-            "en": "Project → Project Settings → Plugins → enable <b>Godot Agent Harness</b>."
+            "es": "Proyecto → Configuración del proyecto → Plugins → habilitá <b>ForgeAgent</b> y <b>AnvilMcp</b>.",
+            "en": "Project → Project Settings → Plugins → enable <b>ForgeAgent</b> and <b>AnvilMcp</b>."
           }
         },
         {
