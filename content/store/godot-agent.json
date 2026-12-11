@@ -40,6 +40,18 @@
 	},
 	"releases": [
 		{
+			"date": "2026-12-10",
+			"name": "v0.6.3",
+			"tag": "v0.6.3",
+			"url": "https://github.com/dannroda/godot-agent/releases/tag/v0.6.3"
+		},
+		{
+			"date": "2026-12-10",
+			"name": "v0.6.2",
+			"tag": "v0.6.2",
+			"url": "https://github.com/dannroda/godot-agent/releases/tag/v0.6.2"
+		},
+		{
 			"date": "2026-12-09",
 			"name": "v0.6.1",
 			"tag": "v0.6.1",
@@ -56,23 +68,11 @@
 			"name": "v0.5.1",
 			"tag": "v0.5.1",
 			"url": "https://github.com/dannroda/godot-agent/releases/tag/v0.5.1"
-		},
-		{
-			"date": "2026-12-03",
-			"name": "v0.4.2",
-			"tag": "v0.4.2",
-			"url": "https://github.com/dannroda/godot-agent/releases/tag/v0.4.2"
-		},
-		{
-			"date": "2026-11-28",
-			"name": "v0.4.1",
-			"tag": "v0.4.1",
-			"url": "https://github.com/dannroda/godot-agent/releases/tag/v0.4.1"
 		}
 	],
 	"source": "github",
 	"stars": 1,
-	"synced_at": "2026-12-09T23:45:50.458Z",
+	"synced_at": "2026-12-11T02:09:18.229Z",
 	"title": "godot-agent",
 	"topics": [
 		"acp",
