@@ -8,7 +8,7 @@
     "en": "The Godot editor’s tools, for any MCP agent: scenes with undo, running and testing the game, with permission in the editor."
   },
   "project": "",
-  "image": "/games/godot-agent/cover.webp",
+  "image": "/games/anvil-mcp/cover.webp",
   "draft": false,
   "blocks": [
     {
@@ -30,8 +30,8 @@
             "en": "Download (GitHub)"
           },
           "url": {
-            "es": "https://github.com/dannroda/godot-agent/releases/latest",
-            "en": "https://github.com/dannroda/godot-agent/releases/latest"
+            "es": "https://github.com/dannroda/anvil-mcp/releases/latest",
+            "en": "https://github.com/dannroda/anvil-mcp/releases/latest"
           },
           "style": "primary"
         },
@@ -47,7 +47,7 @@
           "style": "plain"
         }
       ],
-      "game": "godot-agent",
+      "game": "anvil-mcp",
       "chips": [
         {
           "text": {
@@ -448,8 +448,8 @@
             "en": "3D models"
           },
           "text": {
-            "es": "<code>import_model</code> trae un .glb o .gltf verificado, <code>preview_model</code> lo renderiza desde 1 a 8 ángulos y le devuelve las vistas al agente como imágenes (en ForgeAgent, también una tarjeta 3D para orbitar y hacer zoom), e <code>instantiate_scene</code> lo pone en la escena con posición, rotación y escala. La receta Blender → GLB → escena está en la wiki.",
-            "en": "<code>import_model</code> brings in a checked .glb or .gltf, <code>preview_model</code> renders it from 1 to 8 angles and returns the views to the agent as images (in ForgeAgent, also a 3D card to orbit and zoom), and <code>instantiate_scene</code> places it in the scene with position, rotation and scale. The Blender → GLB → scene recipe is in the wiki."
+            "es": "<code>import_model</code> trae un .glb o .gltf verificado, <code>preview_model</code> lo renderiza desde 1 a 8 ángulos y le devuelve las vistas al agente como imágenes (en ForgeAgent, también una tarjeta 3D para orbitar y hacer zoom), e <code>instantiate_scene</code> lo pone en la escena con posición, rotación y escala. La receta Blender → GLB → escena está en <a href=\"https://github.com/dannroda/anvil-mcp/blob/main/docs/Herramientas-del-editor.md#de-blender-a-la-escena\">Herramientas del editor</a>.",
+            "en": "<code>import_model</code> brings in a checked .glb or .gltf, <code>preview_model</code> renders it from 1 to 8 angles and returns the views to the agent as images (in ForgeAgent, also a 3D card to orbit and zoom), and <code>instantiate_scene</code> places it in the scene with position, rotation and scale. The Blender → GLB → scene recipe is in <a href=\"https://github.com/dannroda/anvil-mcp/blob/main/docs/Editor-tools.md#from-blender-to-the-scene\">Editor tools</a>."
           },
           "tags": {
             "es": [],
@@ -865,8 +865,8 @@
             "en": "More in the wiki"
           },
           "linkUrl": {
-            "es": "https://github.com/dannroda/godot-agent/wiki/Revisar",
-            "en": "https://github.com/dannroda/godot-agent/wiki/Review"
+            "es": "https://github.com/dannroda/forge-agent/wiki/Revisar",
+            "en": "https://github.com/dannroda/forge-agent/wiki/Review"
           },
           "wide": false
         }
@@ -1162,8 +1162,8 @@
             "en": "Download (GitHub)"
           },
           "url": {
-            "es": "https://github.com/dannroda/godot-agent/releases/latest",
-            "en": "https://github.com/dannroda/godot-agent/releases/latest"
+            "es": "https://github.com/dannroda/anvil-mcp/releases/latest",
+            "en": "https://github.com/dannroda/anvil-mcp/releases/latest"
           },
           "style": "plain"
         },
@@ -1173,8 +1173,8 @@
             "en": "Getting started"
           },
           "url": {
-            "es": "https://github.com/dannroda/godot-agent/wiki/Primeros-pasos",
-            "en": "https://github.com/dannroda/godot-agent/wiki/Getting-started"
+            "es": "https://github.com/dannroda/anvil-mcp/blob/main/README.es.md",
+            "en": "https://github.com/dannroda/anvil-mcp#readme"
           },
           "style": "plain"
         }
@@ -1200,8 +1200,8 @@
         }
       ],
       "fine": {
-        "es": "AnvilMcp · MIT · <a href=\"https://github.com/dannroda/godot-agent/blob/main/PRIVACY.es.md\">Privacidad</a> · Sin telemetría ni servidor propio.",
-        "en": "AnvilMcp · MIT · <a href=\"https://github.com/dannroda/godot-agent/blob/main/PRIVACY.md\">Privacy</a> · No telemetry, no server of its own."
+        "es": "AnvilMcp · MIT · <a href=\"https://github.com/dannroda/anvil-mcp/blob/main/PRIVACY.es.md\">Privacidad</a> · Sin telemetría ni servidor propio.",
+        "en": "AnvilMcp · MIT · <a href=\"https://github.com/dannroda/anvil-mcp/blob/main/PRIVACY.md\">Privacy</a> · No telemetry, no server of its own."
       }
     }
   ]

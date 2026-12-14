@@ -1,0 +1,16 @@
+{
+  "ai": "vibe",
+  "show": "listed",
+  "landing": "anvil-mcp",
+  "name": "AnvilMcp",
+  "role": {
+    "es": "",
+    "en": ""
+  },
+  "summary": {
+    "es": "Las herramientas del editor de Godot 4 para cualquier agente MCP: escenas con deshacer, correr el juego y probarlo.",
+    "en": "The Godot 4 editor’s tools for any MCP agent: scenes with undo, running the game and testing it."
+  },
+  "authorship": [],
+  "kind": "tool"
+}

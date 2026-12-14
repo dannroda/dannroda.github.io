@@ -1,0 +1,59 @@
+{
+	"archived": false,
+	"created": "2026-12-14",
+	"description": "AnvilMcp: MCP server for the Godot 4 editor, with godot.* editor tools for any agent that speaks MCP",
+	"homepage": "https://dann.com.ar/en/anvil-mcp",
+	"id": 1496913341,
+	"image_sums": {
+		"cover": "e81aa3c1d2672b9e7b87f6629d94ef148762760f"
+	},
+	"images": {
+		"cover": "https://opengraph.githubassets.com/1/dannroda/anvil-mcp",
+		"screenshots": []
+	},
+	"language": "GDScript",
+	"license": "MIT",
+	"local_images": {
+		"cover": "/games/anvil-mcp/cover.webp",
+		"screenshots": [],
+		"trailer": null
+	},
+	"releases": [
+		{
+			"date": "2026-12-14",
+			"name": "AnvilMcp v0.7.0",
+			"tag": "v0.7.0",
+			"url": "https://github.com/dannroda/anvil-mcp/releases/tag/v0.7.0"
+		},
+		{
+			"date": "2026-12-14",
+			"name": "AnvilMcp v0.6.7",
+			"tag": "v0.6.7",
+			"url": "https://github.com/dannroda/anvil-mcp/releases/tag/v0.6.7"
+		},
+		{
+			"date": "2026-12-14",
+			"name": "AnvilMcp v0.6.6",
+			"tag": "v0.6.6",
+			"url": "https://github.com/dannroda/anvil-mcp/releases/tag/v0.6.6"
+		},
+		{
+			"date": "2026-12-14",
+			"name": "AnvilMcp v0.6.5",
+			"tag": "v0.6.5",
+			"url": "https://github.com/dannroda/anvil-mcp/releases/tag/v0.6.5"
+		},
+		{
+			"date": "2026-12-14",
+			"name": "AnvilMcp v0.6.4",
+			"tag": "v0.6.4",
+			"url": "https://github.com/dannroda/anvil-mcp/releases/tag/v0.6.4"
+		}
+	],
+	"source": "github",
+	"stars": 0,
+	"synced_at": "2026-12-14T21:28:54.372Z",
+	"title": "anvil-mcp",
+	"topics": [],
+	"url": "https://github.com/dannroda/anvil-mcp"
+}

@@ -8,7 +8,7 @@
     "en": "Claude Code and Antigravity, docked in the Godot editor, on top of AnvilMcp’s tools."
   },
   "project": "",
-  "image": "/games/godot-agent/cover.webp",
+  "image": "/games/forge-agent/cover.webp",
   "draft": false,
   "blocks": [
     {
@@ -30,8 +30,8 @@
             "en": "Download (GitHub)"
           },
           "url": {
-            "es": "https://github.com/dannroda/godot-agent/releases/latest",
-            "en": "https://github.com/dannroda/godot-agent/releases/latest"
+            "es": "https://github.com/dannroda/forge-agent/releases/latest",
+            "en": "https://github.com/dannroda/forge-agent/releases/latest"
           },
           "style": "primary"
         },
@@ -41,13 +41,13 @@
             "en": "Read the wiki"
           },
           "url": {
-            "es": "https://github.com/dannroda/godot-agent/wiki/Inicio",
-            "en": "https://github.com/dannroda/godot-agent/wiki"
+            "es": "https://github.com/dannroda/forge-agent/wiki/Inicio",
+            "en": "https://github.com/dannroda/forge-agent/wiki"
           },
           "style": "plain"
         }
       ],
-      "game": "godot-agent",
+      "game": "forge-agent",
       "chips": [
         {
           "text": {
@@ -70,12 +70,12 @@
       ],
       "side": "image",
       "image": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/overview.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/overview.png"
+        "es": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/es/overview.png",
+        "en": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/en/overview.png"
       },
       "imageMobile": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/chat.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/chat.png"
+        "es": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/es/chat.png",
+        "en": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/en/chat.png"
       },
       "imageAlt": {
         "es": "El editor de Godot con una escena 2D de asteroides y el dock Agent a la derecha, después de un turno en el que el agente leyó la escena, editó un script y conectó una señal.",
@@ -184,8 +184,8 @@
         "en": "<b>Plan</b>, <b>Build</b> and <b>Auto</b> are buttons at the left of the composer; the rest are under <b>More ▾</b>. Every action belongs to a group, and each group has a decision per mode. Ask shows a card with the diff; Deny tells the agent why. The matrix lives in <code>project_config.tres</code>, so your team shares it. On top of any of them, a <b>project mode</b> (<code>res://agent_modes/*.json</code>) with its own name, instructions and model limits which files the agent may write, in One-shot too, and never allows more than its base mode. When the task calls for another mode, the agent proposes it on a card with its reason, and you decide."
       },
       "image": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/modes.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/modes.png"
+        "es": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/es/modes.png",
+        "en": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/en/modes.png"
       },
       "imageAlt": {
         "es": "Los botones de modo del composer, Plan, Construir y Auto, con «Más ▾» abierto: Preguntar, Revisar y One-shot, y bajo Modos del proyecto Diseño de niveles (Construir), Shaders (Construir) y Solo tests (Auto), con Diseño de niveles elegido.",
@@ -350,8 +350,8 @@
       },
       "style": "grid",
       "image": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/playtest.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/playtest.png"
+        "es": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/es/playtest.png",
+        "en": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/en/playtest.png"
       },
       "imageAlt": {
         "es": "Una tarjeta de playtest que falló («Los asteroides dejan de acelerar después de la oleada 3») con la evidencia y la grabación, debajo del panel de Revisar con el hallazgo.",
@@ -507,8 +507,8 @@
             "en": "More in the wiki"
           },
           "linkUrl": {
-            "es": "https://github.com/dannroda/godot-agent/wiki/Revisar",
-            "en": "https://github.com/dannroda/godot-agent/wiki/Review"
+            "es": "https://github.com/dannroda/forge-agent/wiki/Revisar",
+            "en": "https://github.com/dannroda/forge-agent/wiki/Review"
           },
           "wide": false
         }
@@ -617,8 +617,8 @@
         }
       ],
       "image": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/oneshot.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/oneshot.png"
+        "es": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/es/oneshot.png",
+        "en": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/en/oneshot.png"
       },
       "imageAlt": {
         "es": "La pantalla One-shot: el objetivo, los presupuestos de cuota, tiempo, tokens y playtests, el plan con la tarea en curso, la actividad, el último playtest y los checkpoints de git.",
@@ -658,8 +658,8 @@
             "en": "Bugs, structure, performance and style show as marks in the Script Editor, with Apply fix, Ask and Dismiss. Pull a GitHub PR’s comments in as findings, or export the review to <code>CLAUDE.md</code> as conventions. And after each turn, the agent’s changes are marked in the gutter: <b>✓</b> keeps one, <b>✗</b> rejects just that one."
           },
           "image": {
-            "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/review.png",
-            "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/review.png"
+            "es": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/es/review.png",
+            "en": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/en/review.png"
           },
           "imageAlt": {
             "es": "Un hallazgo de revisión en el Script Editor, get_node en cada frame, con el arreglo sugerido y los botones Aplicar arreglo, Preguntar y Descartar.",
@@ -720,8 +720,8 @@
       "id": "b7",
       "type": "image",
       "image": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/turn-marks.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/turn-marks.png"
+        "es": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/es/turn-marks.png",
+        "en": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/en/turn-marks.png"
       },
       "imageSize": {
         "es": [
@@ -761,8 +761,8 @@
       },
       "style": "grid",
       "image": {
-        "es": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/es/plan-verified.png",
-        "en": "https://raw.githubusercontent.com/dannroda/godot-agent/main/docs/images/en/plan-verified.png"
+        "es": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/es/plan-verified.png",
+        "en": "https://raw.githubusercontent.com/dannroda/forge-agent/main/docs/images/en/plan-verified.png"
       },
       "imageAlt": {
         "es": "Un plan aprobado con cada criterio de aceptación marcado con ✓ después de su playtest, y abajo el turno de construir.",
@@ -1308,8 +1308,8 @@
         },
         {
           "text": {
-            "es": "ForgeAgent trabaja sobre AnvilMcp: todo lo que hace en el editor pasa por sus herramientas. Sin AnvilMcp, es solo un chat con tu agente: no puede ver ni cambiar el editor.",
-            "en": "ForgeAgent works on top of AnvilMcp: everything it does in the editor goes through AnvilMcp’s tools. Without AnvilMcp, ForgeAgent is only a chat with your agent: it can’t see or change the editor."
+            "es": "ForgeAgent trabaja sobre AnvilMcp: todo lo que hace en el editor pasa por sus herramientas. Si falta AnvilMcp, ForgeAgent te ofrece instalarlo.",
+            "en": "ForgeAgent works on top of AnvilMcp: everything it does in the editor goes through AnvilMcp’s tools. If AnvilMcp is missing, ForgeAgent offers to install it."
           }
         }
       ],
@@ -1320,8 +1320,8 @@
             "en": "Download (GitHub)"
           },
           "url": {
-            "es": "https://github.com/dannroda/godot-agent/releases/latest",
-            "en": "https://github.com/dannroda/godot-agent/releases/latest"
+            "es": "https://github.com/dannroda/forge-agent/releases/latest",
+            "en": "https://github.com/dannroda/forge-agent/releases/latest"
           },
           "style": "plain"
         },
@@ -1331,8 +1331,8 @@
             "en": "Getting started"
           },
           "url": {
-            "es": "https://github.com/dannroda/godot-agent/wiki/Primeros-pasos",
-            "en": "https://github.com/dannroda/godot-agent/wiki/Getting-started"
+            "es": "https://github.com/dannroda/forge-agent/wiki/Primeros-pasos",
+            "en": "https://github.com/dannroda/forge-agent/wiki/Getting-started"
           },
           "style": "plain"
         }
@@ -1340,8 +1340,8 @@
       "steps": [
         {
           "text": {
-            "es": "Descomprimí <code>anvil-mcp</code> y <code>godot-agent-harness</code> en tu proyecto: quedan <code>anvil_mcp/</code>, <code>forge_agent/</code> y <code>forge_anvil_common/</code> en su carpeta <code>addons/</code>.",
-            "en": "Unzip <code>anvil-mcp</code> and <code>godot-agent-harness</code> into your project, so <code>anvil_mcp/</code>, <code>forge_agent/</code> and <code>forge_anvil_common/</code> end up in its <code>addons/</code> folder."
+            "es": "Descomprimí <code>anvil-mcp</code> y <code>forge-agent</code> en tu proyecto: quedan <code>anvil_mcp/</code>, <code>forge_agent/</code> y <code>forge_anvil_common/</code> en su carpeta <code>addons/</code>.",
+            "en": "Unzip <code>anvil-mcp</code> and <code>forge-agent</code> into your project, so <code>anvil_mcp/</code>, <code>forge_agent/</code> and <code>forge_anvil_common/</code> end up in its <code>addons/</code> folder."
           }
         },
         {
@@ -1358,8 +1358,8 @@
         }
       ],
       "fine": {
-        "es": "ForgeAgent · MIT · <a href=\"https://github.com/dannroda/godot-agent/blob/main/PRIVACY.es.md\">Privacidad</a> · Sin telemetría ni servidor propio.",
-        "en": "ForgeAgent · MIT · <a href=\"https://github.com/dannroda/godot-agent/blob/main/PRIVACY.md\">Privacy</a> · No telemetry, no server of its own."
+        "es": "ForgeAgent · MIT · <a href=\"https://github.com/dannroda/forge-agent/blob/main/PRIVACY.es.md\">Privacidad</a> · Sin telemetría ni servidor propio.",
+        "en": "ForgeAgent · MIT · <a href=\"https://github.com/dannroda/forge-agent/blob/main/PRIVACY.md\">Privacy</a> · No telemetry, no server of its own."
       }
     }
   ]

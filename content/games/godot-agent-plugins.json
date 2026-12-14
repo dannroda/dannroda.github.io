@@ -1,7 +1,7 @@
 {
   "ai": "vibe",
   "show": "listed",
-  "landing": "",
+  "landing": "godot-agent-plugins",
   "role": {
     "es": "",
     "en": ""

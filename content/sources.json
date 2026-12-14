@@ -21,7 +21,8 @@
     }
   ],
   "github": [
-    "dannroda/godot-agent",
+    "dannroda/forge-agent",
+    "dannroda/anvil-mcp",
     "dannroda/godot-agent-plugins",
     "dannroda/Asteroids",
     "dannroda/scope-compass",

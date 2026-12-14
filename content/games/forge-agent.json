@@ -1,0 +1,16 @@
+{
+  "ai": "vibe",
+  "show": "listed",
+  "landing": "forge-agent",
+  "name": "ForgeAgent",
+  "role": {
+    "es": "",
+    "en": ""
+  },
+  "summary": {
+    "es": "Claude Code o Antigravity en un dock del editor de Godot 4, sobre AnvilMcp.",
+    "en": "Claude Code or Antigravity in a Godot 4 editor dock, on top of AnvilMcp."
+  },
+  "authorship": [],
+  "kind": "tool"
+}
