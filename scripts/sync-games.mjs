@@ -37,7 +37,7 @@ async function get(url, as = 'json', retries = 3) {
 		await new Promise((r) => setTimeout(r, (4 - retries) * 3000));
 		return get(url, as, retries - 1);
 	}
-	if (!res.ok) throw new Error(`${res.status} ${url}`);
+	if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { status: res.status });
 	return as === 'json' ? res.json() : as === 'text' ? res.text() : Buffer.from(await res.arrayBuffer());
 }
 
@@ -423,6 +423,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 		try {
 			for (const g of [].concat(await fn())) await save(g);
 		} catch (e) {
+			// Still rate-limited after get()'s retries (itch.io does it to GitHub's runners): like Steam's refusal, it only warns.
+			if (e.status === 429) {
+				console.log(`· ${label}: rate-limited, keeps the last sync`);
+				if (process.env.GITHUB_ACTIONS) console.log(`::warning::${label} rate-limited the sync; the site keeps its last sync`);
+				return;
+			}
 			failed = true;
 			console.error(`! ${label}: ${e.message}`);
 		}
