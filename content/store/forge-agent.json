@@ -2,7 +2,7 @@
 	"archived": false,
 	"created": "2026-10-22",
 	"description": "Run Claude Code and other ACP coding agents inside the Godot 4 editor, with editor tools over MCP.",
-	"homepage": "https://dann.com.ar/en/forge-agent",
+	"homepage": "https://dann.com.ar/forge-agent",
 	"id": 1430263520,
 	"image_sums": {
 		"cover": "2952664e3c0fad570f4de794ff95383d68146b36",
@@ -72,7 +72,7 @@
 	],
 	"source": "github",
 	"stars": 1,
-	"synced_at": "2026-12-14T21:53:26.917Z",
+	"synced_at": "2026-12-14T21:56:10.302Z",
 	"title": "forge-agent",
 	"topics": [
 		"acp",
