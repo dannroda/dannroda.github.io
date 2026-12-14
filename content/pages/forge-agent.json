@@ -123,8 +123,8 @@
         "en": "The tools come from AnvilMcp."
       },
       "intro": {
-        "es": "Casi 100 herramientas del editor (escenas con deshacer, correr y probar el juego, build y export) que ForgeAgent usa, y que también sirven a cualquier otro agente MCP.",
-        "en": "Nearly 100 editor tools (scenes with undo, running and testing the game, builds and exports) that ForgeAgent uses, and that any other MCP agent can use too."
+        "es": "Más de 100 herramientas del editor (escenas con deshacer, correr y probar el juego, build y export) que ForgeAgent usa, y que también sirven a cualquier otro agente MCP.",
+        "en": "Over 100 editor tools (scenes with undo, running and testing the game, builds and exports) that ForgeAgent uses, and that any other MCP agent can use too."
       },
       "style": "grid",
       "image": {
@@ -1302,8 +1302,8 @@
       "notes": [
         {
           "text": {
-            "es": "Godot 4.7 o 4.8. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-rc3, en Linux; Windows y macOS todavía sin verificar. Agentes soportados: Claude Code (con Node.js y <code>npx</code>) y Google Antigravity por <code>agy acp</code>. Interfaz en inglés y español. El agente usa tu propia cuenta con su proveedor.",
-            "en": "Godot 4.7 or 4.8. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-rc3, on Linux; Windows and macOS not verified yet. Supported agents: Claude Code (with Node.js and <code>npx</code>) and Google Antigravity through <code>agy acp</code>. Interface in English and Spanish. The agent uses your own account with its provider."
+            "es": "Godot 4.7 o 4.8. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-stable, en Linux; Windows y macOS todavía sin verificar. Agentes soportados: Claude Code (con Node.js y <code>npx</code>) y Google Antigravity por <code>agy acp</code>. Interfaz en inglés y español. El agente usa tu propia cuenta con su proveedor.",
+            "en": "Godot 4.7 or 4.8. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-stable, on Linux; Windows and macOS not verified yet. Supported agents: Claude Code (with Node.js and <code>npx</code>) and Google Antigravity through <code>agy acp</code>. Interface in English and Spanish. The agent uses your own account with its provider."
           }
         },
         {
@@ -1340,8 +1340,8 @@
       "steps": [
         {
           "text": {
-            "es": "Descomprimí <code>anvil-mcp</code> y <code>forge-agent</code> en tu proyecto: quedan <code>anvil_mcp/</code>, <code>forge_agent/</code> y <code>forge_anvil_common/</code> en su carpeta <code>addons/</code>.",
-            "en": "Unzip <code>anvil-mcp</code> and <code>forge-agent</code> into your project, so <code>anvil_mcp/</code>, <code>forge_agent/</code> and <code>forge_anvil_common/</code> end up in its <code>addons/</code> folder."
+            "es": "Descomprimí <code>anvil-mcp</code> y <code>forge-agent</code> en tu proyecto: quedan <code>anvil_mcp/</code> y <code>forge_agent/</code> en su carpeta <code>addons/</code>.",
+            "en": "Unzip <code>anvil-mcp</code> and <code>forge-agent</code> into your project, so <code>anvil_mcp/</code> and <code>forge_agent/</code> end up in its <code>addons/</code> folder."
           }
         },
         {
