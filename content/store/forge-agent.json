@@ -41,6 +41,12 @@
 	"releases": [
 		{
 			"date": "2026-12-21",
+			"name": "v0.8.8",
+			"tag": "v0.8.8",
+			"url": "https://github.com/dannroda/forge-agent/releases/tag/v0.8.8"
+		},
+		{
+			"date": "2026-12-21",
 			"name": "v0.8.7",
 			"tag": "v0.8.7",
 			"url": "https://github.com/dannroda/forge-agent/releases/tag/v0.8.7"
@@ -62,17 +68,11 @@
 			"name": "v0.8.4",
 			"tag": "v0.8.4",
 			"url": "https://github.com/dannroda/forge-agent/releases/tag/v0.8.4"
-		},
-		{
-			"date": "2026-12-21",
-			"name": "v0.8.3",
-			"tag": "v0.8.3",
-			"url": "https://github.com/dannroda/forge-agent/releases/tag/v0.8.3"
 		}
 	],
 	"source": "github",
 	"stars": 1,
-	"synced_at": "2026-12-21T18:21:18.821Z",
+	"synced_at": "2026-12-22T16:17:59.537Z",
 	"title": "forge-agent",
 	"topics": [
 		"acp",
