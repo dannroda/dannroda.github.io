@@ -17,6 +17,8 @@ export const st = {
 		try { return JSON.parse(stored('preview', 'null')) ?? innerWidth > 1300; } catch { return innerWidth > 1300; }
 	})(),
 	full: false, // the preview takes the editor's room
+	previewDevice: stored('previewDevice', 'desktop') === 'mobile' ? 'mobile' : 'desktop',
+	mediaFilter: 'all',
 	navMin: stored('navMin', '0') === '1',
 	listMin: stored('listMin', '0') === '1',
 	openBlock: null, // the page block whose fields are open
@@ -40,6 +42,15 @@ export const render = () => draw();
 export function touch() {
 	st.dirty = true;
 	document.querySelector('#save')?.classList.add('dirty');
+	document.querySelector('#discard')?.removeAttribute('hidden');
+}
+export function discard() {
+	if (!st.dirty) return;
+	if (!confirm('¿Descartar los cambios sin guardar?')) return;
+	st.dirty = false;
+	loadDraft();
+	render();
+	toast('Cambios descartados');
 }
 export const leave = () => !st.dirty || confirm('Hay cambios sin guardar. ¿Descartarlos?');
 
@@ -92,6 +103,15 @@ export function togglePreview() {
 }
 export function setFull(v) {
 	st.full = v;
+	render();
+}
+export function setPreviewDevice(d) {
+	st.previewDevice = d;
+	store('previewDevice', d);
+	render();
+}
+export function setMediaFilter(f) {
+	st.mediaFilter = f;
 	render();
 }
 // Side columns: the menu narrows to icons, the list hides. Remembered per browser.

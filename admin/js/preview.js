@@ -9,7 +9,7 @@
 //   blog-live     the empty post page (/<lang>/admin-preview/) filled with the rendered Markdown on every keystroke
 // Handlers a spec may bring: texts() -> {key: text} to outline in the page, onSelect(key), onBlock(id), onMarked(keys),
 // onReady() (the live page asks to be filled).
-import { st, setFull } from './state.js';
+import { st, setFull, setPreviewDevice } from './state.js';
 import { h, $, store } from './dom.js';
 
 let pane = null;
@@ -53,10 +53,16 @@ function build() {
 			'div.bar',
 			{},
 			h('span.grow'),
+			h(
+				'div.viewport-btns',
+				{ role: 'group', 'aria-label': 'Tamaño de vista previa' },
+				h('button', { type: 'button', 'data-vp': 'desktop', onclick: () => setPreviewDevice('desktop') }, 'Desktop'),
+				h('button', { type: 'button', 'data-vp': 'mobile', onclick: () => setPreviewDevice('mobile') }, 'Mobile')
+			),
 			h('button.link.pane-full', { onclick: () => setFull(!st.full) }),
 			h('button.link', { onclick: reloadFrame }, 'Recargar')
 		),
-		h('iframe', { title: 'Vista previa' })
+		h('div.preview-frame-wrap', {}, h('iframe', { title: 'Vista previa' }))
 	);
 	return pane;
 }
@@ -77,6 +83,8 @@ export function sendTexts() {
 export function show(next, visible) {
 	pane ??= build();
 	pane.querySelector('.pane-full').textContent = st.full ? '⤡ Volver al editor' : '⤢ Ancho completo';
+	pane.classList.toggle('mobile', st.previewDevice === 'mobile');
+	pane.querySelectorAll('[data-vp]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vp === st.previewDevice)));
 	pane.hidden = !visible;
 	spec = visible ? next : { mode: 'none' };
 	if (!visible) return pane;

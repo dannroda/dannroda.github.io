@@ -1,7 +1,7 @@
 // Editing widgets several screens share: inputs bound to a draft, the picture picker and the Markdown editor.
-import { st, touch } from './state.js';
+import { st, touch, discard } from './state.js';
 import { api, upload } from './api.js';
-import { h, get, put, select, toast, otherLang } from './dom.js';
+import { h, get, put, select, slugify, toast, otherLang } from './dom.js';
 
 // Sets a value in the draft and marks it unsaved.
 export const set = (o, p, v) => {
@@ -43,11 +43,24 @@ export function pickMedia() {
 				}
 			}
 		});
+		const filter = h('input', {
+			type: 'search',
+			placeholder: 'Filtrar imágenes…',
+			'aria-label': 'Filtrar imágenes',
+			style: 'width:200px',
+			oninput: () => {
+				const q = filter.value.toLowerCase();
+				dlg.querySelectorAll('.thumb').forEach((el) => {
+					el.hidden = !!q && !el.dataset.name.includes(q);
+				});
+			}
+		});
 		dlg.append(
 			h(
 				'div.bar',
 				{},
 				h('strong.grow', {}, 'Elegí una imagen'),
+				filter,
 				h('button.primary', { onclick: () => file.click() }, 'Subir…'),
 				h('button', { onclick: () => dlg.close() }, 'Cancelar')
 			),
@@ -56,7 +69,7 @@ export function pickMedia() {
 				'div.grid',
 				{},
 				st.S.media.map((m) =>
-					h('button.thumb', { onclick: () => dlg.close(m.url), title: m.name }, h('img', { src: '/public' + m.url, alt: '' }), h('span', {}, m.name))
+					h('button.thumb', { 'data-name': m.name.toLowerCase(), onclick: () => dlg.close(m.url), title: m.name }, h('img', { src: '/public' + m.url, alt: '' }), h('span', {}, m.name))
 				)
 			),
 			!st.S.media.length && h('p.hint', {}, 'La biblioteca está vacía: subí la primera.')
@@ -130,14 +143,6 @@ export function mdEditor(d, onChange = () => {}) {
 		e.preventDefault();
 		insertFiles(fs);
 	});
-	ta.addEventListener('dragover', (e) => e.preventDefault());
-	ta.addEventListener('drop', (e) => {
-		const fs = [...e.dataTransfer.files];
-		if (!fs.length) return;
-		e.preventDefault();
-		ta.setSelectionRange(ta.selectionEnd, ta.selectionEnd);
-		insertFiles(fs);
-	});
 	const b = (label, title, fn) => h('button', { type: 'button', title, 'aria-label': title, onclick: fn }, label);
 	const code = () =>
 		ta.value.slice(ta.selectionStart, ta.selectionEnd).includes('\n') ? wrap('\n```\n', '\n```\n', 'código') : wrap('`', '`', 'código');
@@ -167,9 +172,97 @@ export function mdEditor(d, onChange = () => {}) {
 		select([['', 'Insertar…'], ...st.S.shortcodes.map((s) => [s.name, s.label])], '', shortcode),
 		h('a', { href: 'https://www.markdownguide.org/basic-syntax/', target: '_blank', class: 'hint', style: 'margin-left:auto' }, 'Ayuda de Markdown ↗')
 	);
-	return h('div.md', {}, tools, ta);
+	let dragDepth = 0;
+	const md = h('div.md', {}, tools, ta);
+	ta.addEventListener('dragenter', () => {
+		dragDepth++;
+		md.classList.add('drop-active');
+	});
+	ta.addEventListener('dragover', (e) => e.preventDefault());
+	ta.addEventListener('dragleave', () => {
+		if (--dragDepth <= 0) {
+			dragDepth = 0;
+			md.classList.remove('drop-active');
+		}
+	});
+	ta.addEventListener('drop', (e) => {
+		dragDepth = 0;
+		md.classList.remove('drop-active');
+		const fs = [...e.dataTransfer.files];
+		if (!fs.length) return;
+		e.preventDefault();
+		ta.setSelectionRange(ta.selectionEnd, ta.selectionEnd);
+		insertFiles(fs);
+	});
+	return md;
 }
 
-// The editor's Save button: the same id everywhere, so Ctrl+S finds it.
-export const saveButton = (save) =>
-	h('button.primary', { id: 'save', onclick: () => save().catch((e) => toast(e.message, true)) }, 'Guardar');
+// Dialog replacing window.prompt() for creating/renaming pages and posts with live slug preview.
+export function promptSlug({ title, label, initial = '', prefix = '/', validate }) {
+	return new Promise((done) => {
+		let okVal = null;
+		const dlg = h('dialog.picker.small-dlg', {
+			onclose: () => {
+				dlg.remove();
+				done(dlg.returnValue === 'ok' ? okVal : null);
+			}
+		});
+		const input = h('input', { type: 'text', value: initial, 'aria-label': label });
+		const preview = h('div.slug-preview');
+		const err = h('div.dialog-err');
+		const ok = h('button.primary', { type: 'button', onclick: () => !ok.disabled && dlg.close('ok') }, 'Confirmar');
+		const check = () => {
+			const value = input.value.trim();
+			const slug = slugify(value);
+			preview.textContent = slug ? `${prefix}${slug}/` : `${prefix}…/`;
+			const msg = !slug ? 'Escribí un nombre válido.' : validate?.(value, slug) ?? '';
+			err.textContent = msg;
+			ok.disabled = !!msg;
+			okVal = { value, slug };
+		};
+		input.addEventListener('input', check);
+		input.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' && !ok.disabled) {
+				e.preventDefault();
+				dlg.close('ok');
+			}
+		});
+		dlg.append(
+			h('div.bar', {}, h('strong.grow', {}, title)),
+			h('label', {}, label, input, preview),
+			err,
+			h('div.bar', { style: 'justify-content:flex-end;margin-top:8px;margin-bottom:0' }, h('button', { type: 'button', onclick: () => dlg.close() }, 'Cancelar'), ok)
+		);
+		document.body.append(dlg);
+		check();
+		dlg.showModal();
+		input.select();
+	});
+}
+
+// The editor's Save button + Discard button: the same id everywhere, so Ctrl+S finds it.
+export const saveButton = (save) => {
+	const btn = h(
+		'button.primary',
+		{
+			id: 'save',
+			onclick: async () => {
+				if (btn.disabled) return;
+				btn.disabled = true;
+				btn.textContent = 'Guardando…';
+				try {
+					await save();
+				} catch (e) {
+					toast(e.message, true);
+				} finally {
+					btn.disabled = false;
+					btn.replaceChildren('Guardar', h('kbd', {}, 'Ctrl+S'));
+				}
+			}
+		},
+		'Guardar',
+		h('kbd', {}, 'Ctrl+S')
+	);
+	const discardBtn = h('button.link', { id: 'discard', type: 'button', hidden: !st.dirty, onclick: discard }, 'Descartar');
+	return h('div.save-actions', {}, discardBtn, btn);
+};
