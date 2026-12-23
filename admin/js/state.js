@@ -55,6 +55,12 @@ export function discard() {
 export const leave = () => !st.dirty || confirm('Hay cambios sin guardar. ¿Descartarlos?');
 
 // The open item's draft, fresh from disk.
+function defaultSel(view) {
+	if (!st.S) return null;
+	if (view === 'pages') return st.S.pages?.home ? 'home' : Object.keys(st.S.pages ?? {})[0] ?? null;
+	if (view === 'games') return [...(st.S.games ?? [])].sort((a, b) => a.store.title.localeCompare(b.store.title))[0]?.slug ?? null;
+	return null;
+}
 function loadDraft() {
 	st.draft = views[st.view]?.load?.(st.sel) ?? null;
 }
@@ -63,7 +69,7 @@ export function navigate(view, sel = null) {
 	if (st.busy) return toast(`Esperá a que termine «${st.busy}»`, true);
 	if (!leave()) return;
 	st.view = view;
-	st.sel = sel;
+	st.sel = sel ?? defaultSel(view);
 	st.dirty = false;
 	loadDraft();
 	views[view]?.enter?.();
@@ -86,6 +92,7 @@ export function settle(sel = st.sel) {
 // Read the files again. An unsaved draft stays as it is; any other is rebuilt from what was read.
 export async function reload() {
 	st.S = await api('GET', 'state');
+	if (st.sel === null && !st.dirty) st.sel = defaultSel(st.view);
 	if (!st.dirty || !st.draft) loadDraft();
 	render();
 	preview.afterReload();

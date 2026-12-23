@@ -18,11 +18,11 @@ const store = defineCollection({
 	schema: z.object({
 		source: z.enum(['steam', 'itch', 'github', 'assetlib']),
 		id: z.number(),
-		url: z.string().url(),
+		url: z.url(),
 		title: z.string(),
 		local_images: images,
 		// remote originals; only the cover's address is read, to tell GitHub's generated card apart
-		images: z.object({ cover: z.string().nullable() }).passthrough().optional(),
+		images: z.looseObject({ cover: z.string().nullable() }).optional(),
 		synced_at: z.string(),
 		// steam
 		short: i18n.optional(),
@@ -120,14 +120,14 @@ const pages = defineCollection({
 		// site-relative picture for link previews
 		image: z.string().nullish(),
 		draft: z.boolean().default(false),
-		blocks: z.array(z.object({ id: z.string(), type: z.enum(blockTypes) }).passthrough()).default([])
+		blocks: z.array(z.looseObject({ id: z.string(), type: z.enum(blockTypes) })).default([])
 	})
 });
 
 // Written by scripts/sync-games.mjs from a repo's docs folder; never edit by hand.
 const wiki = defineCollection({
 	loader: maybeGlob('**/*.md', './content/wiki'),
-	schema: z.object({ title: z.string(), wiki: z.string(), repo: z.string(), source: z.string().url() })
+	schema: z.object({ title: z.string(), wiki: z.string(), repo: z.string(), source: z.url() })
 });
 
 export const collections = { store, games, blog, pages, wiki };
