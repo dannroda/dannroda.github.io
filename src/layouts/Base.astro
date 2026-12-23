@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 // Visual editing for the admin's preview; dev only, see the file.
 import adminEdit from '../admin-edit.js?raw';
 import { t, other, url, type Lang } from '../i18n';
+import { posts } from '../posts';
 
 interface Props {
 	lang: Lang;
@@ -22,6 +23,7 @@ const alt = other(lang);
 const pageTitle = title ? `${title} · dann` : `dann · ${s.tagline}`;
 const desc = description ?? `${s.tagline}. ${s.sub}`;
 const canonical = new URL(url(`/${lang}/${path}`), Astro.site);
+const showBlog = mode !== 'bare' && (await posts(lang)).length > 0;
 ---
 
 <!doctype html>
@@ -68,7 +70,7 @@ const canonical = new URL(url(`/${lang}/${path}`), Astro.site);
 						<nav id="site-nav" class="nav" aria-label={s.navLabel}>
 							<a href={url(`/${lang}/games/`)} aria-current={path.startsWith('games') ? 'page' : undefined}>{s.nav.games}</a>
 							<a href={url(`/${lang}/tools/`)} aria-current={path.startsWith('tools') ? 'page' : undefined}>{s.nav.tools}</a>
-							<a href={url(`/${lang}/blog/`)} aria-current={path.startsWith('blog') ? 'page' : undefined}>{s.nav.blog}</a>
+							{showBlog && <a href={url(`/${lang}/blog/`)} aria-current={path.startsWith('blog') ? 'page' : undefined}>{s.nav.blog}</a>}
 							<a href={url(`/${lang}/about/`)} aria-current={path.startsWith('about') ? 'page' : undefined}>{s.nav.about}</a>
 							<a href="#contact">{s.contact}</a>
 						</nav>
