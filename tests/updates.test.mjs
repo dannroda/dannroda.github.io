@@ -30,4 +30,14 @@ test('updates: newest first across sources, one release per product, capped', ()
 	assert.equal(list[0].tag, 'v0.1.5');
 	assert.equal(list[2].lang, 'en');
 	assert.equal(updates({ blog: Array.from({ length: 20 }, (_, i) => ({ title: `${i}`, date: `2026-01-${String(i + 1).padStart(2, '0')}`, href: '' })) }, 'es', 5).length, 5);
+	assert.deepEqual(
+		updates(
+			{
+				bluesky: [{ date: '2026-11-04T02:23:28.283Z', url: 'https://bsky.app/p/1', lang: 'en', versions: { en } }],
+				releases: [{ product: 'Scope Compass', href: '/es/games/scope-compass/', releases: [{ tag: 'v0.1.5', name: 'v0.1.5', date: '2026-11-30', url: 'r5' }] }]
+			},
+			'es'
+		).map((x) => x.kind),
+		['release', 'bluesky']
+	);
 });

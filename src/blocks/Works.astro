@@ -18,6 +18,10 @@ const filters = [['all', s.filterAll], ['hand', s.filterHand], ['assisted', s.fi
 ---
 
 {work.length > 0 && <section id={id} class="block filterable" aria-labelledby={`h-${id}`}>
+	<div class="zine-reg" data-rise>
+		<span class="zine-idx">// {tx(b.heading, lang)}</span>
+		<span class="zine-meta">{work.length}</span>
+	</div>
 	<div class="block-head">
 		<div>
 			<h2 id={`h-${id}`} data-rise>{tx(b.heading, lang)}</h2>

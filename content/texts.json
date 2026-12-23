@@ -108,7 +108,11 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "newRelease": "Nueva versión",
-    "newPost": "Nuevo post"
+    "newPost": "Nuevo post",
+    "viewAll": "Ver todo",
+    "plateLabel": "LÁMINA // PROYECTO DESTACADO",
+    "locationTag": "BAHÍA BLANCA — AR",
+    "contactMeta": "GODOT 4 · GDSCRIPT · C++"
   },
   "en": {
     "tagline": "I make games and tools in Godot",
@@ -219,6 +223,10 @@
     "copy": "Copy",
     "copied": "Copied",
     "newRelease": "New release",
-    "newPost": "New post"
+    "newPost": "New post",
+    "viewAll": "View all",
+    "plateLabel": "PLATE // FEATURED WORK",
+    "locationTag": "BAHÍA BLANCA — AR",
+    "contactMeta": "GODOT 4 · GDSCRIPT · C++"
   }
 }

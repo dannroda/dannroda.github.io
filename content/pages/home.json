@@ -91,10 +91,28 @@
         "en": "Updates"
       },
       "intro": {
-        "es": "Lo último: posts, versiones nuevas y el blog.",
-        "en": "The latest: posts, new releases and the blog."
+        "es": "Posts de Bluesky y últimas versiones de herramientas.",
+        "en": "Bluesky posts and the latest tool releases."
       },
       "limit": ""
+    },
+    {
+      "id": "b7",
+      "type": "blog",
+      "anchor": "blog",
+      "eyebrow": {
+        "es": "",
+        "en": ""
+      },
+      "heading": {
+        "es": "Del blog",
+        "en": "From the blog"
+      },
+      "intro": {
+        "es": "Notas sobre Godot, jams, herramientas y lo que voy aprendiendo con IA.",
+        "en": "Notes on Godot, jams, tools and what I keep learning with AI."
+      },
+      "limit": "5"
     }
   ]
 }

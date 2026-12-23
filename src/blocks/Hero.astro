@@ -54,6 +54,10 @@ const id = `h-${b.id}`;
 	) : (
 		<section class="hero" id={b.anchor || undefined} aria-labelledby={id} style={`--pattern: url(${url('/godot-pattern.svg')})`}>
 			<div class="hero-bg" aria-hidden="true"><div class="bubbles" data-icons={url('/godot-pattern.svg')} /></div>
+			<div class="zine-reg" data-rise>
+				<span class="zine-idx">01 // HERO</span>
+				<span class="zine-meta">{s.locationTag}</span>
+			</div>
 			<div class="hero-text">
 				<h1 id={id} data-rise set:html={tx(b.title, lang)} />
 				{tx(b.intro, lang) && <p class="hero-intro" data-rise set:html={tx(b.intro, lang)} />}
@@ -67,21 +71,31 @@ const id = `h-${b.id}`;
 			</div>
 			{featured.length > 0 && (
 				<div class="hero-featured" data-rise>
+					<div class="plate-head">
+						<span>{s.plateLabel}</span>
+						<span class="plate-fig" data-fig>FIG. 01</span>
+					</div>
 					<div class="hero-track">
 						{featured.map((g) => (
 							<figure>
-								<a href={gameHref(g, lang)}>
+								<a class="plate-media" href={gameHref(g, lang)}>
 									{g.data.local_images.cover && <img class:list={{ gh: isCard(g), steam: g.data.source === 'steam' }} src={url(g.data.local_images.cover)} alt={gameTitle(g)} width="1120" height="700" />}
 								</a>
-								<figcaption>
-									<span><strong><a href={gameHref(g, lang)}>{gameTitle(g)}</a>.</strong> {blurb(g, lang)}</span>
-									<span class="muted">{gameYear(g)}</span>
+								<figcaption class="plate-foot">
+									<div class="plate-info">
+										<div class="plate-title-row">
+											<strong><a href={gameHref(g, lang)}>{gameTitle(g)}</a></strong>
+											{gameYear(g) && <span class="mono muted">{gameYear(g)}</span>}
+											<AiTag lang={lang} level={g.own?.ai} />
+										</div>
+										{blurb(g, lang) && <p class="small">{blurb(g, lang)}</p>}
+									</div>
 								</figcaption>
 							</figure>
 						))}
 					</div>
 					{featured.length > 1 && (
-						<p class="pills hero-nav" hidden>
+						<p class="pills hero-nav plate-nav" hidden>
 							<button type="button" class="pill" data-slide="-1" aria-label={s.previous}>←</button>
 							<button type="button" class="pill" data-slide="1" aria-label={s.next}>→</button>
 						</p>
@@ -123,13 +137,16 @@ const id = `h-${b.id}`;
 	document.querySelectorAll<HTMLElement>('.hero-featured').forEach((root) => {
 		const track = root.querySelector<HTMLElement>('.hero-track');
 		const nav = root.querySelector<HTMLElement>('.hero-nav');
+		const fig = root.querySelector<HTMLElement>('[data-fig]');
 		if (!track || !nav) return;
 		nav.hidden = false;
 		nav.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach((button) => {
 			button.addEventListener('click', () => {
 				const count = track.children.length;
 				const current = Math.round(track.scrollLeft / track.clientWidth);
-				track.scrollLeft = ((current + Number(button.dataset.slide) + count) % count) * track.clientWidth;
+				const next = (current + Number(button.dataset.slide) + count) % count;
+				track.scrollLeft = next * track.clientWidth;
+				if (fig) fig.textContent = `FIG. ${String(next + 1).padStart(2, '0')}`;
 			});
 		});
 	});

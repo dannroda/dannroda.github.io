@@ -18,8 +18,9 @@ const { lang, posts } = Astro.props;
 				<span class="title">
 					{p.data.title}
 					{p.data.draft && <span class="tag vibe">{t[lang].draft}</span>}
+					{p.data.description && <span class="post-desc">{p.data.description}</span>}
 				</span>
-				<span class="small">{p.data.tags.map((x) => `#${x}`).join(' ')}</span>
+				<span class="post-tags">{p.data.tags.map((x) => <span class="post-tag">#{x}</span>)}</span>
 			</a>
 		))
 	}

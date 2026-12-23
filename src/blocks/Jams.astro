@@ -16,6 +16,10 @@ const rank = (g: Game) => {
 {
 	jams.length > 0 && (
 		<section id="jams" class="block filterable" aria-labelledby="h-jams">
+			<div class="zine-reg" data-rise>
+				<span class="zine-idx">// {tx(b.heading, lang)}</span>
+				<span class="zine-meta">{jams.length}</span>
+			</div>
 			<div class="block-head">
 				<h2 id="h-jams" data-rise>{tx(b.heading, lang)}</h2>
 				{tx(b.intro, lang) && <p class="block-lead" data-rise>{tx(b.intro, lang)}</p>}

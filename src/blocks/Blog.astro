@@ -1,0 +1,29 @@
+---
+// Recent blog posts in editorial hairline rows, separated from social/release updates.
+import Head from './Head.astro';
+import PostList from '../components/PostList.astro';
+import { posts } from '../posts';
+import { t, url, type Lang } from '../i18n';
+import { tx, type Item } from './util';
+
+const { b, lang } = Astro.props as { b: Item; lang: Lang };
+const s = t[lang];
+const id = `h-${b.id}`;
+const recent = (await posts(lang)).slice(0, Number(b.limit) || 5);
+---
+
+{
+	recent.length > 0 && (
+		<section id={b.anchor || undefined} class="ga-section blog-block" aria-labelledby={id}>
+			<div class="zine-reg" data-rise>
+				<span class="zine-idx">03 // {tx(b.heading, lang) || s.blog}</span>
+				<span class="blog-block-actions">
+					<a class="accent mono" href={url(`/${lang}/blog/`)}>{s.viewAll} →</a>
+					<a class="mono muted" href={url(`/${lang}/rss.xml`)}>RSS</a>
+				</span>
+			</div>
+			<Head b={b} lang={lang} id={id} />
+			<PostList lang={lang} posts={recent} />
+		</section>
+	)
+}

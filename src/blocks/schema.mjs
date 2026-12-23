@@ -70,8 +70,13 @@ export const blocks = [
 	},
 	{
 		type: 'updates', label: 'Novedades', group: 'Secciones',
-		help: 'Posts de Bluesky, la última versión de cada herramienta y los posts del blog, por fecha. Se arma solo con lo que trae el sync.',
+		help: 'Posts de Bluesky y la última versión de cada herramienta, por fecha. Se arma solo con lo que trae el sync.',
 		fields: [anchor, ...head, { key: 'limit', label: 'Cuántas', type: 'string', hint: 'Por defecto, 12.' }]
+	},
+	{
+		type: 'blog', label: 'Del blog', group: 'Secciones',
+		help: 'Los últimos artículos del blog en filas editoriales, separados de las novedades. Se arma solo.',
+		fields: [anchor, ...head, { key: 'limit', label: 'Cuántos', type: 'string', hint: 'Por defecto, 5.' }]
 	},
 	{
 		type: 'text', label: 'Texto', group: 'Contenido',

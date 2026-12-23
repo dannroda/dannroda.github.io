@@ -60,18 +60,25 @@ const canonical = new URL(url(`/${lang}/${path}`), Astro.site);
 		{
 			mode !== 'bare' && (
 				<header class="bar">
-					<a class="wordmark" href={url(`/${lang}/`)}>dann</a>
-					<button type="button" class="menu-button" aria-label={s.menu} aria-expanded="false" aria-controls="site-nav">
-						<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg>
-					</button>
-					<nav id="site-nav" class="nav" aria-label={s.navLabel}>
-						<a href={url(`/${lang}/games/`)}>{s.nav.games}</a>
-						<a href={url(`/${lang}/tools/`)}>{s.nav.tools}</a>
-						<a href={url(`/${lang}/blog/`)}>{s.nav.blog}</a>
-						<a href={url(`/${lang}/about/`)}>{s.nav.about}</a>
-						<a href="#contact">{s.contact}</a>
-						<a href={url(`/${alt}/${path}`)} hreflang={alt} lang={alt}>{alt.toUpperCase()}</a>
-					</nav>
+					<div class="bar-inner">
+						<div class="brand-cluster">
+							<a class="wordmark" href={url(`/${lang}/`)}>dann</a>
+							<span class="brand-tag">AR // GODOT</span>
+						</div>
+						<nav id="site-nav" class="nav" aria-label={s.navLabel}>
+							<a href={url(`/${lang}/games/`)} aria-current={path.startsWith('games') ? 'page' : undefined}>{s.nav.games}</a>
+							<a href={url(`/${lang}/tools/`)} aria-current={path.startsWith('tools') ? 'page' : undefined}>{s.nav.tools}</a>
+							<a href={url(`/${lang}/blog/`)} aria-current={path.startsWith('blog') ? 'page' : undefined}>{s.nav.blog}</a>
+							<a href={url(`/${lang}/about/`)} aria-current={path.startsWith('about') ? 'page' : undefined}>{s.nav.about}</a>
+							<a href="#contact">{s.contact}</a>
+						</nav>
+						<div class="bar-actions">
+							<a class="lang-switch" href={url(`/${alt}/${path}`)} hreflang={alt} lang={alt}>{alt.toUpperCase()}</a>
+							<button type="button" class="menu-button" aria-label={s.menu} aria-expanded="false" aria-controls="site-nav">
+								<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg>
+							</button>
+						</div>
+					</div>
 				</header>
 			)
 		}
@@ -94,7 +101,7 @@ const canonical = new URL(url(`/${lang}/${path}`), Astro.site);
 			document.querySelectorAll('.hero-bg').forEach((el) => drift.observe(el));
 			// Phone menu: any click outside the button closes it, links included. Without this script the links just show.
 			const menu = document.querySelector('.menu-button');
-			const setMenu = (open) => { menu?.setAttribute('aria-expanded', String(open)); menu?.parentElement.classList.toggle('open', open); };
+			const setMenu = (open) => { menu?.setAttribute('aria-expanded', String(open)); menu?.closest('.bar')?.classList.toggle('open', open); };
 			document.addEventListener('click', (e) => setMenu(!!menu?.contains(e.target) && menu.getAttribute('aria-expanded') !== 'true'));
 			document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 			// Provenance filter: hides the works that don't match.
