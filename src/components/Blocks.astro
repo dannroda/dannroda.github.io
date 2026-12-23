@@ -26,7 +26,7 @@ const { blocks, lang } = Astro.props as { blocks: { id: string; type: string }[]
 const dev = import.meta.env.DEV;
 ---
 
-<div class="blocks">
+<div id="main-content" class="blocks">
 	{
 		blocks.map((b) => {
 			const C = components[b.type];

@@ -112,7 +112,9 @@
     "viewAll": "Ver todo",
     "plateLabel": "LÁMINA // PROYECTO DESTACADO",
     "locationTag": "BAHÍA BLANCA — AR",
-    "contactMeta": "GODOT 4 · GDSCRIPT · C++"
+    "contactMeta": "GODOT 4 · GDSCRIPT · C++",
+    "skipToContent": "Saltar al contenido",
+    "close": "Cerrar"
   },
   "en": {
     "tagline": "I make games and tools in Godot",
@@ -227,6 +229,8 @@
     "viewAll": "View all",
     "plateLabel": "PLATE // FEATURED WORK",
     "locationTag": "BAHÍA BLANCA — AR",
-    "contactMeta": "GODOT 4 · GDSCRIPT · C++"
+    "contactMeta": "GODOT 4 · GDSCRIPT · C++",
+    "skipToContent": "Skip to content",
+    "close": "Close"
   }
 }

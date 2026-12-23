@@ -138,7 +138,19 @@ const id = `h-${b.id}`;
 		const track = root.querySelector<HTMLElement>('.hero-track');
 		const nav = root.querySelector<HTMLElement>('.hero-nav');
 		const fig = root.querySelector<HTMLElement>('[data-fig]');
-		if (!track || !nav) return;
+		if (!track) return;
+		const setFig = (idx: number) => {
+			if (fig) fig.textContent = `FIG. ${String(idx + 1).padStart(2, '0')}`;
+		};
+		let raf = 0;
+		track.addEventListener('scroll', () => {
+			if (raf) return;
+			raf = requestAnimationFrame(() => {
+				raf = 0;
+				setFig(Math.round(track.scrollLeft / track.clientWidth));
+			});
+		}, { passive: true });
+		if (!nav) return;
 		nav.hidden = false;
 		nav.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach((button) => {
 			button.addEventListener('click', () => {
@@ -146,7 +158,7 @@ const id = `h-${b.id}`;
 				const current = Math.round(track.scrollLeft / track.clientWidth);
 				const next = (current + Number(button.dataset.slide) + count) % count;
 				track.scrollLeft = next * track.clientWidth;
-				if (fig) fig.textContent = `FIG. ${String(next + 1).padStart(2, '0')}`;
+				setFig(next);
 			});
 		});
 	});

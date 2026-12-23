@@ -4,8 +4,9 @@ import { t, url, type Lang } from '../i18n';
 
 interface Props {
 	lang: Lang;
+	showBlog?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, showBlog = false } = Astro.props;
 const s = t[lang];
 ---
 
@@ -28,7 +29,7 @@ const s = t[lang];
 
 <footer class="site-footer">
 	<nav class="footer-links" aria-label={s.follow}>
-		<a href={url(`/${lang}/rss.xml`)}>RSS</a>
+		{showBlog && <a href={url(`/${lang}/rss.xml`)}>RSS</a>}
 		<a href={url(`/${lang}/links/`)}>{s.nav.links}</a>
 	</nav>
 	<p class="footer-legal">

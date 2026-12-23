@@ -43,6 +43,8 @@ p { margin: 0; }
 .muted { color: var(--muted); }
 .accent { color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; top: -100px; left: 12px; z-index: 100; padding: 10px 16px; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.skip-link:focus-visible { top: 12px; }
 
 /* Architectural bar on every page, kept in view */
 .bar { position: sticky; top: 0; z-index: 10; background: rgb(14 15 18 / 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
@@ -88,8 +90,8 @@ p { margin: 0; }
 /* What each label means, on hover; inside a card the label sits at the right edge, so the tip opens leftward. */
 .tag[data-tip] { position: relative; cursor: help; }
 .tag[data-tip]::after { content: attr(data-tip); position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 0; display: none; width: max-content; max-width: min(34ch, 80vw); padding: 10px 12px; border-radius: var(--radius); background: var(--ink); color: var(--bg); font-family: var(--text); font-weight: 400; font-style: normal; line-height: 1.4; white-space: normal; pointer-events: none; }
-/* Rendered only while hovered, so a hidden tip never widens the page. */
-.tag[data-tip]:hover::after { display: block; }
+/* Rendered only while hovered or focused, so a hidden tip never widens the page. */
+.tag[data-tip]:hover::after, .tag[data-tip]:focus-visible::after { display: block; }
 
 /* ---------- Home ---------- */
 
@@ -220,6 +222,12 @@ table { width: 100%; border-collapse: collapse; font-size: var(--step-body); fon
 th, td { padding: 12px 18px; text-align: left; border-top: 1px solid var(--surface-2); }
 thead th { border-top: 0; font-size: var(--step-small); font-weight: 500; color: var(--muted); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 8px; }
+.js .gallery img, .js .b-gallery img { cursor: zoom-in; }
+dialog.lightbox { padding: 0; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg); max-width: min(94vw, 1280px); max-height: 92vh; overflow: visible; }
+dialog.lightbox::backdrop { background: rgb(14 15 18 / 0.88); backdrop-filter: blur(4px); }
+dialog.lightbox img { max-width: min(94vw, 1280px); max-height: 90vh; width: auto; height: auto; display: block; }
+.lightbox-close { position: absolute; top: -14px; right: -14px; width: 32px; height: 32px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 700 20px/1 var(--mono); cursor: pointer; display: grid; place-items: center; }
+.lightbox-close:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .trailer { position: relative; display: block; }
 .trailer .pill { position: absolute; left: 20px; bottom: 20px; }
 

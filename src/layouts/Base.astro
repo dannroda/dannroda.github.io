@@ -44,7 +44,7 @@ const showBlog = mode !== 'bare' && (await posts(lang)).length > 0;
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="alternate" hreflang={alt} href={new URL(url(`/${alt}/${path}`), Astro.site)} />
 		<link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
-		<link rel="alternate" type="application/rss+xml" title={`dann · ${s.blog}`} href={new URL(url(`/${lang}/rss.xml`), Astro.site)} />
+		{showBlog && <link rel="alternate" type="application/rss+xml" title={`dann · ${s.blog}`} href={new URL(url(`/${lang}/rss.xml`), Astro.site)} />}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -59,6 +59,7 @@ const showBlog = mode !== 'bare' && (await posts(lang)).length > 0;
 		</script>
 	</head>
 	<body>
+		{mode !== 'bare' && <a class="skip-link" href="#main-content">{s.skipToContent}</a>}
 		{
 			mode !== 'bare' && (
 				<header class="bar">
@@ -84,8 +85,8 @@ const showBlog = mode !== 'bare' && (await posts(lang)).length > 0;
 				</header>
 			)
 		}
-		{mode === 'page' ? <main class="page"><slot /></main> : <slot />}
-		{mode !== 'bare' && <Footer lang={lang} />}
+		{mode === 'page' ? <main id="main-content" class="page"><slot /></main> : <slot />}
+		{mode !== 'bare' && <Footer lang={lang} showBlog={showBlog} />}
 		<script is:inline>
 			// Entrances: the parts of each block rise in turn, once. Content stays visible without this script.
 			const io = new IntersectionObserver((entries) => {
@@ -114,6 +115,29 @@ const showBlog = mode !== 'bare' && (await posts(lang)).length > 0;
 					all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
 				});
 			});
+			// Native <dialog> lightbox for screenshots and galleries.
+			const shotImgs = document.querySelectorAll('.gallery img, .b-gallery img');
+			if (shotImgs.length) {
+				const dlg = document.createElement('dialog');
+				dlg.className = 'lightbox';
+				const img = document.createElement('img');
+				const close = document.createElement('button');
+				close.type = 'button';
+				close.className = 'lightbox-close';
+				close.setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cerrar' : 'Close');
+				close.textContent = '×';
+				close.addEventListener('click', () => dlg.close());
+				dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+				dlg.append(close, img);
+				document.body.append(dlg);
+				shotImgs.forEach((el) => {
+					el.addEventListener('click', () => {
+						img.src = el.currentSrc || el.src;
+						img.alt = el.alt || '';
+						dlg.showModal();
+					});
+				});
+			}
 		</script>
 		{import.meta.env.DEV && <script is:inline set:html={adminEdit} />}
 	</body>
