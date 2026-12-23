@@ -104,7 +104,7 @@
       },
       "intro": {
         "es": "Agregá AnvilMcp a tu agente una vez, para tu usuario; en cada proyecto alcanza con instalar y activar el plugin. La entrada encuentra solo el editor del proyecto donde corre el agente. Con el editor abierto, el agente tiene todas las herramientas; con el editor cerrado, igual puede leer y diagnosticar el proyecto. La entrada no lleva secretos.",
-        "en": "Add AnvilMcp to your agent once, for your user; in each project, installing and enabling the plugin is enough. The entry it finds the editor of the project the agent runs in on its own. With the editor open, the agent gets every tool; with it closed, it can still read and diagnose your project. The entry has no secrets."
+        "en": "Add AnvilMcp to your agent once, for your user; in each project, installing and enabling the plugin is enough. The entry finds the editor of the project the agent runs in on its own. With the editor open, the agent gets every tool; with it closed, it can still read and diagnose your project. The entry has no secrets."
       },
       "style": "grid",
       "image": {
@@ -340,13 +340,14 @@
             "en": "Run and look"
           },
           "text": {
-            "es": "Corre una escena con input simulado, lee los errores reales y captura frames. El input va por frame de física, así que la corrida se repite igual a cualquier framerate. Hasta 4 instancias a la vez, para probar multijugador.",
-            "en": "Run a scene with simulated input, read the real errors, capture frames. Input plays by physics frame, so a run reproduces at any framerate. Up to 4 instances at once, to test multiplayer."
+            "es": "Corre una escena con input simulado, lee los errores reales y captura frames. El input va por frame de física, así que la corrida se repite igual a cualquier framerate. Hasta 4 instancias a la vez, para probar multijugador. Con <code>capture_scene</code>, también renderiza cualquier escena 2D, UI o 3D fuera de pantalla en su propio <code>SubViewport</code> sin correr scripts de gameplay, con foco, ocultado de nodos, hojas de contacto y avisos de encuadre.",
+            "en": "Run a scene with simulated input, read the real errors, capture frames. Input plays by physics frame, so a run reproduces at any framerate. Up to 4 instances at once, to test multiplayer. With <code>capture_scene</code>, it also renders any 2D, UI or 3D scene off screen in its own <code>SubViewport</code> without running gameplay scripts, with focus, node hiding, contact sheets and framing warnings."
           },
           "tags": {
             "es": [
               "run_scene",
               "capture_game_frame",
+              "capture_scene",
               "game_input",
               "game_wait",
               "game_instance"
@@ -354,6 +355,7 @@
             "en": [
               "run_scene",
               "capture_game_frame",
+              "capture_scene",
               "game_input",
               "game_wait",
               "game_instance"
@@ -376,8 +378,8 @@
             "en": "Check the work"
           },
           "text": {
-            "es": "Valida scripts sin correr el juego, compila C# con dotnet y detecta cuerpos sin forma o tiles sin colisión. Compila tu GDExtension con SCons, CMake o Cargo, con los errores por archivo y línea, y la prueba en un Godot headless aparte, así un crash nunca tira abajo el editor. <code>run_tests</code> corre GUT o gdUnit4 headless, sin la shell. <code>validate_scene</code> revisa escenas sin correrlas: NodePaths que no llevan a ningún nodo, scripts y recursos que faltan, hermanos con el mismo nombre, escenas que se instancian en ciclo y exports vacíos.",
-            "en": "Parse scripts without running, build C# with dotnet, and catch bodies without shapes or tiles without collision. Build your GDExtension with SCons, CMake or Cargo, with errors by file and line, and test it in a separate headless Godot, so a crash never takes down the editor. <code>run_tests</code> runs GUT or gdUnit4 headless, without the shell. <code>validate_scene</code> checks scenes without running them: NodePaths that lead to no node, missing scripts and resources, siblings with the same name, scenes that instance each other in a cycle, and empty exports."
+            "es": "Valida scripts sin correr el juego (y cuando pasás rutas, instancia en memoria las escenas que los usan para atrapar errores al adjuntar), compila C# con dotnet y detecta cuerpos sin forma o tiles sin colisión. Compila tu GDExtension con SCons, CMake o Cargo, con los errores por archivo y línea, y la prueba en un Godot headless aparte, así un crash nunca tira abajo el editor. <code>run_tests</code> corre GUT, gdUnit4 o runners propios (autodetecta <code>tests/run_tests.gd</code> y <code>run_all.gd</code>, o acepta uno explícito) headless, sin la shell. <code>validate_scene</code> revisa escenas sin correrlas: NodePaths que no llevan a ningún nodo, scripts y recursos que faltan, hermanos con el mismo nombre, escenas que se instancian en ciclo y exports vacíos.",
+            "en": "Parse scripts without running (and when paths are given, instantiate referencing scenes in memory to catch attach-time errors), build C# with dotnet, and catch bodies without shapes or tiles without collision. Build your GDExtension with SCons, CMake or Cargo, with errors by file and line, and test it in a separate headless Godot, so a crash never takes down the editor. <code>run_tests</code> runs GUT, gdUnit4 or custom runners (auto-detects <code>tests/run_tests.gd</code> and <code>run_all.gd</code>, or takes an explicit one) headless, without the shell. <code>validate_scene</code> checks scenes without running them: NodePaths that lead to no node, missing scripts and resources, siblings with the same name, scenes that instance each other in a cycle, and empty exports."
           },
           "tags": {
             "es": [
@@ -545,6 +547,36 @@
             ],
             "en": [
               "restart_editor"
+            ]
+          },
+          "command": "",
+          "linkLabel": {
+            "es": "",
+            "en": ""
+          },
+          "linkUrl": {
+            "es": "",
+            "en": ""
+          },
+          "wide": false
+        },
+        {
+          "title": {
+            "es": "Ejecución por código",
+            "en": "Code execution"
+          },
+          "text": {
+            "es": "El agente manda un fragmento corto de GDScript restringido que llama a las herramientas <code>godot.*</code> como funciones y recibe solo lo que imprime y devuelve, manteniendo los permisos de cada herramienta. Con <code>anvil_mcp/tools/code_mode</code>, el listado inicial trae solo <code>execute</code> y <code>methods</code>.",
+            "en": "The agent sends a short, restricted GDScript snippet that calls the <code>godot.*</code> tools as functions and gets back only what it prints and returns, keeping each tool’s own permission. With <code>anvil_mcp/tools/code_mode</code>, the tool list has only <code>execute</code> and <code>methods</code>."
+          },
+          "tags": {
+            "es": [
+              "execute",
+              "methods"
+            ],
+            "en": [
+              "execute",
+              "methods"
             ]
           },
           "command": "",

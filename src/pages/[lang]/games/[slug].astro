@@ -48,9 +48,16 @@ const facts = [
 const synced = fmtDate(new Date(d.synced_at), lang);
 const entries = d.jam?.entries;
 // The project's own landing field wins over an admin page that names this project.
-const cmsLanding = (await pages()).find((p) => p.data.project === game.id);
+const allPages = await pages();
+const cmsLanding = allPages.find((p) => p.data.project === game.id);
 const ownLanding = own?.landing?.replace(/^\/+|\/+$/g, '');
-const landing = ownLanding?.startsWith('https://') ? ownLanding : ownLanding ? url(`/${lang}/${ownLanding}/`) : cmsLanding ? url(`/${lang}/${cmsLanding.id}/`) : null;
+const landing = ownLanding?.startsWith('https://')
+	? ownLanding
+	: ownLanding && allPages.some((p) => p.id === ownLanding)
+		? url(`/${lang}/${ownLanding}/`)
+		: cmsLanding
+			? url(`/${lang}/${cmsLanding.id}/`)
+			: null;
 const repo = repoOf(game);
 const wiki = hasWikis && (await getCollection('wiki', (w) => w.data.wiki === game.id || w.data.repo.toLowerCase() === repo))[0]?.data.wiki;
 ---

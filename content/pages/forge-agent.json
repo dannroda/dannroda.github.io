@@ -123,8 +123,8 @@
         "en": "The tools come from AnvilMcp."
       },
       "intro": {
-        "es": "Más de 100 herramientas del editor (escenas con deshacer, correr y probar el juego, build y export) que ForgeAgent usa, y que también sirven a cualquier otro agente MCP.",
-        "en": "Over 100 editor tools (scenes with undo, running and testing the game, builds and exports) that ForgeAgent uses, and that any other MCP agent can use too."
+        "es": "Más de 100 herramientas del editor (escenas con deshacer, correr y probar el juego, build, export y ejecución por código opcional desde <b>Ajustes → Avanzado</b>) que ForgeAgent usa, y que también sirven a cualquier otro agente MCP.",
+        "en": "Over 100 editor tools (scenes with undo, running and testing the game, builds, exports and optional code execution under <b>Settings → Advanced</b>) that ForgeAgent uses, and that any other MCP agent can use too."
       },
       "style": "grid",
       "image": {
@@ -756,8 +756,8 @@
         "en": "Plans checked by playing."
       },
       "intro": {
-        "es": "Elegí el modo <b>Plan</b> (o <code>/plan</code>), editá o aprobá el plan, y <b>Aprobar y construir</b> pasa a Construir. Plan puede usar su propio modelo. Con Claude Code, lo que escribís mientras el agente trabaja entra en el turno en curso.",
-        "en": "Pick <b>Plan</b> mode (or <code>/plan</code>), edit or approve the plan, and <b>Approve and build</b> switches to Build. Plan can use its own model. With Claude Code, what you type while the agent works goes into the running turn."
+        "es": "Elegí el modo <b>Plan</b> (o <code>/plan</code>), editá o aprobá el plan —o abrí planes largos y archivos <code>.md</code> en su propia ventana de solo lectura—, y <b>Aprobar y construir</b> pasa a Construir. Plan puede usar su propio modelo. Con Claude Code, lo que escribís mientras el agente trabaja entra en el turno en curso.",
+        "en": "Pick <b>Plan</b> mode (or <code>/plan</code>), edit or approve the plan —or open long plans and <code>.md</code> files in their own read-only window—, and <b>Approve and build</b> switches to Build. Plan can use its own model. With Claude Code, what you type while the agent works goes into the running turn."
       },
       "style": "grid",
       "image": {
@@ -937,8 +937,8 @@
             "en": "From a GitHub issue"
           },
           "text": {
-            "es": "Desde el <b>+</b>, una pestaña nueva a partir de un issue abre una copia aparte del proyecto donde el agente trabaja en él. Al cerrarla, elegí hacer push, abrir el PR y que siga: el agente arregla checks que fallan, conflictos y comentarios de revisión hasta que el PR se pueda mergear. Nunca hace merge.",
-            "en": "<b>+ → New tab from a GitHub issue…</b> opens a separate copy of the project where the agent works on it. When you close the tab, choose <b>Push, open a PR and keep fixing it</b>: the agent fixes failing checks, conflicts and review comments until the PR can be merged. It never merges."
+            "es": "Desde <b>⋯ → Nuevo</b>, una pestaña nueva a partir de un issue abre una copia aparte del proyecto donde el agente trabaja en él. Al cerrarla, elegí hacer push, abrir el PR y que siga: el agente arregla checks que fallan, conflictos y comentarios de revisión hasta que el PR se pueda mergear. Nunca hace merge.",
+            "en": "<b>⋯ → New → New tab from a GitHub issue…</b> opens a separate copy of the project where the agent works on it. When you close the tab, choose <b>Push, open a PR and keep fixing it</b>: the agent fixes failing checks, conflicts and review comments until the PR can be merged. It never merges."
           },
           "tags": {
             "es": [],
@@ -1009,8 +1009,8 @@
             "en": "Several sessions at once"
           },
           "text": {
-            "es": "Un punto de color en cada pestaña dice si te espera, trabaja o terminó. Los cambios de cada turno muestran lo que otra sesión escribió mientras tanto, y el costo de la sesión y de cada turno aparece cuando el agente lo informa. La cuota del plan se ve antes del primer mensaje.",
-            "en": "A colored dot on each tab says whether it’s waiting for you, working or finished. Each turn’s changes show what another session wrote meanwhile, and the cost of the session and of each turn appears when the agent reports it. The plan quota shows before the first message."
+            "es": "Un punto de color en cada pestaña dice si te espera, trabaja o terminó, y cada mensaje muestra cuándo se envió. Las pestañas abiertas se guardan para ofrecerte reabrirlas si el editor se cierra de golpe. Los cambios de cada turno muestran lo que otra sesión escribió mientras tanto, y el costo de la sesión y de cada turno aparece cuando el agente lo informa. La cuota del plan se ve antes del primer mensaje.",
+            "en": "A colored dot on each tab says whether it’s waiting for you, working or finished, and each message shows when it was sent. Open tabs are saved so the editor offers to reopen them after an unexpected crash. Each turn’s changes show what another session wrote meanwhile, and the cost of the session and of each turn appears when the agent reports it. The plan quota shows before the first message."
           },
           "tags": {
             "es": [],
@@ -1057,8 +1057,8 @@
             "en": "Accounts and quota"
           },
           "text": {
-            "es": "Varias cuentas por agente, la cuota de tu plan a la vista y, en One-shot, una pausa al llegar al límite. Cambiar de cuenta para esquivar límites puede ir contra los términos del proveedor: el dock te avisa y te sugiere cambiar de agente o usar una API key.",
-            "en": "Several accounts per agent, your plan’s quota in sight and, in One-shot, a pause at the limit. Switching accounts to get past limits can break the provider’s terms: the dock warns you and suggests switching agents or using an API key instead."
+            "es": "Varias cuentas por agente, selector de esfuerzo junto al de modelo cuando el agente lo ofrece, la cuota de tu plan a la vista (con refresco en vivo al tocar el anillo) y, en One-shot, una pausa al llegar al límite. Cambiar de cuenta para esquivar límites puede ir contra los términos del proveedor: el dock te avisa y te sugiere cambiar de agente o usar una API key.",
+            "en": "Several accounts per agent, an effort selector next to the model selector when the agent offers it, your plan’s quota in sight (with live refresh when clicking the ring) and, in One-shot, a pause at the limit. Switching accounts to get past limits can break the provider’s terms: the dock warns you and suggests switching agents or using an API key instead."
           },
           "tags": {
             "es": [],
@@ -1302,8 +1302,8 @@
       "notes": [
         {
           "text": {
-            "es": "Godot 4.7 o 4.8. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-stable, en Linux; Windows y macOS todavía sin verificar. Agentes soportados: Claude Code (con Node.js y <code>npx</code>) y Google Antigravity por <code>agy acp</code>. Interfaz en inglés y español. El agente usa tu propia cuenta con su proveedor.",
-            "en": "Godot 4.7 or 4.8. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-stable, on Linux; Windows and macOS not verified yet. Supported agents: Claude Code (with Node.js and <code>npx</code>) and Google Antigravity through <code>agy acp</code>. Interface in English and Spanish. The agent uses your own account with its provider."
+            "es": "Godot 4.7 o más nuevo. Para C#, Godot .NET y el SDK de .NET. Para GDExtension, un compilador y SCons, CMake o Cargo. Probado en Godot 4.7.2 y 4.8-stable, en Linux; Windows y macOS todavía sin verificar. Agentes soportados: Claude Code (con Node.js y <code>npx</code>) y Google Antigravity por <code>agy acp</code>. Interfaz en inglés y español. El agente usa tu propia cuenta con su proveedor.",
+            "en": "Godot 4.7 or newer. For C#, Godot .NET and the .NET SDK. For GDExtension, a compiler and SCons, CMake or Cargo. Tested on Godot 4.7.2 and 4.8-stable, on Linux; Windows and macOS not verified yet. Supported agents: Claude Code (with Node.js and <code>npx</code>) and Google Antigravity through <code>agy acp</code>. Interface in English and Spanish. The agent uses your own account with its provider."
           }
         },
         {

@@ -60,7 +60,7 @@
           "style": "ghost"
         }
       ],
-      "game": "",
+      "game": "godot-manager",
       "chips": [
         {
           "text": {
@@ -491,8 +491,8 @@
             "en": "Like the Project Manager, with versions."
           },
           "text": {
-            "es": "Una barra lateral con <b>Proyectos</b>, <b>Versiones</b>, <b>Descargar</b> y <b>Ajustes</b>, que muestra cuántas versiones tienen una release más nueva, la default y el progreso de las instalaciones, con <b>Cancelar</b>. Cada sección tiene sus acciones arriba y un panel a la derecha para lo que tengas seleccionado: en un proyecto, la versión con la que abre y sus plugins (agregarlos del Asset Store o de GitHub, actualizarlos o fijarlos); en Descargar, editor normal o .NET, símbolos y templates por plataforma, e instala directo. Con una carpeta de proyectos en Ajustes, los proyectos nuevos que aparezcan ahí se suman solos.",
-            "en": "A sidebar with <b>Projects</b>, <b>Versions</b>, <b>Download</b> and <b>Settings</b>, showing how many versions have a newer release, the default, and the progress of installs, with <b>Cancel</b>. Each section has its actions at the top and a panel on the right for whatever you select: for a project, the version it opens with and its plugins (add them from the Asset Store or GitHub, update or pin them); in Download, standard or .NET editor, symbols and per-platform templates, and it installs right away. Set a projects folder in Settings and new projects in it are added on their own."
+            "es": "Una barra lateral con <b>Proyectos</b>, <b>Versiones</b>, <b>Descargar</b> y <b>Ajustes</b>, que muestra cuántas versiones tienen una release más nueva, la default y el progreso de las instalaciones, con <b>Cancelar</b>. Cada sección tiene sus acciones arriba y un panel a la derecha para lo que tengas seleccionado: en un proyecto, la versión con la que abre, el servidor de pantalla en Linux (Automático, Wayland o X11), un botón para actualizar los archivos del proyecto con Godot 4.8+ y sus plugins (agregarlos del Asset Store o de GitHub, actualizarlos o fijarlos); en Descargar, editor normal o .NET, símbolos y templates por plataforma, e instala directo. Con una carpeta de proyectos en Ajustes, los proyectos nuevos que aparezcan ahí se suman solos.",
+            "en": "A sidebar with <b>Projects</b>, <b>Versions</b>, <b>Download</b> and <b>Settings</b>, showing how many versions have a newer release, the default, and the progress of installs, with <b>Cancel</b>. Each section has its actions at the top and a panel on the right for whatever you select: for a project, the version it opens with, the Linux display server (Automatic, Wayland or X11), a button to upgrade project files with Godot 4.8+ and its plugins (add them from the Asset Store or GitHub, update or pin them); in Download, standard or .NET editor, symbols and per-platform templates, and it installs right away. Set a projects folder in Settings and new projects in it are added on their own."
           },
           "image": {
             "es": "/media/godot-manager-install-dialog.es.webp",

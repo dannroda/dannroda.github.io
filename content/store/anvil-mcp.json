@@ -20,6 +20,12 @@
 	},
 	"releases": [
 		{
+			"date": "2026-12-23",
+			"name": "AnvilMcp v0.8.1",
+			"tag": "v0.8.1",
+			"url": "https://github.com/dannroda/anvil-mcp/releases/tag/v0.8.1"
+		},
+		{
 			"date": "2026-12-19",
 			"name": "AnvilMcp v0.8.0",
 			"tag": "v0.8.0",
@@ -42,17 +48,11 @@
 			"name": "AnvilMcp v0.6.6",
 			"tag": "v0.6.6",
 			"url": "https://github.com/dannroda/anvil-mcp/releases/tag/v0.6.6"
-		},
-		{
-			"date": "2026-12-14",
-			"name": "AnvilMcp v0.6.5",
-			"tag": "v0.6.5",
-			"url": "https://github.com/dannroda/anvil-mcp/releases/tag/v0.6.5"
 		}
 	],
 	"source": "github",
 	"stars": 0,
-	"synced_at": "2026-12-19T14:48:22.876Z",
+	"synced_at": "2026-12-23T10:52:25.873Z",
 	"title": "anvil-mcp",
 	"topics": [],
 	"url": "https://github.com/dannroda/anvil-mcp"

@@ -420,7 +420,7 @@ const server = createServer(async (req, res) => {
 if (import.meta.url === `file://${process.argv[1]}`) {
 	// The site itself, for the preview pane. --ignore-lock: Astro otherwise refuses a second dev server, and the preview
 	// would silently show whatever other one runs on its port.
-	const astro = spawn(at('node_modules/.bin/astro'), ['dev', '--port', String(SITE), '--ignore-lock'], { cwd: root, stdio: 'inherit' });
+	const astro = spawn(at('node_modules/.bin/astro'), ['dev', '--port', String(SITE), '--ignore-lock', '--host'], { cwd: root, stdio: 'inherit' });
 	const stop = (code = 0) => { astro.kill(); process.exit(code); };
 	process.on('SIGINT', () => stop());
 	process.on('SIGTERM', () => stop());
