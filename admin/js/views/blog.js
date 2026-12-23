@@ -3,18 +3,21 @@ import { st, navigate, openNew, reload, settle, leave, touch, render } from '../
 import { api } from '../api.js';
 import { post } from '../preview.js';
 import { h, clone, field, slugify, today, fmtDay, toast, LANGS, otherLang, missing } from '../dom.js';
-import { set, text, area, mdEditor, saveButton } from '../fields.js';
+import { set, text, area, mdEditor, saveButton, promptSlug } from '../fields.js';
 
 export const scheduled = (m) => !m.draft && String(m.date ?? '') > today();
 const meta = (d) => (d.es ?? d.en).data;
 
-export function newPost() {
+export async function newPost() {
 	if (!leave()) return;
-	const title = prompt('Título del post');
-	if (!title) return;
-	const slug = slugify(title);
-	if (st.S.blog.some((d) => d.slug === slug)) return toast(`Ya existe /blog/${slug}/`, true);
-	openNew('blog', slug, { slug, isNew: true, es: { data: { title, date: today(), description: '', tags: [], draft: true }, body: '' } }, { lang: 'es' });
+	const res = await promptSlug({
+		title: 'Nuevo post',
+		label: 'Título del post',
+		prefix: `/${st.lang}/blog/`,
+		validate: (_, slug) => (st.S.blog.some((d) => d.slug === slug) ? `Ya existe /blog/${slug}/.` : '')
+	});
+	if (!res) return;
+	openNew('blog', res.slug, { slug: res.slug, isNew: true, es: { data: { title: res.value, date: today(), description: '', tags: [], draft: true }, body: '' } }, { lang: 'es' });
 }
 
 // Live preview: the site's own empty post page (/<lang>/admin-preview/) filled with the rendered text on every change.
@@ -105,11 +108,17 @@ export const blog = {
 		};
 		const renameIt = async () => {
 			if (!leave()) return;
-			const to = prompt('Nuevo nombre (la dirección pasa a ser /blog/<nombre>/). Los links que ya compartiste a la anterior dejan de andar.', draft.slug);
-			if (!to || to === draft.slug) return;
+			const res = await promptSlug({
+				title: 'Cambiar nombre del post',
+				label: 'Nuevo nombre (los links anteriores dejan de andar)',
+				initial: draft.slug,
+				prefix: `/${lang}/blog/`,
+				validate: (_, slug) => (slug !== draft.slug && st.S.blog.some((x) => x.slug === slug) ? `Ya existe /blog/${slug}/.` : '')
+			});
+			if (!res || res.slug === draft.slug) return;
 			try {
-				await api('POST', `rename/blog/${draft.slug}`, { to: slugify(to) });
-				settle(slugify(to));
+				await api('POST', `rename/blog/${draft.slug}`, { to: res.slug });
+				settle(res.slug);
 				await reload();
 				toast('Renombrado');
 			} catch (e) {
@@ -139,7 +148,7 @@ export const blog = {
 		const editor = h(
 			'div.editor',
 			{},
-			h('div.bar', {}, h('h1.grow', {}, d.data.title || '(sin título)'), saveButton(save)),
+			h('div.bar.editor-head', {}, h('h1.grow', {}, d.data.title || '(sin título)'), saveButton(save)),
 			h(
 				'div.bar.hint',
 				{},
@@ -178,7 +187,7 @@ export const blog = {
 			mdEditor(d, sendPreview),
 			!draft.isNew &&
 				h(
-					'div.bar',
+					'div.bar.danger-zone',
 					{},
 					draft.es && draft.en && h('button.danger', { onclick: () => remove(true) }, `Borrar versión en ${LANGS[lang]}`),
 					h('button.danger', { onclick: () => remove(false) }, 'Borrar todo')

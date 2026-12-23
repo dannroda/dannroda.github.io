@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { h, field, toast, fmtDay } from '../dom.js';
 import { pageTitle } from './pages.js';
 import { scheduled } from './blog.js';
+import { fileName } from './history.js';
 
 // What's worth a look before publishing; none of it blocks.
 function warnings() {
@@ -89,7 +90,21 @@ export const publish = {
 				'fieldset',
 				{},
 				h('legend', {}, `Cambios sin publicar (${S.changes.length})`),
-				S.changes.length ? h('pre.log', {}, S.changes.join('\n')) : h('span.hint', {}, 'Todo publicado.'),
+				S.changes.length
+					? h(
+							'div',
+							{},
+							S.changes.map((l) => {
+								const status = l.slice(0, 2).trim()[0] ?? 'M';
+								const path = l.slice(3).split(' -> ').at(-1);
+								return h(
+									'div.change',
+									{},
+									h('div.bar', {}, h('span.tag', {}, status), h('span.grow', { title: path }, fileName(path), h('div.hint', {}, path)))
+								);
+							})
+						)
+					: h('span.hint', {}, 'Todo publicado.'),
 				field('Mensaje', msg),
 				h(
 					'div.bar',

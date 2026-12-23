@@ -226,7 +226,7 @@ export const games = {
 					h('button.danger', { onclick: () => removeGame(g, null) }, 'Borrarlo ahora'),
 					h('button', { onclick: () => readd(g).catch((e) => toast(e.message, true)) }, 'Volver a agregarlo')
 				),
-			h('div.bar', {}, h('h1.grow', {}, g.store.title), saveButton(save)),
+			h('div.bar.editor-head', {}, h('h1.grow', {}, g.store.title), saveButton(save)),
 			h(
 				'div.bar',
 				{ style: 'color:var(--muted)' },
@@ -286,7 +286,7 @@ export const games = {
 					h('input', { value: draft.repo, placeholder: 'usuario/repo', oninput: (e) => { draft.repo = e.target.value; touch(); } }),
 					'Opcional: la ficha lo linkea y el repo no se repite en Proyectos.'
 				),
-			h('div', {}, h('button.danger', { onclick: () => removeGame(g, src) }, 'Quitar del sitio'))
+			h('div.danger-zone', {}, h('button.danger', { onclick: () => removeGame(g, src) }, 'Quitar del sitio'))
 		);
 		return { list, editor, preview: { mode: 'readonly', url: `/${lang}/games/${g.slug}/` } };
 	}

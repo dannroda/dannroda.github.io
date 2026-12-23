@@ -1,7 +1,7 @@
 // Media library: public/media/, with where each picture is used.
-import { st, navigate, reload, setLang } from '../state.js';
+import { st, navigate, reload, setLang, setMediaFilter } from '../state.js';
 import { api, upload, fileToBase64 } from '../api.js';
-import { h, kb, toast } from '../dom.js';
+import { h, kb, seg, toast } from '../dom.js';
 
 // Which admin screen edits a content file, to jump from a picture to where it's used.
 function openFile(f) {
@@ -80,10 +80,10 @@ function card(m) {
 		: 'Sin usar';
 	return h(
 		'div.card',
-		{},
+		{ 'data-name': m.name.toLowerCase() },
 		h('img', { src: '/public' + m.url, alt: '', loading: 'lazy' }),
 		h('div.t', {}, m.name),
-		h('div.hint', {}, kb(m.size)),
+		h('div.hint', {}, kb(m.size), m.size > 300 * 1024 && h('span.tag.warn', {}, '> 300 KB')),
 		h('div.hint', {}, used),
 		h(
 			'div.bar',
@@ -105,18 +105,53 @@ export const media = {
 			h('div.list-head', {}, h('button.primary', { onclick: () => file.click() }, 'Subir imágenes…'), file),
 			h('div.empty', {}, 'También podés arrastrarlas a esta pantalla, o pegarlas y arrastrarlas en el texto de un post. Las fotos grandes se achican a 1600px de ancho en WebP.')
 		);
-		const items = [...st.S.media].sort((a, b) => a.name.localeCompare(b.name));
-		const drop = (e) => {
-			e.preventDefault();
-			addFiles([...e.dataTransfer.files].filter((f) => f.type.startsWith('image/')));
-		};
+		const all = [...st.S.media].sort((a, b) => a.name.localeCompare(b.name));
+		const items = st.mediaFilter === 'unused' ? all.filter((m) => !m.usedIn.length) : all;
+		let dragDepth = 0;
 		const editor = h(
 			'div.editor',
-			{ ondragover: (e) => e.preventDefault(), ondrop: drop },
+			{
+				ondragenter: (e) => {
+					if ([...e.dataTransfer.types].includes('Files')) {
+						dragDepth++;
+						editor.classList.add('drop-active');
+					}
+				},
+				ondragover: (e) => e.preventDefault(),
+				ondragleave: () => {
+					if (--dragDepth <= 0) {
+						dragDepth = 0;
+						editor.classList.remove('drop-active');
+					}
+				},
+				ondrop: (e) => {
+					e.preventDefault();
+					dragDepth = 0;
+					editor.classList.remove('drop-active');
+					addFiles([...e.dataTransfer.files].filter((f) => f.type.startsWith('image/')));
+				}
+			},
 			h('h1', {}, 'Medios'),
-			h('p.hint', {}, `${items.length} imágenes en public/media/ · ${kb(items.reduce((n, m) => n + m.size, 0))}`),
+			h('p.hint', {}, `${all.length} imágenes en public/media/ · ${kb(all.reduce((n, m) => n + m.size, 0))}`),
+			h(
+				'div.bar',
+				{},
+				h('input.grow', {
+					type: 'search',
+					placeholder: 'Buscar imagen…',
+					'aria-label': 'Buscar imagen',
+					style: 'flex:1 1 200px;width:auto',
+					oninput: (e) => {
+						const q = e.target.value.toLowerCase();
+						editor.querySelectorAll('.card[data-name]').forEach((c) => {
+							c.hidden = !!q && !c.dataset.name.includes(q);
+						});
+					}
+				}),
+				seg('mediaFilter', [['all', `Todas (${all.length})`], ['unused', `Sin usar (${all.filter((m) => !m.usedIn.length).length})`]], st.mediaFilter, setMediaFilter)
+			),
 			h('div.grid.big', {}, items.map(card)),
-			!items.length && h('p', {}, 'Todavía no hay imágenes.')
+			!items.length && h('p', {}, st.mediaFilter === 'unused' ? 'Todas las imágenes están en uso.' : 'Todavía no hay imágenes.')
 		);
 		return { list, editor };
 	}

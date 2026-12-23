@@ -85,7 +85,7 @@ function textsView() {
 	const editor = h(
 		'div.editor',
 		{},
-		h('div.bar', {}, h('h1.grow', {}, 'Textos de la interfaz'), h('span.tag', {}, LANGS[lang]), saveButton(save)),
+		h('div.bar.editor-head', {}, h('h1.grow', {}, 'Textos de la interfaz'), h('span.tag', {}, LANGS[lang]), saveButton(save)),
 		h(
 			'p.hint',
 			{},
@@ -159,7 +159,7 @@ function linksView() {
 	const editor = h(
 		'div.editor',
 		{},
-		h('div.bar', {}, h('h1.grow', {}, 'Sitio'), saveButton(save)),
+		h('div.bar.editor-head', {}, h('h1.grow', {}, 'Sitio'), saveButton(save)),
 		h(
 			'fieldset',
 			{},

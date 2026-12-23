@@ -6,7 +6,7 @@ import { st, navigate, openNew, reload, settle, leave, touch, render } from '../
 import { api } from '../api.js';
 import { post, reloadFrame, frame } from '../preview.js';
 import { h, clone, field, select, slugify, toast, LANGS, otherLang, missing } from '../dom.js';
-import { mdEditor, pickMedia, gameOptions, saveButton } from '../fields.js';
+import { mdEditor, pickMedia, gameOptions, saveButton, promptSlug } from '../fields.js';
 
 // A translated value in the language being edited (older plain strings count for both).
 const isI18n = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -259,14 +259,19 @@ function openFromPreview(id, key) {
 	input?.focus({ preventScroll: true });
 }
 
-export function newPage(title = '', data = {}) {
+export async function newPage(title = '', data = {}) {
 	if (!leave()) return;
-	title = prompt('Título de la página', title);
-	if (!title) return;
-	const slug = slugify(title);
-	if (st.S.pages[slug] || st.S.reserved.includes(slug)) return toast(`Ya existe /${slug}/`, true);
-	const hero = { id: 'b1', type: 'hero', ...emptyOf(blockDef('hero').fields), layout: 'stacked', side: 'none', title: { es: title, en: '' } };
-	const draft = { isNew: true, title: { es: title, en: '' }, description: { es: '', en: '' }, project: '', image: '', draft: true, ...data, blocks: [hero] };
+	const res = await promptSlug({
+		title: 'Nueva página',
+		label: 'Título de la página',
+		initial: title,
+		prefix: `/${st.lang}/`,
+		validate: (_, slug) => (st.S.pages[slug] || st.S.reserved.includes(slug) ? `Ya existe /${slug}/ o está reservada.` : '')
+	});
+	if (!res) return;
+	const { value, slug } = res;
+	const hero = { id: 'b1', type: 'hero', ...emptyOf(blockDef('hero').fields), layout: 'stacked', side: 'none', title: { es: value, en: '' } };
+	const draft = { isNew: true, title: { es: value, en: '' }, description: { es: '', en: '' }, project: '', image: '', draft: true, ...data, blocks: [hero] };
 	openNew('pages', slug, draft, { openBlock: 'b1' });
 	scheduleDraft(true, 0);
 }
@@ -403,11 +408,17 @@ export const pages = {
 		};
 		const renameIt = async () => {
 			if (!leave()) return;
-			const to = prompt('Nuevo nombre (la dirección pasa a ser /<nombre>/). Los links que ya compartiste a la anterior dejan de andar.', sel);
-			if (!to || slugify(to) === sel) return;
+			const res = await promptSlug({
+				title: 'Cambiar nombre de la página',
+				label: 'Nuevo nombre (los links anteriores dejan de andar)',
+				initial: sel,
+				prefix: `/${lang}/`,
+				validate: (_, slug) => (slug !== sel && (st.S.pages[slug] || st.S.reserved.includes(slug)) ? `Ya existe /${slug}/ o está reservada.` : '')
+			});
+			if (!res || res.slug === sel) return;
 			try {
-				await api('POST', `rename/pages/${sel}`, { to: slugify(to) });
-				settle(slugify(to));
+				await api('POST', `rename/pages/${sel}`, { to: res.slug });
+				settle(res.slug);
 				await reload();
 				toast('Renombrado');
 			} catch (e) {
@@ -428,7 +439,7 @@ export const pages = {
 		const editor = h(
 			'div.editor',
 			{},
-			h('div.bar', {}, h('h1.grow', {}, isHome ? 'Inicio' : pageTitle(p) || '(sin título)'), h('span.tag', {}, LANGS[lang]), saveButton(save)),
+			h('div.bar.editor-head', {}, h('h1.grow', {}, isHome ? 'Inicio' : pageTitle(p) || '(sin título)'), h('span.tag', {}, LANGS[lang]), saveButton(save)),
 			h(
 				'div.bar.hint',
 				{},
@@ -443,7 +454,7 @@ export const pages = {
 				p.blocks.map((b, i) => [gap(i), blockCard(b, i)]),
 				h('button.blk-add.end', { type: 'button', onclick: () => addBlock(p.blocks.length) }, '+ Agregar bloque')
 			),
-			!isHome && !p.isNew && h('div', {}, h('button.danger', { onclick: remove }, 'Borrar la página'))
+			!isHome && !p.isNew && h('div.danger-zone', {}, h('button.danger', { onclick: remove }, 'Borrar la página'))
 		);
 		return {
 			list,
