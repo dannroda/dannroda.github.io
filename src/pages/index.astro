@@ -19,7 +19,7 @@ const en = url('/en/');
 			location.replace(lang === 'es' ? es : en);
 		</script>
 	</head>
-	<body style="background:#0f1115;color:#eceae4;font-family:system-ui;padding:24px">
+	<body style="background:#0e0f12;color:#f2f2ee;font-family:system-ui;padding:24px">
 		<a href={es} hreflang="es" style="color:inherit" onclick="try{localStorage.setItem('lang','es')}catch{}">Español</a> · <a href={en} hreflang="en" style="color:inherit" onclick="try{localStorage.setItem('lang','en')}catch{}">English</a>
 	</body>
 </html>

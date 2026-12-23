@@ -3,14 +3,23 @@
 import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
-import { langPaths, type Lang } from '../../i18n';
+import profile from '../../../content/profile.json';
+import { langPaths, url, type Lang } from '../../i18n';
 import { tx } from '../../blocks/util';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const page = (await getEntry('pages', 'home'))!;
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Daniel Rodriguez Aires',
+	alternateName: 'dann',
+	url: new URL(url(`/${lang}/`), Astro.site).href,
+	sameAs: profile.links.map((l) => l.url).filter((u) => !u.startsWith('mailto:'))
+};
 ---
 
-<Base lang={lang} title={tx(page.data.title, lang) || undefined} description={tx(page.data.description, lang) || undefined} image={page.data.image || undefined} mode="home">
+<Base lang={lang} title={tx(page.data.title, lang) || undefined} description={tx(page.data.description, lang) || undefined} image={page.data.image || undefined} mode="home" jsonLd={jsonLd}>
 	<Blocks blocks={page.data.blocks} lang={lang} />
 </Base>

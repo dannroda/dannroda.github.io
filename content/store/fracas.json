@@ -22,15 +22,15 @@
 		"trailer": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257087339/76934fb48e4778e17b2fbf47e1112a6f1042f0b2/movie_600x337.jpg?t=1736363672"
 	},
 	"local_images": {
-		"cover": "/games/fracas/cover.jpg",
+		"cover": "/games/fracas/cover.webp",
 		"screenshots": [
-			"/games/fracas/shot-1.jpg",
-			"/games/fracas/shot-2.jpg",
-			"/games/fracas/shot-3.jpg",
-			"/games/fracas/shot-4.jpg",
-			"/games/fracas/shot-5.jpg"
+			"/games/fracas/shot-1.webp",
+			"/games/fracas/shot-2.webp",
+			"/games/fracas/shot-3.webp",
+			"/games/fracas/shot-4.webp",
+			"/games/fracas/shot-5.webp"
 		],
-		"trailer": "/games/fracas/trailer.jpg"
+		"trailer": "/games/fracas/trailer.webp"
 	},
 	"platforms": [
 		"windows",

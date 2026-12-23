@@ -60,9 +60,18 @@ const landing = ownLanding?.startsWith('https://')
 			: null;
 const repo = repoOf(game);
 const wiki = hasWikis && (await getCollection('wiki', (w) => w.data.wiki === game.id || w.data.repo.toLowerCase() === repo))[0]?.data.wiki;
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': own?.kind === 'tool' ? 'SoftwareApplication' : 'VideoGame',
+	name: gameTitle(game),
+	...(short ? { description: short } : {}),
+	url: new URL(url(`/${lang}/games/${game.id}/`), Astro.site).href,
+	...(d.local_images.cover ? { image: new URL(url(d.local_images.cover), Astro.site).href } : {}),
+	author: { '@type': 'Person', name: 'Daniel Rodriguez Aires' }
+};
 ---
 
-<Base lang={lang} title={gameTitle(game)} description={short ?? undefined} image={d.local_images.cover ?? undefined} path={`games/${game.id}/`}>
+<Base lang={lang} title={gameTitle(game)} description={short ?? undefined} image={d.local_images.cover ?? undefined} path={`games/${game.id}/`} jsonLd={jsonLd}>
 	<section class="detail-hero">
 		<div class="intro-block">
 			<h1 class="lede-h1" data-rise>{gameTitle(game)}</h1>
