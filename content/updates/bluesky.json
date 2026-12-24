@@ -1,5 +1,35 @@
 [
 	{
+		"date": "2026-12-24T14:55:32.095Z",
+		"id": "3n5gdn4jo3k2d",
+		"images": [
+			{
+				"alt": "",
+				"height": 270,
+				"src": "/updates/3n5gdn4jo3k2d-1.webp",
+				"width": 480
+			}
+		],
+		"lang": "en",
+		"url": "https://bsky.app/profile/danntheoperator.bsky.social/post/3n5gdn4jo3k2d",
+		"versions": {
+			"en": [
+				{
+					"href": "https://bsky.app/hashtag/Godot",
+					"text": "#Godot"
+				},
+				{
+					"text": "\n"
+				},
+				{
+					"href": "https://dannroda.itch.io/aster-survivors",
+					"text": "dannroda.itch.io/aster-surviv..."
+				}
+			]
+		},
+		"video": true
+	},
+	{
 		"date": "2026-11-04T02:23:28.283Z",
 		"id": "3mzhccc2qfs2h",
 		"images": [
