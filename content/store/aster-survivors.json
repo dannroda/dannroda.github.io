@@ -1,0 +1,108 @@
+{
+	"authors": [
+		{
+			"name": "DTO",
+			"url": "https://dannroda.itch.io"
+		}
+	],
+	"id": 5735928,
+	"image_sums": {
+		"cover": "e709771f975ca2eab16991e76813cb7ae0b63882",
+		"shot-1": "eb74d001e72e2177ca830715c0321052c3a7e73e",
+		"shot-2": "1e68ecc555effcab432050df2acc390a97a31ed9",
+		"shot-3": "1d52b29ba728d4f24f554fbfb196d7031b978011",
+		"shot-4": "52fa9d090af602581f96b08c0a37223a6de7eca2",
+		"shot-5": "25575cfbffb11428d1efe4a67b07e9b274d157e1",
+		"shot-6": "5694581321c0703fc7c5f10e1feb6dcb8df996b2"
+	},
+	"images": {
+		"cover": "https://img.itch.zone/aW1nLzM0NzExNzE5LnBuZw==/original/wEMZua.png",
+		"screenshots": [
+			"https://img.itch.zone/aW1hZ2UvNTczNTkyOC8zNDcxMjk2Ny5wbmc=/original/G7jB5p.png",
+			"https://img.itch.zone/aW1hZ2UvNTczNTkyOC8zNDcxMjk3MC5wbmc=/original/SN%2BuEd.png",
+			"https://img.itch.zone/aW1hZ2UvNTczNTkyOC8zNDcxMjk3MS5naWY=/original/L3w8E5.gif",
+			"https://img.itch.zone/aW1hZ2UvNTczNTkyOC8zNDcxMjk2OC5wbmc=/original/bsn%2Brx.png",
+			"https://img.itch.zone/aW1hZ2UvNTczNTkyOC8zNDcxMjk2Ni5wbmc=/original/%2FJm5Qg.png",
+			"https://img.itch.zone/aW1hZ2UvNTczNTkyOC8zNDcxMjk2OS5wbmc=/original/gwpdJ%2F.png"
+		]
+	},
+	"info": {
+		"AI Disclosure": [
+			"AI Assisted",
+			"Code",
+			"Graphics",
+			"Sounds",
+			"Text"
+		],
+		"Author": [
+			"DTO"
+		],
+		"Average session": [
+			"About a half-hour"
+		],
+		"Genre": [
+			"Action"
+		],
+		"Inputs": [
+			"Keyboard",
+			"Gamepad (any)",
+			"Touchscreen"
+		],
+		"Languages": [
+			"English"
+		],
+		"Made with": [
+			"Godot"
+		],
+		"Platforms": [
+			"HTML5",
+			"Windows",
+			"Linux",
+			"Android"
+		],
+		"Published": "24 December 2026 @ 12:35 UTC",
+		"Status": [
+			"In development"
+		],
+		"Tags": [
+			"3D",
+			"Arcade",
+			"Bullet Heaven",
+			"Roguelite",
+			"Sci-fi",
+			"Singleplayer",
+			"Space",
+			"Survivor-like",
+			"Top-Down"
+		]
+	},
+	"jam": null,
+	"local_images": {
+		"cover": "/games/aster-survivors/cover.webp",
+		"screenshots": [
+			"/games/aster-survivors/shot-1.webp",
+			"/games/aster-survivors/shot-2.webp",
+			"/games/aster-survivors/shot-3.webp",
+			"/games/aster-survivors/shot-4.webp",
+			"/games/aster-survivors/shot-5.webp",
+			"/games/aster-survivors/shot-6.webp"
+		],
+		"trailer": null
+	},
+	"source": "itch",
+	"synced_at": "2026-12-24T13:18:39.501Z",
+	"tags": [
+		"3d",
+		"action",
+		"arcade",
+		"bullet-heaven",
+		"roguelite",
+		"science-fiction",
+		"singleplayer",
+		"space",
+		"survivor-like",
+		"top-down"
+	],
+	"title": "Aster Survivors",
+	"url": "https://dannroda.itch.io/aster-survivors"
+}

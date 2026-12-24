@@ -1,8 +1,9 @@
 // The store sync's parsers: links in content/sources.json, itch pages, READMEs and wikis.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 import { steamId, itchUrl, githubRepo, assetId, gameSlugOk } from '../src/sources.mjs';
-import { wikiSource, ogImage, itchShots, pageTitle, itchInfo, readmeImages, releases, wikiPath, wikiLinks, suggestAi, localExt } from '../scripts/sync-games.mjs';
+import { wikiSource, ogImage, itchShots, pageTitle, itchInfo, readmeImages, releases, wikiPath, wikiLinks, suggestAi, optimize } from '../scripts/sync-games.mjs';
 
 test('source links read as ids, urls and repos', () => {
 	assert.equal(steamId('https://store.steampowered.com/app/2824960/Fracas/'), 2824960);
@@ -71,10 +72,15 @@ test('AI label suggested from itch’s disclosure', () => {
 	assert.equal(suggestAi(undefined), '');
 });
 
-test('pictures are stored as WebP, GIFs as they are', () => {
-	assert.equal(localExt('https://x.org/a/cover.PNG'), '.webp');
-	assert.equal(localExt('https://x.org/a/shot.jpg?x=1'), '.webp');
-	assert.equal(localExt('https://x.org/anim.gif'), '.gif');
+test('pictures are stored as WebP, GIFs with every frame', async () => {
+	const frame = (background) => sharp({ create: { width: 8, height: 8, channels: 3, background } }).png().toBuffer();
+	const png = await frame('red');
+	const gif = await sharp([png, await frame('blue')], { join: { animated: true } }).gif().toBuffer();
+	const still = await sharp(await optimize(png, 'https://x.org/a/cover.PNG'), { animated: true }).metadata();
+	const moving = await sharp(await optimize(gif, 'https://x.org/anim.gif'), { animated: true }).metadata();
+	assert.equal(still.format, 'webp');
+	assert.equal(moving.format, 'webp');
+	assert.equal(moving.pages, 2);
 });
 
 test('releases: only published ones, newest first, five at most', () => {

@@ -134,7 +134,7 @@
 .ga-install .pill:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .ga-install .pill.ghost { background: transparent; color: var(--accent-ink); border-color: var(--accent-ink); }
 .ga-install .pill.ghost:hover { background: var(--accent-ink); color: var(--accent); }
-.ga-fine a { text-decoration: underline; }
+.ga-fine a, .ga-rule a { text-decoration: underline; }
 
 /* The generic blocks */
 .b-text { max-width: 66ch; }

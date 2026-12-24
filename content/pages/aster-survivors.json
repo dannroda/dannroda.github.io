@@ -1,0 +1,509 @@
+{
+  "title": {
+    "es": "Aster Survivors",
+    "en": "Aster Survivors"
+  },
+  "description": {
+    "es": "Un survivors-like sobre la base de Asteroids: las armas disparan solas y vos pilotás una nave con inercia real. Gratis, en el navegador, Windows, Linux y Android.",
+    "en": "A survivors-like built on the bones of Asteroids: your guns fire on their own and you fly a ship with real inertia. Free, in your browser, on Windows, Linux and Android."
+  },
+  "project": "aster-survivors",
+  "image": "/media/aster-survivors-evolved-weapons.webp",
+  "draft": false,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "hero",
+      "layout": "stacked",
+      "logo": {
+        "es": "/media/aster-survivors-icon.webp",
+        "en": "/media/aster-survivors-icon.webp"
+      },
+      "title": {
+        "es": "Las armas disparan solas. <em>Vos</em> manejás.",
+        "en": "Your guns fire on their own. <em>You</em> steer."
+      },
+      "intro": {
+        "es": "<strong>Aster Survivors</strong> es un survivors-like construido sobre los huesos de Asteroids. Volás con inercia real, partís rocas y naves enemigas para juntar experiencia, y aguantás 15 minutos hasta derribar la última nave capital.",
+        "en": "<strong>Aster Survivors</strong> is a survivors-like built on the bones of Asteroids. You fly with real inertia, split rocks and enemy ships into XP, and hold out for 15 minutes until you bring down the final capital ship."
+      },
+      "buttons": [
+        {
+          "label": {
+            "es": "Jugar en itch.io ↗",
+            "en": "Play on itch.io ↗"
+          },
+          "url": {
+            "es": "https://dannroda.itch.io/aster-survivors",
+            "en": "https://dannroda.itch.io/aster-survivors"
+          },
+          "style": "primary"
+        },
+        {
+          "label": {
+            "es": "Ver los controles",
+            "en": "See the controls"
+          },
+          "url": {
+            "es": "#controls",
+            "en": "#controls"
+          },
+          "style": "ghost"
+        }
+      ],
+      "game": "aster-survivors",
+      "chips": [
+        {
+          "text": {
+            "es": "Gratis",
+            "en": "Free"
+          }
+        },
+        {
+          "text": {
+            "es": "Playtest",
+            "en": "Playtest"
+          }
+        },
+        {
+          "text": {
+            "es": "Navegador",
+            "en": "Browser"
+          }
+        },
+        {
+          "text": {
+            "es": "Windows y Linux",
+            "en": "Windows & Linux"
+          }
+        },
+        {
+          "text": {
+            "es": "Android",
+            "en": "Android"
+          }
+        }
+      ],
+      "side": "image",
+      "image": {
+        "es": "/media/aster-survivors-evolved-weapons.webp",
+        "en": "/media/aster-survivors-evolved-weapons.webp"
+      },
+      "imageSize": {
+        "es": [
+          1600,
+          900
+        ],
+        "en": [
+          1600,
+          900
+        ]
+      },
+      "imageAlt": {
+        "es": "Una pelea en el minuto 13: la nave naranja dispara un abanico de rayos azules contra decenas de asteroides, mientras un pozo de gravedad violeta atrapa a una nave enemiga.",
+        "en": "A fight at minute 13: the orange ship fires a fan of blue beams into dozens of asteroids while a purple gravity well traps an enemy ship."
+      },
+      "caption": {
+        "es": "Minuto 13, con Ion Lance y Singularity ya evolucionadas.",
+        "en": "Minute 13, with Ion Lance and Singularity already evolved."
+      }
+    },
+    {
+      "id": "b2",
+      "type": "cards",
+      "anchor": "flight",
+      "heading": {
+        "es": "Apuntar es pilotar.",
+        "en": "Aiming is flying."
+      },
+      "intro": {
+        "es": "No hay botón de disparo. Hacia dónde mira la nariz de la nave decide a qué le pegás, y la inercia decide dónde terminás.",
+        "en": "There is no fire button. Where the nose points decides what you hit, and inertia decides where you end up."
+      },
+      "style": "rules",
+      "items": [
+        {
+          "title": {
+            "es": "Inercia de verdad",
+            "en": "Real inertia"
+          },
+          "text": {
+            "es": "La nave sigue de largo cuando soltás el acelerador. Frenar, girar y derrapar entre rocas es la mitad del juego.",
+            "en": "The ship keeps drifting when you let go of the thrust. Braking, turning and sliding between rocks is half the game."
+          }
+        },
+        {
+          "title": {
+            "es": "Una arena sin paredes",
+            "en": "An arena without walls"
+          },
+          "text": {
+            "es": "Salís por un borde y entrás por el opuesto. Las balas y las rocas hacen lo mismo.",
+            "en": "Leave through one edge and you come back through the opposite one. So do bullets and rocks."
+          }
+        },
+        {
+          "title": {
+            "es": "Todo se parte",
+            "en": "Everything splits"
+          },
+          "text": {
+            "es": "Los asteroides se rompen en pedazos más chicos. Cada disparo limpia la pantalla o la llena un poco más.",
+            "en": "Asteroids break into smaller pieces. Every shot either clears the screen or fills it a little more."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "type": "steps",
+      "anchor": "run",
+      "heading": {
+        "es": "Una partida, tres naves capitales.",
+        "en": "One run, three capital ships."
+      },
+      "intro": {
+        "es": "Se desarman por partes. Mientras el escudo aguante, el núcleo no recibe daño; después, cada motor y cada torreta en pie lo siguen protegiendo.",
+        "en": "You take them apart piece by piece. While the shield holds, the core takes no damage; after that, every engine and turret still standing keeps protecting it."
+      },
+      "steps": [
+        {
+          "title": {
+            "es": "Minuto 0",
+            "en": "Minute 0"
+          },
+          "text": {
+            "es": "Una nave y su arma inicial. Cada nivel te da a elegir entre tres mejoras.",
+            "en": "One ship and its starting weapon. Every level offers a choice of three upgrades."
+          }
+        },
+        {
+          "title": {
+            "es": "Minuto 5",
+            "en": "Minute 5"
+          },
+          "text": {
+            "es": "Llega la primera nave capital.",
+            "en": "The first capital ship arrives."
+          }
+        },
+        {
+          "title": {
+            "es": "Minuto 10",
+            "en": "Minute 10"
+          },
+          "text": {
+            "es": "La segunda, con el enjambre ya encima.",
+            "en": "The second one, with the swarm already on you."
+          }
+        },
+        {
+          "title": {
+            "es": "Minuto 15",
+            "en": "Minute 15"
+          },
+          "text": {
+            "es": "La última. Si no queda ningún jefe en pie, ganaste la partida.",
+            "en": "The last one. With no boss left standing, you win the run."
+          }
+        }
+      ],
+      "image": {
+        "es": "/media/aster-survivors-capital-ship.webp",
+        "en": "/media/aster-survivors-capital-ship.webp"
+      },
+      "imageSize": {
+        "es": [
+          1600,
+          900
+        ],
+        "en": [
+          1600,
+          900
+        ]
+      },
+      "imageAlt": {
+        "es": "La segunda nave capital en el minuto 10: el escudo ya cayó y la barra de abajo muestra un motor y dos torretas en pie, con el núcleo expuesto.",
+        "en": "The second capital ship at minute 10: its shield is down and the bar below shows one engine and two turrets still standing, with the core exposed."
+      },
+      "caption": {
+        "es": "La segunda nave capital, sin escudo y con el núcleo expuesto.",
+        "en": "The second capital ship, shield down and core exposed."
+      }
+    },
+    {
+      "id": "b4",
+      "type": "cards",
+      "anchor": "build",
+      "heading": {
+        "es": "Seis armas a la vez, y que se descontrole.",
+        "en": "Six weapons at once, and let it get out of hand."
+      },
+      "style": "grid",
+      "items": [
+        {
+          "title": {
+            "es": "15 armas y 17 pasivas",
+            "en": "15 weapons and 17 passives"
+          },
+          "text": {
+            "es": "Misiles guiados, rayos en cadena, pozos de gravedad, drones en órbita. Los nombres están en inglés, como todo el juego.",
+            "en": "Homing missiles, chain lightning, gravity wells, orbital drones. Every level is a new pick."
+          }
+        },
+        {
+          "title": {
+            "es": "14 evoluciones",
+            "en": "14 evolutions"
+          },
+          "text": {
+            "es": "Llevá un arma al máximo, sumale la pareja correcta y se convierte en otra cosa.",
+            "en": "Max out a weapon, pair it with the right partner and it turns into something else."
+          }
+        },
+        {
+          "title": {
+            "es": "5 naves",
+            "en": "5 ships"
+          },
+          "text": {
+            "es": "Cada una con su arma inicial y su manejo. Vanguard está desde el principio; las otras cuatro hay que ganárselas.",
+            "en": "Each with its own starting weapon and handling. Vanguard is yours from the start; the other four have to be earned."
+          }
+        },
+        {
+          "title": {
+            "es": "Progreso entre partidas",
+            "en": "Progress between runs"
+          },
+          "text": {
+            "es": "Cada partida deja chatarra para mejoras permanentes, y las reliquias desbloquean reglas nuevas, como el modo sin fin.",
+            "en": "Every run pays scrap for permanent upgrades, and relics unlock new rules, such as an endless mode."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "type": "gallery",
+      "heading": {
+        "es": "Así se ve.",
+        "en": "What it looks like."
+      },
+      "intro": {
+        "es": "Capturas del juego real, con las escenas preparadas para la foto.",
+        "en": "Captured in the real game, with the scenes set up for the picture."
+      },
+      "images": [
+        {
+          "image": {
+            "es": "/media/aster-survivors-swarm.webp",
+            "en": "/media/aster-survivors-swarm.webp"
+          },
+          "imageSize": {
+            "es": [
+              1600,
+              900
+            ],
+            "en": [
+              1600,
+              900
+            ]
+          },
+          "alt": {
+            "es": "Minuto 8: la nave naranja dispara en medio de un enjambre de asteroides de colores y naves enemigas.",
+            "en": "Minute 8: the orange ship fires in the middle of a swarm of coloured asteroids and enemy ships."
+          }
+        },
+        {
+          "image": {
+            "es": "/media/aster-survivors-upgrade-cards.webp",
+            "en": "/media/aster-survivors-upgrade-cards.webp"
+          },
+          "imageSize": {
+            "es": [
+              1600,
+              900
+            ],
+            "en": [
+              1600,
+              900
+            ]
+          },
+          "alt": {
+            "es": "La pantalla para elegir una mejora, con tres cartas: Strike Probe, Missiles nivel 4 y Escape Pod.",
+            "en": "The upgrade screen with three cards: Strike Probe, Missiles level 4 and Escape Pod."
+          }
+        },
+        {
+          "image": {
+            "es": "/media/aster-survivors-hangar.webp",
+            "en": "/media/aster-survivors-hangar.webp"
+          },
+          "imageSize": {
+            "es": [
+              1600,
+              900
+            ],
+            "en": [
+              1600,
+              900
+            ]
+          },
+          "alt": {
+            "es": "El hangar con las cinco naves: Vanguard, Striker, Bulwark, Seeker y Tempest, esta última seleccionada.",
+            "en": "The hangar with the five ships: Vanguard, Striker, Bulwark, Seeker and Tempest, the last one selected."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "type": "cards",
+      "anchor": "controls",
+      "heading": {
+        "es": "Teclado, gamepad o pantalla táctil.",
+        "en": "Keyboard, gamepad or touch."
+      },
+      "intro": {
+        "es": "En los tres, el disparo es automático.",
+        "en": "Firing is automatic on all three."
+      },
+      "style": "grid",
+      "items": [
+        {
+          "title": {
+            "es": "Teclado",
+            "en": "Keyboard"
+          },
+          "text": {
+            "es": "<kbd>W</kbd> acelera, <kbd>S</kbd> frena, <kbd>A</kbd> <kbd>D</kbd> giran, <kbd>Shift</kbd> dash, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> eligen una mejora y <kbd>Esc</kbd> pausa.",
+            "en": "<kbd>W</kbd> thrusts, <kbd>S</kbd> brakes, <kbd>A</kbd> <kbd>D</kbd> turn, <kbd>Shift</kbd> dashes, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pick an upgrade and <kbd>Esc</kbd> pauses."
+          }
+        },
+        {
+          "title": {
+            "es": "Gamepad",
+            "en": "Gamepad"
+          },
+          "text": {
+            "es": "El stick izquierdo vuela, <kbd>LB</kbd> o <kbd>B</kbd> hacen dash, <kbd>A</kbd> confirma y <kbd>Start</kbd> pausa.",
+            "en": "The left stick flies, <kbd>LB</kbd> or <kbd>B</kbd> dash, <kbd>A</kbd> confirms and <kbd>Start</kbd> pauses."
+          }
+        },
+        {
+          "title": {
+            "es": "Táctil",
+            "en": "Touch"
+          },
+          "text": {
+            "es": "La nave vuela hacia donde apuntás con el stick en pantalla; el dash tiene su botón. Se juega en horizontal.",
+            "en": "The ship flies where you point the on-screen stick; dash has its own button. Play in landscape."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "cards",
+      "anchor": "made",
+      "heading": {
+        "es": "Cómo está hecho.",
+        "en": "How it’s made."
+      },
+      "style": "rules",
+      "items": [
+        {
+          "title": {
+            "es": "Con ayuda de IA",
+            "en": "With AI help"
+          },
+          "text": {
+            "es": "El arte de portada y el logo salieron de un modelo de imágenes y después se editaron. El código, los textos y el script que sintetiza el sonido se escribieron con ayuda de herramientas de IA.",
+            "en": "The cover art and logo came from an image model and were then edited. The code, the text and the script that synthesizes the sound were written with the help of AI tools."
+          }
+        },
+        {
+          "title": {
+            "es": "Lo que viene",
+            "en": "What’s next"
+          },
+          "text": {
+            "es": "Los assets hechos con IA son temporales: pienso reemplazarlos por trabajo hecho sin IA. La dirección, el diseño y las pruebas son míos.",
+            "en": "The AI-made assets are temporary: I plan to replace them with work made without AI. The direction, the design and the playtesting are mine."
+          }
+        },
+        {
+          "title": {
+            "es": "Modelos 3D",
+            "en": "3D models"
+          },
+          "text": {
+            "es": "No son de IA. Los asteroides se basan en <a href=\"https://sketchfab.com/3d-models/asteroids-low-poly-791ccef91d3f46dd97997604fc7364a4\">Asteroids - Low Poly</a>, de <a href=\"https://sketchfab.com/Jacobs_Development\">Jacobs Development</a> (<a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>), con materiales y escala modificados. Las naves usan piezas de <a href=\"https://fertile-soil-productions.itch.io/spaceship-blocks-collection\">Spaceship Blocks Collection</a>, de Keith (Fertile Soil Productions), y de <a href=\"https://quaternius.com/packs/ultimatespaceships.html\">Ultimate Spaceships Pack</a>, de Quaternius (CC0).",
+            "en": "Not AI-made. The asteroids are based on <a href=\"https://sketchfab.com/3d-models/asteroids-low-poly-791ccef91d3f46dd97997604fc7364a4\">Asteroids - Low Poly</a> by <a href=\"https://sketchfab.com/Jacobs_Development\">Jacobs Development</a> (<a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>), with materials and scale changed. The ships use parts from <a href=\"https://fertile-soil-productions.itch.io/spaceship-blocks-collection\">Spaceship Blocks Collection</a> by Keith (Fertile Soil Productions) and <a href=\"https://quaternius.com/packs/ultimatespaceships.html\">Ultimate Spaceships Pack</a> by Quaternius (CC0)."
+          }
+        }
+      ],
+      "note": {
+        "es": "Los créditos completos están en <a href=\"https://dannroda.itch.io/aster-survivors\">la página de itch.io</a>.",
+        "en": "Full credits are on <a href=\"https://dannroda.itch.io/aster-survivors\">the itch.io page</a>."
+      }
+    },
+    {
+      "id": "b7",
+      "type": "band",
+      "anchor": "play",
+      "heading": {
+        "es": "Jugalo y dame tu feedback.",
+        "en": "Play it and give me your feedback."
+      },
+      "notes": [
+        {
+          "text": {
+            "es": "Es una playtest: gratis, en inglés y todavía en desarrollo. Dejámelo en los comentarios de itch.io: decide qué cambia primero.",
+            "en": "This is a playtest: free, in English and still in development. Leave it in the itch.io comments: it decides what changes first."
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "label": {
+            "es": "Jugar en itch.io ↗",
+            "en": "Play on itch.io ↗"
+          },
+          "url": {
+            "es": "https://dannroda.itch.io/aster-survivors",
+            "en": "https://dannroda.itch.io/aster-survivors"
+          },
+          "style": "primary"
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "es": "¿Cómo se sienten los controles? Decime si usaste teclado, gamepad o táctil.",
+            "en": "How do the controls feel? Tell me whether you used keyboard, gamepad or touch."
+          }
+        },
+        {
+          "text": {
+            "es": "¿Cómo terminó tu partida, y te pareció justo?",
+            "en": "How did your run end, and did it feel fair?"
+          }
+        },
+        {
+          "text": {
+            "es": "¿Qué arma te encantó y cuál nunca elegiste?",
+            "en": "Which weapon did you love, and which did you never pick?"
+          }
+        },
+        {
+          "text": {
+            "es": "¿Anduvo bien en tu equipo?",
+            "en": "Did it run well on your device?"
+          }
+        }
+      ]
+    }
+  ]
+}

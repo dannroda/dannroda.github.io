@@ -87,7 +87,7 @@ async function steamData(appid) {
 // itch.io serves meta attributes in either order.
 export const ogImage = (html) =>
 	html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1] ?? html.match(/<meta[^>]*content="([^"]+)"[^>]*property="og:image"/)?.[1] ?? null;
-// data.json often has no screenshots; the page's own list links the originals.
+// The page's own list links the originals; data.json often has none, or only 347 px thumbnails.
 export const itchShots = (html) => {
 	const list = html.split('class="screenshot_list"')[1]?.split('</div>')[0] ?? '';
 	return [...list.matchAll(/href="(https:\/\/img\.itch\.zone\/[^"]+)"/g)].map((m) => m[1]);
@@ -142,6 +142,7 @@ async function itch(url, repo) {
 	const jamUrl = page.match(/href="(https:\/\/itch\.io\/jam\/[^"/]+)\/rate\/\d+"/)?.[1] ?? null;
 	const ldPath = page.match(/ldjam\.com\/events\/ludum-dare\/(\d+\/(?:[a-z0-9-]+|\$\d+))/)?.[1];
 	const cover = ogImage(page) || data.cover_image || null;
+	const shots = itchShots(page);
 	return {
 		source: 'itch',
 		id: data.id,
@@ -154,7 +155,7 @@ async function itch(url, repo) {
 		...(repo && { repo }),
 		jam: ldPath ? await ludumDare(ldPath) : jamUrl ? { name: pageTitle(await get(jamUrl, 'text')), url: jamUrl } : null,
 		// The page's list often repeats the cover as its first picture.
-		images: { cover, screenshots: (data.screenshots?.length ? data.screenshots : itchShots(page)).filter((u) => u !== cover) }
+		images: { cover, screenshots: (shots.length ? shots : (data.screenshots ?? [])).filter((u) => u !== cover) }
 	};
 }
 
@@ -285,10 +286,9 @@ const sorted = (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Obje
 const json = (v) => JSON.stringify(v, sorted, '\t');
 const sum = (bytes) => createHash('sha1').update(bytes).digest('hex');
 
-// Store pictures are often 1–2 MB PNGs: kept as WebP, at most 1920 px wide. GIFs stay as they are, since they may move.
-export const localExt = (url) => (/\.gif$/i.test(new URL(url).pathname) ? '.gif' : '.webp');
+// Store pictures are often 1–2 MB PNGs: kept as WebP, at most 1920 px wide. GIFs keep their frames, at a lower quality since each frame adds up.
 export const optimize = (bytes, url) =>
-	localExt(url) === '.gif' ? bytes : sharp(bytes).resize({ width: 1920, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+	sharp(bytes, { animated: true }).resize({ width: 1920, withoutEnlargement: true }).webp({ quality: /\.gif$/i.test(new URL(url).pathname) ? 40 : 82 }).toBuffer();
 
 const slugOf = (g) => (g.source === 'itch' || g.source === 'github' ? basename(g.url).toLowerCase() : g.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
 
@@ -327,7 +327,7 @@ async function save(game) {
 	const sums = {};
 	let changed = 0;
 	const local = async (url, name) => {
-		const name_ = `${name}${localExt(url)}`;
+		const name_ = `${name}.webp`;
 		const path = `${dir}/${name_}`;
 		const onDisk = await stat(path).then(() => true, () => false);
 		const keep = () => ((sums[name] = prevSums[name]), `/games/${slug}/${name_}`);

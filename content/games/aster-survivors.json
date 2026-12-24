@@ -1,0 +1,14 @@
+{
+  "ai": "assisted",
+  "authorship": [],
+  "role": {
+    "en": "",
+    "es": ""
+  },
+  "show": "listed",
+  "summary": {
+    "es": "Un survivors-like sobre la base de Asteroids: las armas disparan solas y vos pilotás con inercia real.",
+    "en": "A survivors-like built on the bones of Asteroids: your guns fire on their own and you fly with real inertia."
+  },
+  "landing": "aster-survivors"
+}
