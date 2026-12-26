@@ -74,7 +74,8 @@
 			"Space",
 			"Survivor-like",
 			"Top-Down"
-		]
+		],
+		"Updated": "26 December 2026 @ 12:37 UTC"
 	},
 	"jam": null,
 	"local_images": {
@@ -90,7 +91,7 @@
 		"trailer": null
 	},
 	"source": "itch",
-	"synced_at": "2026-12-24T13:18:39.501Z",
+	"synced_at": "2026-12-26T15:24:09.346Z",
 	"tags": [
 		"3d",
 		"action",
